@@ -1,0 +1,70 @@
+/* @void-ds/css · dialog
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* ══ T3 Overlays ══════════════════════════════════════════════════════ */
+
+  /* Dialog · AlertDialog
+   * Anatomy: __header (optional __icon in a tone-tinted circle, __heading with
+   * __title + __description), __body, __footer (right-aligned actions; "bar"
+   * variant = Tailwind's muted footer strip), __close. Overlay blurs lightly so
+   * the dialog separates even on pure-black canvases (Neon dark). */
+  .void-dialog-overlay {
+    position: fixed; inset: 0;
+    background: var(--void-sys-color-scrim);
+    backdrop-filter: blur(var(--void-sys-backdrop-blur));
+    z-index: var(--void-sys-z-overlay);
+  }
+  .void-dialog-overlay[data-state="open"] { animation: void-fade-in var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out); }
+  @keyframes void-fade-in { from { opacity: 0; } }
+  .void-dialog {
+    --void-dialog-max-width: 28rem;
+    --void-dialog-padding: 1.5rem;
+    --void-dialog-radius: calc(var(--void-sys-radius-lg) * 1.5);
+    position: relative;
+    display: flex; flex-direction: column;
+    width: min(100% - 2rem, var(--void-dialog-max-width));
+    color: var(--void-sys-color-text);
+    font: var(--void-sys-text-sm)/1.5 var(--void-sys-font-ui);
+    background: var(--void-sys-color-surface-overlay);
+    border: 1px solid var(--void-sys-color-hairline);
+    border-radius: var(--void-dialog-radius);
+    box-shadow: var(--void-sys-shadow-xl);
+    z-index: var(--void-sys-z-overlay);
+  }
+  .void-dialog[data-state="open"] { animation: void-dialog-in var(--void-sys-motion-duration-slow) var(--void-sys-motion-ease-out); }
+  @keyframes void-dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  .void-dialog:where([data-size="sm"]) { --void-dialog-max-width: 24rem; }
+  .void-dialog:where([data-size="lg"]) { --void-dialog-max-width: 36rem; }
+  .void-dialog__header { display: flex; align-items: flex-start; gap: var(--void-sys-space-4); padding: var(--void-dialog-padding) var(--void-dialog-padding) 0; }
+  .void-dialog__icon {
+    flex: none;
+    display: grid; place-items: center;
+    width: 2.5rem; height: 2.5rem;
+    color: var(--void-tone);
+    background: var(--void-tone-wash);
+    border-radius: 50%;
+  }
+  .void-dialog__icon > .void-icon { width: 1.25rem; height: 1.25rem; }
+  .void-dialog__heading { flex: 1; min-width: 0; display: grid; gap: 0.375rem; padding-top: 0.125rem; }
+  .void-dialog:has(> .void-dialog__close) .void-dialog__heading { padding-inline-end: var(--void-sys-space-6); }
+  .void-dialog__title {
+    margin: 0;
+    font: var(--void-sys-heading-weight, 700) var(--void-sys-text-lg)/1.4 var(--void-sys-font-display);
+    letter-spacing: var(--void-sys-heading-tracking, normal);
+    color: var(--void-sys-color-text-strong);
+  }
+  .void-dialog__description { margin: 0; color: var(--void-sys-color-text-muted); }
+  .void-dialog__body { display: grid; gap: var(--void-sys-space-4); padding: var(--void-sys-space-5) var(--void-dialog-padding) 0; }
+  .void-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--void-sys-space-3); padding: var(--void-dialog-padding); }
+  .void-dialog__footer:where([data-variant="bar"]) {
+    margin-top: var(--void-dialog-padding);
+    padding-block: var(--void-sys-space-3);
+    background: var(--void-sys-color-fill-hover);
+    border-top: 1px solid var(--void-sys-color-hairline);
+    border-radius: 0 0 calc(var(--void-dialog-radius) - 1px) calc(var(--void-dialog-radius) - 1px);
+  }
+  .void-dialog__close { position: absolute; top: var(--void-sys-space-3); inset-inline-end: var(--void-sys-space-3); }
+}

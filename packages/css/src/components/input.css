@@ -1,0 +1,97 @@
+/* @void-ds/css · input
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+/* Private transient-state variables (SPEC §5.2 rule 2): never inherited. */
+@property --_void-input-border { syntax: "*"; inherits: false; }
+@property --_void-input-ring { syntax: "*"; inherits: false; }
+
+@layer void.components {
+
+  /* Input · Textarea · Select trigger share .void-input
+   * Rest: field bg, 1px alpha border, xs shadow. Hover: stronger border.
+   * Focus: accent border + 3px soft ring. Invalid: danger border (ring on focus).
+   * Disabled: dimmed fill and text, no opacity (Tailwind), so labels stay crisp. */
+  .void-input {
+    --void-input-bg: var(--void-sys-color-field);
+    --void-input-fg: var(--void-sys-color-text-strong);
+    --void-input-border: var(--void-sys-color-hairline-strong);
+    --void-input-border-hover: color-mix(in oklab, var(--void-sys-color-text-strong) 30%, transparent);
+    --void-input-border-focus: var(--void-sys-color-focus);
+    --void-input-ring-focus: var(--void-sys-color-accent-ring);
+    --void-input-shadow: var(--void-sys-shadow-xs);
+    --void-input-height: var(--void-sys-size-control-md);
+    --void-input-px: 0.75rem;
+    --void-input-font-size: var(--void-sys-text-sm);
+    --void-input-radius: var(--void-sys-radius-md);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--void-input-height);
+    padding: 0 var(--void-input-px);
+    font-family: var(--void-sys-font-ui);
+    font-size: var(--void-input-font-size);
+    line-height: 1.25rem;
+    color: var(--void-input-fg);
+    background: var(--void-input-bg);
+    border: 1px solid var(--_void-input-border, var(--void-input-border));
+    border-radius: var(--void-input-radius);
+    box-shadow: 0 0 0 3px var(--_void-input-ring, transparent), var(--void-input-shadow);
+    outline: none;
+    transition-property: border-color, box-shadow, background-color;
+    transition-duration: var(--void-sys-motion-duration-fast);
+    transition-timing-function: var(--void-sys-motion-ease-standard);
+  }
+  .void-input::placeholder { color: var(--void-sys-color-text-subtle); opacity: 1; }
+  .void-input:where([data-size="sm"]) { --void-input-height: var(--void-sys-size-control-sm); --void-input-font-size: 0.8125rem; --void-input-px: 0.625rem; }
+  .void-input:where([data-size="lg"]) { --void-input-height: var(--void-sys-size-control-lg); --void-input-font-size: 0.9375rem; --void-input-px: 0.875rem; }
+  textarea.void-input { display: block; padding-block: 0.5rem; min-height: 6rem; resize: vertical; }
+  .void-input:hover:not(:disabled, [data-disabled], :focus-visible, [aria-invalid="true"]) { --_void-input-border: var(--void-input-border-hover); }
+  .void-input:is(:focus-visible, [data-state="open"]) {
+    --_void-input-border: var(--void-input-border-focus);
+    --_void-input-ring: var(--void-input-ring-focus);
+  }
+  .void-input[aria-invalid="true"] { --_void-input-border: var(--void-sys-color-danger); }
+  .void-input[aria-invalid="true"]:is(:focus-visible, [data-state="open"]) { --_void-input-ring: color-mix(in oklab, var(--void-sys-color-danger) 28%, transparent); }
+  .void-input:is(:disabled, [data-disabled]) {
+    --void-input-bg: var(--void-sys-color-fill-hover);
+    --void-input-fg: var(--void-sys-color-text-subtle);
+    --void-input-border: var(--void-sys-color-hairline);
+    --void-input-shadow: 0 0 transparent;
+    cursor: not-allowed;
+  }
+  .void-input:is(:disabled, [data-disabled])::placeholder { color: var(--void-sys-color-text-subtle); }
+  .void-input:read-only:not(:disabled, button) {
+    --void-input-bg: var(--void-sys-color-fill-hover);
+    --void-input-border: var(--void-sys-color-hairline);
+    --void-input-shadow: 0 0 transparent;
+  }
+
+  /* InputGroup: leading/trailing icon, inline kbd hint, attached addons. */
+  .void-input-group { position: relative; display: flex; align-items: stretch; width: 100%; }
+  .void-input-group > .void-input { flex: 1; min-width: 0; }
+  .void-input-group__slot {
+    position: absolute; inset-block: 0; z-index: 1;
+    display: flex; align-items: center; gap: var(--void-sys-space-1);
+    color: var(--void-sys-color-text-subtle);
+    pointer-events: none;
+  }
+  .void-input-group__slot > .void-icon { width: 1rem; height: 1rem; }
+  .void-input-group__slot:where(:not([data-side="end"])) { inset-inline-start: 0.75rem; }
+  .void-input-group__slot:where([data-side="end"]) { inset-inline-end: 0.625rem; }
+  .void-input-group:has(> .void-input-group__slot:not([data-side="end"])) > .void-input { padding-inline-start: 2.25rem; }
+  .void-input-group:has(> .void-input-group__slot[data-side="end"]) > .void-input { padding-inline-end: 3rem; }
+  .void-input-group:has(> .void-input[aria-invalid="true"]) > .void-input-group__slot:where([data-side="end"]) { color: var(--void-sys-color-danger); }
+  .void-input-group__addon {
+    display: inline-flex; align-items: center;
+    padding: 0 0.75rem;
+    font: var(--void-sys-text-sm)/1 var(--void-sys-font-ui);
+    color: var(--void-sys-color-text-muted);
+    white-space: nowrap;
+    background: var(--void-sys-color-fill-hover);
+    border: 1px solid var(--void-sys-color-hairline-strong);
+  }
+  .void-input-group__addon:first-child { border-inline-end: 0; border-radius: var(--void-sys-radius-md) 0 0 var(--void-sys-radius-md); }
+  .void-input-group__addon:last-child { border-inline-start: 0; border-radius: 0 var(--void-sys-radius-md) var(--void-sys-radius-md) 0; }
+  .void-input-group:has(> .void-input-group__addon:first-child) > .void-input { border-start-start-radius: 0; border-end-start-radius: 0; }
+  .void-input-group:has(> .void-input-group__addon:last-child) > .void-input { border-start-end-radius: 0; border-end-end-radius: 0; }
+}

@@ -1,0 +1,51 @@
+/* @void-ds/css · nav
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+/* Private transient-state variables (SPEC §5.2 rule 2): never inherited. */
+@property --_void-nav-fg { syntax: "*"; inherits: false; }
+@property --_void-nav-bg { syntax: "*"; inherits: false; }
+
+@layer void.components {
+
+  /* Nav (container) + NavLink (Radix NavigationMenu: data-active; or aria-current)
+   * Catalyst navbar/sidebar: items in body text, hover fills, current item
+   * strong with an accent indicator (under it horizontally, beside it vertically). */
+  .void-nav { display: flex; align-items: center; gap: var(--void-sys-space-1); }
+  .void-nav:where([data-orientation="vertical"]) { flex-direction: column; align-items: stretch; gap: 1px; }
+  .void-nav__heading { margin: var(--void-sys-space-4) var(--void-sys-space-2) var(--void-sys-space-1); font: 500 var(--void-sys-text-xs)/1rem var(--void-sys-font-ui); color: var(--void-sys-color-text-subtle); }
+  .void-nav__heading:first-child { margin-top: 0; }
+  .void-navlink {
+    --void-nav-fg: var(--void-sys-color-text);
+    --void-nav-fg-hover: var(--void-sys-color-text-strong);
+    --void-nav-bg-hover: var(--void-sys-color-fill-hover);
+    --void-nav-fg-active: var(--void-sys-color-text-strong);
+    --void-nav-bg-active: transparent;
+    --void-nav-icon: var(--void-sys-color-text-subtle);
+    --void-nav-indicator: var(--void-sys-color-accent);
+    position: relative;
+    display: inline-flex; align-items: center; gap: var(--void-sys-space-3);
+    min-height: var(--void-sys-size-control-md);
+    padding: 0 var(--void-sys-space-2);
+    font: 500 var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+    color: var(--_void-nav-fg, var(--void-nav-fg));
+    background: var(--_void-nav-bg, var(--void-nav-bg, transparent));
+    border-radius: var(--void-sys-radius-md);
+    text-decoration: none;
+    transition: color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard), background-color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard);
+  }
+  .void-navlink > .void-icon { width: 1rem; height: 1rem; color: var(--void-nav-icon); }
+  .void-navlink__count { margin-inline-start: auto; font: 500 var(--void-sys-text-xs)/1 var(--void-sys-font-ui); font-variant-numeric: tabular-nums; color: var(--void-sys-color-text-subtle); }
+  .void-navlink:hover { --_void-nav-fg: var(--void-nav-fg-hover); --_void-nav-bg: var(--void-nav-bg-hover); }
+  .void-navlink:hover > .void-icon { color: var(--void-sys-color-text-muted); }
+  .void-navlink:is([data-active], [aria-current="page"]) { --void-nav-fg: var(--void-nav-fg-active); --void-nav-bg: var(--void-nav-bg-active); --void-nav-icon: var(--void-sys-color-text-strong); }
+  .void-navlink:is([data-active], [aria-current="page"])::after {
+    content: ""; position: absolute; inset-inline: var(--void-sys-space-2); bottom: -0.3125rem;
+    height: 2px; border-radius: 2px; background: var(--void-nav-indicator);
+  }
+  .void-nav:where([data-orientation="vertical"]) .void-navlink { display: flex; width: 100%; }
+  .void-nav:where([data-orientation="vertical"]) .void-navlink:is([data-active], [aria-current="page"]) { --void-nav-bg-active: var(--void-sys-color-fill-hover); --void-nav-icon: var(--void-nav-indicator); }
+  .void-nav:where([data-orientation="vertical"]) .void-navlink:is([data-active], [aria-current="page"])::after {
+    inset-inline: calc(-1 * var(--void-sys-space-3)) auto; top: 0.5rem; bottom: 0.5rem; width: 2px; height: auto;
+  }
+}

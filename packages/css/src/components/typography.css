@@ -1,0 +1,86 @@
+/* @void-ds/css · typography
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* ══ T1 Foundations ═══════════════════════════════════════════════════ */
+
+  /* Heading · Text · Code · Kbd */
+  .void-heading {
+    --void-heading-size: var(--void-sys-text-xl);
+    --void-heading-fg: var(--void-sys-color-text-strong);
+    margin: 0;
+    padding-bottom: 0.2em;
+    font-family: var(--void-sys-font-display);
+    font-size: var(--void-heading-size);
+    font-weight: var(--void-sys-heading-weight, 700);
+    line-height: var(--void-sys-leading-tight);
+    letter-spacing: var(--void-sys-heading-tracking, normal);
+    color: var(--void-heading-fg);
+    border-bottom: var(--void-sys-heading-rule, none);
+  }
+  .void-heading:where([data-size="1"]) { --void-heading-size: var(--void-sys-text-4xl); }
+  .void-heading:where([data-size="2"]) { --void-heading-size: var(--void-sys-text-3xl); }
+  .void-heading:where([data-size="3"]) { --void-heading-size: var(--void-sys-text-2xl); }
+  .void-heading:where([data-size="4"]) { --void-heading-size: var(--void-sys-text-xl); border-bottom: none; }
+  .void-heading:where([data-size="5"]) { --void-heading-size: var(--void-sys-text-lg); border-bottom: none; }
+  .void-heading:where([data-size="6"]) { --void-heading-size: var(--void-sys-text-md); border-bottom: none; }
+
+  .void-text {
+    --void-text-size: var(--void-sys-text-md);
+    --void-text-fg: var(--void-sys-color-text);
+    margin: 0;
+    font-family: var(--void-sys-font-body);
+    font-size: var(--void-text-size);
+    line-height: var(--void-sys-leading-normal);
+    color: var(--void-text-fg);
+  }
+  .void-text:where([data-size="sm"]) { --void-text-size: var(--void-sys-text-sm); }
+  .void-text:where([data-size="xs"]) { --void-text-size: var(--void-sys-text-xs); }
+  .void-text:where([data-size="lg"]) { --void-text-size: var(--void-sys-text-lg); }
+  .void-text:where([data-tone="strong"]) { --void-text-fg: var(--void-sys-color-text-strong); }
+  .void-text:where([data-tone="muted"]) { --void-text-fg: var(--void-sys-color-text-muted); --void-text-size: var(--void-sys-text-sm); }
+  .void-text:where([data-tone="subtle"]) { --void-text-fg: var(--void-sys-color-text-subtle); --void-text-size: var(--void-sys-text-sm); }
+
+  .void-eyebrow {
+    margin: 0;
+    font: 600 var(--void-sys-text-xs)/1 var(--void-sys-font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--void-sys-color-text-muted);
+  }
+
+  .void-code {
+    --void-code-fg: var(--void-sys-color-code-fg);
+    --void-code-bg: var(--void-sys-color-surface-2);
+    font-family: var(--void-sys-font-mono);
+    font-size: 0.86em;
+    color: var(--void-code-fg);
+    background: var(--void-code-bg);
+    padding: 0.1em 0.35em;
+    border-radius: var(--void-sys-radius-sm);
+  }
+  .void-pre {
+    margin: 0;
+    padding: var(--void-sys-space-4);
+    font: var(--void-sys-text-sm)/var(--void-sys-leading-normal) var(--void-sys-font-mono);
+    color: var(--void-sys-color-text);
+    background: var(--void-sys-color-surface-1);
+    border: 1px solid var(--void-sys-color-border-subtle);
+    border-radius: var(--void-sys-radius-md);
+    overflow-x: auto;
+  }
+  .void-kbd {
+    display: inline-grid; place-items: center;
+    min-width: 1.25rem; height: 1.25rem;
+    padding: 0 0.3125rem;
+    font: 500 var(--void-sys-text-xs)/1 var(--void-sys-font-ui);
+    color: var(--void-sys-color-text-muted);
+    background: var(--void-sys-color-surface-raised);
+    border: 1px solid var(--void-sys-color-hairline-strong);
+    border-radius: var(--void-sys-radius-sm);
+    box-shadow: 0 1px 0 0 var(--void-sys-color-hairline);
+    vertical-align: middle;
+  }
+}

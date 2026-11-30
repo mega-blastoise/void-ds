@@ -1,0 +1,70 @@
+/* @void-ds/css · pagination
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Pagination
+   * nav.void-pagination with:
+   *   __summary  "Showing 1 to 10 of 97 results"
+   *   a .void-button-group of neutral outline buttons (Tailwind card footer)
+   *   or data-variant="underline": __link items on a top rule (Tailwind centered, suits blogs)
+   *   or loose ghost buttons (default). Current page: aria-current="page". */
+  .void-pagination {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--void-sys-space-1);
+    font: var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+    font-variant-numeric: tabular-nums;
+  }
+  .void-pagination:where([data-justify="between"]) { justify-content: space-between; gap: var(--void-sys-space-4); }
+  .void-pagination__summary { color: var(--void-sys-color-text-muted); }
+  .void-pagination__summary b { font-weight: 500; color: var(--void-sys-color-text-strong); }
+  .void-pagination__ellipsis {
+    display: inline-grid; place-items: center;
+    min-width: var(--void-sys-size-control-sm); height: var(--void-sys-size-control-sm);
+    color: var(--void-sys-color-text-subtle);
+  }
+  /* Loose (default) */
+  .void-pagination > .void-button[aria-current="page"] {
+    --void-button-bg: var(--void-sys-color-accent-wash);
+    --void-button-bg-hover: var(--void-sys-color-accent-wash);
+    --void-button-fg: var(--void-sys-color-accent);
+    --void-button-fg-hover: var(--void-sys-color-accent);
+    font-weight: 600;
+  }
+  /* Joined group: current page is the accent fill. */
+  .void-pagination .void-button-group > .void-button { min-width: var(--void-sys-size-control-md); padding-inline: 0.625rem; }
+  .void-pagination .void-button-group > .void-button[aria-current="page"] {
+    --void-button-bg: var(--void-sys-color-accent);
+    --void-button-bg-hover: var(--void-sys-color-accent);
+    --void-button-fg: var(--void-sys-color-accent-fg);
+    --void-button-fg-hover: var(--void-sys-color-accent-fg);
+    --void-button-border: color-mix(in oklab, var(--void-sys-color-accent) 82%, var(--void-sys-color-black));
+    --void-button-border-hover: var(--void-button-border);
+  }
+  .void-pagination .void-button-group > .void-pagination__ellipsis {
+    min-width: var(--void-sys-size-control-md); height: var(--void-sys-size-control-md);
+    margin-inline-start: -1px;
+    background: var(--void-sys-color-surface-raised);
+    border: 1px solid var(--void-sys-color-hairline-strong);
+  }
+  /* Underline */
+  .void-pagination:where([data-variant="underline"]) { gap: 0; border-top: 1px solid var(--void-sys-color-hairline); align-items: stretch; }
+  .void-pagination__link {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--void-sys-space-2);
+    min-width: 2.5rem;
+    padding: var(--void-sys-space-4) var(--void-sys-space-3) 0;
+    margin-top: -1px;
+    font-weight: 500;
+    color: var(--void-sys-color-text-muted);
+    text-decoration: none;
+    border-top: 2px solid transparent;
+    transition: color var(--void-sys-motion-duration-fast), border-color var(--void-sys-motion-duration-fast);
+  }
+  .void-pagination__link > .void-icon { width: 1.125rem; height: 1.125rem; color: var(--void-sys-color-text-subtle); }
+  .void-pagination__link:hover { color: var(--void-sys-color-text-strong); border-top-color: var(--void-sys-color-hairline-strong); }
+  .void-pagination__link[aria-current="page"] { color: var(--void-sys-color-accent); border-top-color: var(--void-sys-color-accent); }
+  .void-pagination__link:where([data-edge]) { flex: 1; justify-content: flex-start; }
+  .void-pagination__link:where([data-edge="end"]) { justify-content: flex-end; }
+  .void-pagination__link:where([aria-disabled="true"]) { opacity: 0.5; pointer-events: none; }
+  .void-pagination:where([data-variant="underline"]) > .void-pagination__ellipsis { padding-top: var(--void-sys-space-4); height: auto; place-items: start center; }
+}

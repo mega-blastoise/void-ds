@@ -1,0 +1,26 @@
+/* @void-ds/css · link
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+/* Private transient-state variables (SPEC §5.2 rule 2): never inherited. */
+@property --_void-link-fg { syntax: "*"; inherits: false; }
+@property --_void-link-decoration { syntax: "*"; inherits: false; }
+
+@layer void.components {
+
+  /* Link */
+  .void-link {
+    --void-link-fg: var(--void-sys-color-accent);
+    --void-link-fg-hover: var(--void-sys-color-accent-hover);
+    color: var(--_void-link-fg, var(--void-link-fg));
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--_void-link-decoration, color-mix(in oklab, currentColor 40%, transparent));
+    text-underline-offset: 0.2em;
+    border-radius: 2px;
+    transition: color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard), text-decoration-color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard);
+  }
+  .void-link:hover { --_void-link-fg: var(--void-link-fg-hover); --_void-link-decoration: currentColor; }
+  .void-link:where([data-variant="quiet"]) { --void-link-fg: inherit; --void-link-fg-hover: var(--void-sys-color-text-strong); font-weight: inherit; }
+}

@@ -24,15 +24,15 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 |---|---|
 | 0 Alignment | ✅ Gate 0 approved 2026-11-30: palette v2 (crimson danger), stickersheet, naming. Root scaffold done. |
 | 1 Tokens | ✅ Built on `phase-1/tokens`: `packages/tokens` (DTCG + Style Dictionary, contrast gate, CLI). |
-| 2 CSS | Next: promote `stickersheet/void.css` into `@void-ds/css` (needs requester go-ahead). |
+| 2 CSS | ✅ `packages/css`: component CSS, lint (`bun run lint`) and `check-refs`. |
+| 3 React T1–T2 | Next. Storybook + Chromatic; Chromatic upload needs a project token, so it's wired but not run. |
 
-`stickersheet/` is the visual source of truth until Phase 2 promotes `void.css` into `@void-ds/css`. Both pages load `packages/tokens/dist/css/all.css`, so run `bun run build` before opening them.
+Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
 
 | File | Role |
 |---|---|
 | `packages/tokens/src/**/*.tokens.json` | **Token sources.** Brands, palettes, roles. Edit here, then run `bun run build`. |
-| `stickersheet/void.css` | Component CSS seed (SPEC §6.4 polish recipe) |
-| `stickersheet/force-states.css` | **Generated.** Run `bun run stickersheet:states` after editing `void.css`. |
+| `stickersheet/force-states.css` | **Generated** from `packages/css/dist/void.css`. Run `bun run build && bun run stickersheet:states` after editing component CSS. |
 | `stickersheet/palette.html` | Brand sheet with a live WCAG table (must stay 100% AA). Reads `packages/tokens/dist`, so build first. |
 | `stickersheet/stickersheet.html` | Every component × variant × state. Use `?brand=&mode=&only=id,id` to filter. |
 

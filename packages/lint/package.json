@@ -2,12 +2,25 @@
   "name": "@void-ds/lint",
   "version": "0.0.0",
   "private": true,
-  "description": "Internal stylelint config and token guardrails (check:refs, check:contrast).",
+  "description": "Void DS guardrails: Stylelint config and check-refs (every var(--void-*) resolves).",
   "type": "module",
   "files": [
-    "dist"
+    "stylelint.config.js",
+    "check-refs.ts"
   ],
   "devDependencies": {
-    "@void-ds/tsconfig": "workspace:*"
+    "@void-ds/tsconfig": "workspace:*",
+    "@void-ds/tokens": "workspace:*"
+  },
+  "exports": {
+    "./stylelint": "./stylelint.config.js",
+    "./check-refs": "./check-refs.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "void-check-refs": "./check-refs.ts"
+  },
+  "peerDependencies": {
+    "stylelint": "^18"
   }
 }

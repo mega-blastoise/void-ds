@@ -1,0 +1,49 @@
+/* @void-ds/css · avatar
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Avatar (Radix Avatar)
+   * Neutral fallback by default (tones optional); a 1px inner alpha outline keeps
+   * light images from bleeding into light pages (Catalyst); groups ring in the page colour. */
+  .void-avatar {
+    --void-avatar-size: 2.5rem;
+    --void-avatar-bg: var(--void-tone-muted);
+    --void-avatar-fg: var(--void-tone-fg);
+    --void-avatar-ring: var(--void-sys-color-surface-0);
+    --void-avatar-radius: 50%;
+    position: relative;
+    display: inline-grid; place-items: center;
+    flex: none;
+    width: var(--void-avatar-size); height: var(--void-avatar-size);
+    font: 500 calc(var(--void-avatar-size) * 0.38)/1 var(--void-sys-font-ui);
+    color: var(--void-avatar-fg);
+    background: var(--void-avatar-bg);
+    border-radius: var(--void-avatar-radius);
+    outline: 1px solid var(--void-sys-color-hairline);
+    outline-offset: -1px;
+    user-select: none;
+  }
+  .void-avatar:where([data-tone]:not([data-tone="neutral"])) { --void-avatar-bg: var(--void-tone-wash); }
+  .void-avatar:where([data-size="xs"]) { --void-avatar-size: 1.5rem; }
+  .void-avatar:where([data-size="sm"]) { --void-avatar-size: 2rem; }
+  .void-avatar:where([data-size="lg"]) { --void-avatar-size: 3rem; }
+  .void-avatar:where([data-size="xl"]) { --void-avatar-size: 4rem; }
+  .void-avatar:where([data-shape="square"]) { --void-avatar-radius: calc(var(--void-avatar-size) * 0.2); }
+  .void-avatar__image { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .void-avatar:has(> .void-avatar__image) { outline-color: color-mix(in oklab, var(--void-sys-color-black) 10%, transparent); }
+  .void-avatar__status {
+    position: absolute; right: 0; bottom: 0;
+    width: max(0.5rem, calc(var(--void-avatar-size) * 0.25)); aspect-ratio: 1;
+    background: var(--void-sys-color-success);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--void-avatar-ring);
+  }
+  .void-avatar__status:where([data-tone]) { background: var(--void-tone-solid); }
+  .void-avatar:where([data-shape="square"]) > .void-avatar__status { right: -0.125rem; bottom: -0.125rem; }
+  .void-avatar-group { display: inline-flex; align-items: center; }
+  .void-avatar-group > .void-avatar { box-shadow: 0 0 0 2px var(--void-avatar-ring); }
+  .void-avatar-group > .void-avatar + .void-avatar { margin-inline-start: calc(var(--void-avatar-size) * -0.25); }
+  .void-avatar:where([data-overflow]) { --void-avatar-bg: var(--void-sys-color-fill-active); --void-avatar-fg: var(--void-sys-color-text-muted); font-size: calc(var(--void-avatar-size) * 0.32); }
+}

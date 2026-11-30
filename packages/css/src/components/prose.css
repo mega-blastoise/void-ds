@@ -1,0 +1,118 @@
+/* @void-ds/css · prose
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Prose: styles raw long-form markup (Markdown/CMS output) by element, so
+   * articles need no per-element classes. Rhythm comes from --void-sys-prose-*;
+   * Editorial tunes those for reading. :where() keeps every rule at the
+   * specificity of .void-prose, so consumer CSS and void-* components win. */
+  .void-prose {
+    --void-prose-size: var(--void-sys-prose-size);
+    --void-prose-leading: var(--void-sys-prose-leading);
+    --void-prose-measure: var(--void-sys-prose-measure);
+    --void-prose-flow: var(--void-sys-prose-flow);
+    --void-prose-fg: var(--void-sys-color-text);
+    --void-prose-heading-fg: var(--void-sys-color-text-strong);
+    --void-prose-link: var(--void-sys-color-accent);
+    --void-prose-link-hover: var(--void-sys-color-accent-hover);
+    --void-prose-quote-rule: var(--void-sys-color-accent);
+    max-width: var(--void-prose-measure);
+    font-family: var(--void-sys-font-body);
+    font-size: var(--void-prose-size);
+    line-height: var(--void-prose-leading);
+    color: var(--void-prose-fg);
+    text-wrap: pretty;
+    hanging-punctuation: first;
+  }
+  .void-prose:where([data-size="sm"]) { --void-prose-size: calc(var(--void-sys-prose-size) * 0.875); }
+  .void-prose:where([data-size="lg"]) { --void-prose-size: calc(var(--void-sys-prose-size) * 1.125); }
+  .void-prose :where(*) { margin-block: 0; }
+  .void-prose > :where(* + *) { margin-block-start: var(--void-prose-flow); }
+
+  .void-prose :where(h1, h2, h3, h4) {
+    font-family: var(--void-sys-font-display);
+    font-weight: var(--void-sys-heading-weight, 700);
+    line-height: var(--void-sys-leading-tight);
+    letter-spacing: var(--void-sys-heading-tracking, normal);
+    color: var(--void-prose-heading-fg);
+    text-wrap: balance;
+  }
+  .void-prose :where(h1) { font-size: 2.25em; }
+  .void-prose :where(h2) { font-size: 1.5em; padding-bottom: 0.2em; border-bottom: var(--void-sys-heading-rule, none); }
+  .void-prose :where(h3) { font-size: 1.2em; }
+  .void-prose :where(h4) { font-size: 1em; }
+  .void-prose > :where(h2, h3, h4) { margin-block-start: calc(var(--void-prose-flow) * 2); }
+  .void-prose > :where(h2, h3, h4) + :where(*) { margin-block-start: calc(var(--void-prose-flow) * 0.5); }
+  .void-prose > :where(:first-child) { margin-block-start: 0; }
+
+  /* Optional standfirst: p[data-lead] */
+  .void-prose :where(p[data-lead]) { font-size: 1.2em; line-height: var(--void-sys-leading-snug); color: var(--void-sys-color-text-strong); }
+  .void-prose :where(.void-eyebrow) + :where(*) { margin-block-start: var(--void-sys-space-2); }
+
+  .void-prose :where(a:not([class])) {
+    color: var(--void-prose-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+    transition: color var(--void-sys-motion-duration-fast), text-decoration-color var(--void-sys-motion-duration-fast);
+  }
+  .void-prose :where(a:not([class])):hover { color: var(--void-prose-link-hover); text-decoration-color: currentColor; }
+  .void-prose :where(a:not([class])):focus-visible { outline: var(--void-sys-focus-width) solid var(--void-sys-color-focus); outline-offset: 2px; border-radius: 2px; }
+  .void-prose :where(strong, b) { font-weight: 600; color: var(--void-sys-color-text-strong); }
+  .void-prose :where(mark) { color: inherit; background: var(--void-sys-color-accent-wash); padding: 0 0.15em; border-radius: 2px; }
+  .void-prose :where(small) { font-size: 0.85em; color: var(--void-sys-color-text-muted); }
+
+  .void-prose :where(ul, ol) { padding-inline-start: 1.4em; }
+  .void-prose :where(li + li) { margin-block-start: 0.4em; }
+  .void-prose :where(li)::marker { color: var(--void-sys-color-text-subtle); }
+  .void-prose :where(ol > li)::marker { font-variant-numeric: tabular-nums; }
+
+  .void-prose :where(blockquote) {
+    padding-inline-start: 1em;
+    border-inline-start: 3px solid var(--void-prose-quote-rule);
+    font-size: 1.15em;
+    font-style: italic;
+    line-height: var(--void-sys-leading-snug);
+    color: var(--void-sys-color-text-strong);
+  }
+  .void-prose :where(blockquote) :where(p + p, footer, cite) { margin-block-start: 0.5em; }
+  .void-prose :where(blockquote) :where(footer, cite) { display: block; font-size: 0.75em; font-style: normal; color: var(--void-sys-color-text-muted); }
+
+  .void-prose :where(hr) {
+    width: 4rem;
+    margin-block: calc(var(--void-prose-flow) * 2);
+    margin-inline: auto;
+    border: 0;
+    border-top: 1px solid var(--void-sys-color-border);
+  }
+
+  .void-prose :where(code:not([class])) {
+    font-family: var(--void-sys-font-mono);
+    font-size: 0.86em;
+    color: var(--void-sys-color-code-fg);
+    background: var(--void-sys-color-surface-2);
+    padding: 0.1em 0.35em;
+    border-radius: var(--void-sys-radius-sm);
+  }
+  .void-prose :where(pre) {
+    padding: var(--void-sys-space-4);
+    overflow-x: auto;
+    font: 0.8em/var(--void-sys-leading-normal) var(--void-sys-font-mono);
+    background: var(--void-sys-color-surface-1);
+    border: 1px solid var(--void-sys-color-border-subtle);
+    border-radius: var(--void-sys-radius-md);
+  }
+  .void-prose :where(pre code) { font-size: inherit; color: inherit; background: none; padding: 0; }
+
+  .void-prose :where(img, video, svg) { max-width: 100%; height: auto; }
+  .void-prose :where(figure) { margin-inline: 0; }
+  .void-prose :where(figure > img, figure > picture) { display: block; border-radius: var(--void-sys-radius-md); }
+  .void-prose :where(figcaption) { margin-block-start: var(--void-sys-space-2); font: var(--void-sys-text-sm)/var(--void-sys-leading-snug) var(--void-sys-font-ui); color: var(--void-sys-color-text-muted); }
+
+  .void-prose :where(table) { width: 100%; border-collapse: collapse; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+  .void-prose :where(th, td) { padding: 0.5em 0.75em; text-align: start; border-bottom: 1px solid var(--void-sys-color-border-subtle); }
+  .void-prose :where(th) { font-family: var(--void-sys-font-ui); font-weight: 600; color: var(--void-sys-color-text-strong); border-bottom-color: var(--void-sys-color-border); }
+}

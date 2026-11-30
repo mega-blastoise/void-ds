@@ -1,0 +1,60 @@
+/* @void-ds/css · layout
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Separator (Radix: data-orientation) */
+  .void-separator {
+    --void-separator-color: var(--void-sys-color-hairline);
+    flex: none;
+    margin: 0;
+    border: 0;
+    background: var(--void-separator-color);
+    height: 1px; width: 100%;
+  }
+  .void-separator[data-orientation="vertical"] { width: 1px; height: auto; align-self: stretch; }
+  .void-separator:where([data-variant="strong"]) { --void-separator-color: var(--void-sys-color-hairline-strong); }
+  /* Labelled separator ("or continue with") */
+  .void-separator-label {
+    display: flex; align-items: center; gap: var(--void-sys-space-3);
+    font: 500 var(--void-sys-text-xs)/1 var(--void-sys-font-ui);
+    color: var(--void-sys-color-text-subtle);
+    white-space: nowrap;
+  }
+  .void-separator-label::before, .void-separator-label::after { content: ""; flex: 1; height: 1px; background: var(--void-sys-color-hairline); }
+
+  /* Stack · Grid · Container */
+  .void-stack {
+    --void-stack-gap: var(--void-sys-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--void-stack-gap);
+  }
+  .void-stack:where([data-direction="row"]) { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .void-grid {
+    --void-grid-gap: var(--void-sys-space-4);
+    --void-grid-cols: 3;
+    --void-grid-min: 12rem;
+    display: grid;
+    gap: var(--void-grid-gap);
+    grid-template-columns: repeat(var(--void-grid-cols), minmax(0, 1fr));
+  }
+  .void-grid:where([data-cols="auto"]) { grid-template-columns: repeat(auto-fill, minmax(min(var(--void-grid-min), 100%), 1fr)); }
+  .void-container {
+    --void-container-max: 72rem;
+    --void-container-gutter: var(--void-sys-space-4);
+    width: 100%;
+    max-width: var(--void-container-max);
+    margin-inline: auto;
+    padding-inline: var(--void-container-gutter);
+  }
+  .void-container:where([data-size="sm"]) { --void-container-max: 42rem; }
+  .void-container:where([data-size="lg"]) { --void-container-max: 88rem; }
+  .void-container:where([data-size="full"]) { --void-container-max: none; }
+  :where(.void-stack, .void-grid):where([data-gap="1"]) { --void-stack-gap: var(--void-sys-space-1); --void-grid-gap: var(--void-sys-space-1); }
+  :where(.void-stack, .void-grid):where([data-gap="2"]) { --void-stack-gap: var(--void-sys-space-2); --void-grid-gap: var(--void-sys-space-2); }
+  :where(.void-stack, .void-grid):where([data-gap="3"]) { --void-stack-gap: var(--void-sys-space-3); --void-grid-gap: var(--void-sys-space-3); }
+  :where(.void-stack, .void-grid):where([data-gap="6"]) { --void-stack-gap: var(--void-sys-space-6); --void-grid-gap: var(--void-sys-space-6); }
+  :where(.void-stack, .void-grid):where([data-gap="8"]) { --void-stack-gap: var(--void-sys-space-8); --void-grid-gap: var(--void-sys-space-8); }
+}

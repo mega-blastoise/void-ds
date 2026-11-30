@@ -218,6 +218,11 @@
         "$type": "shadow",
         "$value": "{sys.shadow.lg}",
         "$description": "Alias of shadow-lg for overlay surfaces."
+      },
+      "thumb": {
+        "$type": "shadow",
+        "$value": "0 1px 2px oklch(0 0 0 / 0.2), 0 0 0 0.5px oklch(0 0 0 / 0.08)",
+        "$description": "Crisp shadow for switch thumbs."
       }
     },
     "color": {
@@ -225,6 +230,16 @@
         "$type": "color",
         "$value": "light-dark(oklch(0.2 0.02 265 / 0.4), oklch(0 0 0 / 0.65))",
         "$description": "Dialog backdrop."
+      },
+      "white": {
+        "$type": "color",
+        "$value": "oklch(1 0 0)",
+        "$description": "Pure white: switch thumbs and other always-white marks."
+      },
+      "black": {
+        "$type": "color",
+        "$value": "oklch(0 0 0)",
+        "$description": "Pure black: anchor for darker edges (color-mix \u2026 black) and image outlines."
       }
     },
     "backdrop": {

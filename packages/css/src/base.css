@@ -1,0 +1,13 @@
+/* @void-ds/css · base
+ * Opt-in element defaults inside any themed subtree. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.base {
+  :where([data-void-brand]) {
+    color: var(--void-sys-color-text);
+    font-family: var(--void-sys-font-body);
+  }
+  :where([data-void-brand]) ::selection {
+    background: color-mix(in oklab, var(--void-sys-color-accent) 28%, transparent);
+  }
+}

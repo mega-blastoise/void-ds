@@ -1,0 +1,47 @@
+/* @void-ds/css · switch
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Switch (Radix: data-state checked|unchecked). Catalyst proportions: 3px
+   * inset, white thumb with a crisp shadow, alpha track with a hairline ring. */
+  .void-switch {
+    --void-switch-width: 2.25rem;
+    --void-switch-height: 1.25rem;
+    --void-switch-inset: 3px;
+    --void-switch-track: color-mix(in oklab, var(--void-sys-color-text-strong) 16%, transparent);
+    --void-switch-track-checked: var(--void-sys-color-accent);
+    --void-switch-ring: var(--void-sys-color-hairline);
+    --void-switch-thumb: var(--void-sys-color-white);
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: var(--void-switch-width); height: var(--void-switch-height);
+    padding: 0;
+    background: var(--void-switch-track);
+    border: 0;
+    border-radius: var(--void-sys-radius-full);
+    box-shadow: inset 0 0 0 1px var(--void-switch-ring);
+    cursor: pointer;
+    transition: background-color var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-standard);
+  }
+  .void-switch:where([data-size="sm"]) { --void-switch-width: 1.75rem; --void-switch-height: 1rem; --void-switch-inset: 2px; }
+  .void-switch:where([data-size="lg"]) { --void-switch-width: 2.75rem; --void-switch-height: 1.5rem; }
+  .void-switch:hover:not(:disabled, [data-disabled], [data-state="checked"]) { --void-switch-track: color-mix(in oklab, var(--void-sys-color-text-strong) 24%, transparent); }
+  .void-switch[data-state="checked"] {
+    --void-switch-track: var(--void-switch-track-checked);
+    --void-switch-ring: color-mix(in oklab, var(--void-switch-track-checked) 80%, var(--void-sys-color-black));
+  }
+  .void-switch__thumb {
+    position: absolute; top: var(--void-switch-inset); left: var(--void-switch-inset);
+    width: calc(var(--void-switch-height) - 2 * var(--void-switch-inset));
+    aspect-ratio: 1;
+    background: var(--void-switch-thumb);
+    border-radius: 50%;
+    box-shadow: var(--void-sys-shadow-thumb);
+    transition: transform var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out);
+  }
+  .void-switch[data-state="checked"] .void-switch__thumb { transform: translateX(calc(var(--void-switch-width) - var(--void-switch-height))); }
+  .void-choice > .void-switch { margin-top: 0; }
+}

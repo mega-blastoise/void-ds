@@ -1,0 +1,38 @@
+/* @void-ds/css · toast
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Toast: Tailwind "notification". Overlay surface + ring + lg shadow, tone
+   * shows only in the icon; actions are plain buttons; close is a quiet x. */
+  .void-toast {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: var(--void-sys-space-3);
+    align-items: start;
+    width: min(100%, 22.5rem);
+    padding: var(--void-sys-space-4);
+    font: var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+    color: var(--void-sys-color-text);
+    background: var(--void-sys-color-surface-overlay);
+    border: 1px solid var(--void-sys-color-hairline);
+    border-radius: var(--void-sys-radius-lg);
+    box-shadow: var(--void-sys-shadow-lg);
+    z-index: var(--void-sys-z-toast);
+  }
+  .void-toast:not(:has(> .void-icon, > .void-avatar)) { grid-template-columns: 1fr auto; }
+  .void-toast > :is(.void-icon, .void-avatar) { grid-row: 1 / span 3; }
+  .void-toast > .void-icon { width: 1.25rem; height: 1.25rem; color: var(--void-tone); }
+  .void-toast__title { font-weight: 500; color: var(--void-sys-color-text-strong); }
+  .void-toast__description { grid-column: -3 / -2; margin-top: 0.125rem; color: var(--void-sys-color-text-muted); }
+  .void-toast__actions { grid-column: -3 / -2; display: flex; gap: var(--void-sys-space-4); margin-top: var(--void-sys-space-3); }
+  .void-toast__close { grid-column: -2; grid-row: 1; margin: -0.25rem -0.25rem 0 0; }
+  .void-toast:where([data-variant="inverted"]) {
+    color: var(--void-sys-color-surface-0);
+    background: var(--void-sys-color-text-strong);
+    border-color: transparent;
+  }
+  .void-toast:where([data-variant="inverted"]) :is(.void-toast__title, .void-toast__description) { color: inherit; }
+  .void-toast:where([data-variant="inverted"]) .void-toast__description { opacity: 0.75; }
+}

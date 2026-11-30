@@ -1,0 +1,101 @@
+/* @void-ds/css · tabs
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+/* Private transient-state variables (SPEC §5.2 rule 2): never inherited. */
+@property --_void-tab-fg { syntax: "*"; inherits: false; }
+
+@layer void.components {
+
+  /* Tabs (Radix: data-state active|inactive, data-orientation)
+   * list variant  line (default; Tailwind underline tabs, 24px rhythm)
+   *               | pills (Chakra subtle) | enclosed (segmented, raised active) */
+  .void-tabs__list {
+    --void-tabs-gap: var(--void-sys-space-6);
+    display: flex;
+    gap: var(--void-tabs-gap);
+    border-bottom: 1px solid var(--void-sys-color-hairline);
+  }
+  .void-tabs__trigger {
+    --void-tab-fg: var(--void-sys-color-text-muted);
+    --void-tab-fg-hover: var(--void-sys-color-text-strong);
+    --void-tab-fg-active: var(--void-sys-color-text-strong);
+    --void-tab-indicator: var(--void-sys-color-accent);
+    appearance: none;
+    position: relative;
+    display: inline-flex; align-items: center; gap: var(--void-sys-space-2);
+    height: 2.75rem;
+    padding: 0 0.125rem;
+    font: 500 var(--void-sys-text-sm)/1 var(--void-sys-font-ui);
+    white-space: nowrap;
+    color: var(--_void-tab-fg, var(--void-tab-fg));
+    background: none;
+    border: 0;
+    border-radius: var(--void-sys-radius-sm);
+    cursor: pointer;
+    transition: color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard);
+  }
+  .void-tabs__trigger > .void-icon { width: 1rem; height: 1rem; color: var(--void-sys-color-text-subtle); }
+  .void-tabs__trigger::after {
+    content: ""; position: absolute; inset-inline: 0; bottom: -1px;
+    height: 2px; border-radius: 2px 2px 0 0;
+    background: transparent;
+    transition: background-color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard);
+  }
+  .void-tabs__trigger:hover:not([data-disabled]) { --_void-tab-fg: var(--void-tab-fg-hover); }
+  /* Pseudo-elements can't read non-inheriting private vars; set ::after directly. */
+  .void-tabs__trigger:hover:not([data-disabled], [data-state="active"])::after { background: var(--void-sys-color-hairline-strong); }
+  .void-tabs__trigger[data-state="active"] { --void-tab-fg: var(--void-tab-fg-active); }
+  .void-tabs__trigger[data-state="active"] > .void-icon { color: var(--void-tab-indicator); }
+  .void-tabs__trigger[data-state="active"]::after { background: var(--void-tab-indicator); }
+  .void-tabs__trigger[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+  .void-tabs__count {
+    display: inline-grid; place-items: center;
+    min-width: 1.25rem; height: 1.25rem; padding: 0 0.375rem;
+    font: 500 var(--void-sys-text-xs)/1 var(--void-sys-font-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--void-sys-color-text-muted);
+    background: var(--void-sys-color-fill-active);
+    border-radius: var(--void-sys-radius-full);
+  }
+  .void-tabs__trigger[data-state="active"] > .void-tabs__count { color: var(--void-sys-color-accent); background: var(--void-sys-color-accent-wash); }
+  .void-tabs__content { padding-top: var(--void-sys-space-4); font: var(--void-sys-text-sm)/var(--void-sys-leading-normal) var(--void-sys-font-ui); color: var(--void-sys-color-text); }
+
+  .void-tabs__list:where([data-variant="pills"]) { --void-tabs-gap: var(--void-sys-space-1); border-bottom: 0; }
+  .void-tabs__list:where([data-variant="pills"]) .void-tabs__trigger { height: var(--void-sys-size-control-sm); padding: 0 var(--void-sys-space-3); border-radius: var(--void-sys-radius-md); }
+  .void-tabs__list:where([data-variant="pills"]) .void-tabs__trigger::after { display: none; }
+  .void-tabs__list:where([data-variant="pills"]) .void-tabs__trigger:hover:not([data-disabled], [data-state="active"]) { background: var(--void-sys-color-fill-hover); }
+  .void-tabs__list:where([data-variant="pills"]) .void-tabs__trigger[data-state="active"] { --void-tab-fg-active: var(--void-sys-color-accent); background: var(--void-sys-color-accent-wash); }
+
+  /* Enclosed tabs and the Segmented control share one look. */
+  .void-tabs__list:where([data-variant="enclosed"]), .void-segmented {
+    display: inline-flex; gap: 2px;
+    padding: 3px;
+    background: var(--void-sys-color-fill-hover);
+    border: 0;
+    border-radius: var(--void-sys-radius-md);
+    box-shadow: inset 0 0 0 1px var(--void-sys-color-hairline);
+  }
+  :where(.void-tabs__list[data-variant="enclosed"]) .void-tabs__trigger { height: calc(var(--void-sys-size-control-sm) - 6px); padding: 0 var(--void-sys-space-3); border-radius: calc(var(--void-sys-radius-md) - 3px); }
+  :where(.void-tabs__list[data-variant="enclosed"]) .void-tabs__trigger::after { display: none; }
+  :where(.void-tabs__list[data-variant="enclosed"]) .void-tabs__trigger[data-state="active"],
+  .void-segmented__item[data-state="on"] {
+    color: var(--void-sys-color-text-strong);
+    background: var(--void-sys-color-surface-selected);
+    box-shadow: var(--void-sys-shadow-sm), 0 0 0 1px var(--void-sys-color-hairline);
+  }
+  .void-segmented__item {
+    appearance: none;
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    height: calc(var(--void-sys-size-control-xs) - 6px);
+    padding: 0 0.625rem;
+    font: 500 var(--void-sys-text-xs)/1 var(--void-sys-font-ui);
+    color: var(--void-sys-color-text-muted);
+    background: none; border: 0;
+    border-radius: calc(var(--void-sys-radius-md) - 3px);
+    cursor: pointer;
+    transition: color var(--void-sys-motion-duration-fast), background-color var(--void-sys-motion-duration-fast), box-shadow var(--void-sys-motion-duration-fast);
+  }
+  .void-segmented__item > .void-icon { width: 0.875rem; height: 0.875rem; }
+  .void-segmented__item:hover:not([data-state="on"]) { color: var(--void-sys-color-text-strong); }
+}

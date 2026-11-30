@@ -1,0 +1,13 @@
+/* @void-ds/css · scroll-area
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* ScrollArea (Radix ScrollArea) */
+  .void-scroll-area { position: relative; overflow: hidden; border: 1px solid var(--void-sys-color-hairline); border-radius: var(--void-sys-radius-md); background: var(--void-sys-color-surface-raised); }
+  .void-scroll-area__viewport { width: 100%; height: 100%; }
+  .void-scroll-area__scrollbar { position: absolute; top: 2px; right: 2px; bottom: 2px; width: 10px; padding: 2px; transition: width var(--void-sys-motion-duration-fast); }
+  .void-scroll-area__thumb { width: 100%; height: 30%; border-radius: var(--void-sys-radius-full); background: var(--void-sys-color-hairline-strong); }
+  .void-scroll-area__scrollbar:hover .void-scroll-area__thumb { background: color-mix(in oklab, var(--void-sys-color-text-strong) 35%, transparent); }
+}

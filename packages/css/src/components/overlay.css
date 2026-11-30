@@ -1,0 +1,79 @@
+/* @void-ds/css · overlay
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Overlay surfaces: Select content, Dropdown menu, Popover
+   * Catalyst/Chakra: overlay surface (lighter than the page in dark mode),
+   * 1px alpha ring, lg shadow, 4px inner padding, item radius = outer − padding,
+   * and a short scale-fade from Radix's transform origin. */
+  :where(.void-select-content, .void-popover, .void-menu) {
+    --void-overlay-bg: var(--void-sys-color-surface-overlay);
+    --void-overlay-ring: var(--void-sys-color-hairline);
+    --void-overlay-radius: var(--void-sys-radius-lg);
+    --void-overlay-padding: 0.25rem;
+    min-width: 12rem;
+    color: var(--void-sys-color-text);
+    background: var(--void-overlay-bg);
+    border: 1px solid var(--void-overlay-ring);
+    border-radius: var(--void-overlay-radius);
+    box-shadow: var(--void-sys-shadow-lg);
+    z-index: var(--void-sys-z-overlay);
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin, var(--radix-popover-content-transform-origin, var(--radix-select-content-transform-origin, top center)));
+  }
+  :where(.void-select-content, .void-popover, .void-menu, .void-tooltip)[data-state="open"],
+  :where(.void-tooltip)[data-state="delayed-open"] {
+    animation: void-pop-in var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out);
+  }
+  @keyframes void-pop-in { from { opacity: 0; transform: scale(0.96); } }
+  :where(.void-select-content, .void-menu) {
+    padding: var(--void-overlay-padding);
+    font: var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+  }
+  :where(.void-select-item, .void-menu__item) {
+    --void-item-bg-highlighted: var(--void-sys-color-fill-hover);
+    --void-item-fg-highlighted: var(--void-sys-color-text-strong);
+    --void-item-icon: var(--void-sys-color-text-subtle);
+    position: relative;
+    display: flex; align-items: center; gap: var(--void-sys-space-2);
+    min-height: 2rem;
+    padding: 0 var(--void-sys-space-2);
+    color: var(--void-sys-color-text);
+    border-radius: calc(var(--void-overlay-radius) - var(--void-overlay-padding));
+    cursor: default;
+    user-select: none;
+    outline: none;
+  }
+  :where(.void-select-item, .void-menu__item) > .void-icon:not(.void-item-indicator) { width: 1rem; height: 1rem; color: var(--void-item-icon); }
+  :where(.void-select-item, .void-menu__item)[data-highlighted] {
+    color: var(--void-item-fg-highlighted);
+    background: var(--void-item-bg-highlighted);
+    --void-item-icon: currentColor;
+  }
+  :where(.void-select-item, .void-menu__item)[data-disabled] { color: var(--void-sys-color-text-subtle); --void-item-icon: var(--void-sys-color-text-subtle); opacity: 0.7; pointer-events: none; }
+  /* Menu checkbox/radio items and inset items reserve a leading gutter. */
+  .void-menu__item:where([data-inset], [role="menuitemcheckbox"], [role="menuitemradio"]) { padding-inline-start: 1.75rem; }
+  .void-menu__item > .void-item-indicator { position: absolute; inset-inline-start: 0.5rem; width: 0.875rem; height: 0.875rem; color: var(--void-sys-color-text-strong); stroke-width: 2.5; }
+  /* Select items show their check at the end (Tailwind/Radix Themes). */
+  .void-select-item { padding-inline-end: 2rem; }
+  .void-select-item > .void-item-indicator { position: absolute; inset-inline-end: 0.5rem; width: 1rem; height: 1rem; color: var(--void-sys-color-accent); stroke-width: 2.5; }
+  .void-select-item[data-state="checked"] { font-weight: 500; color: var(--void-sys-color-text-strong); }
+  .void-menu__item:where([data-variant="danger"]) {
+    color: var(--void-sys-color-danger-fg);
+    --void-item-icon: var(--void-sys-color-danger-fg);
+    --void-item-bg-highlighted: var(--void-sys-color-danger-wash);
+    --void-item-fg-highlighted: var(--void-sys-color-danger-fg);
+  }
+  .void-menu__shortcut { margin-inline-start: auto; padding-inline-start: var(--void-sys-space-6); font: var(--void-sys-text-xs)/1 var(--void-sys-font-ui); letter-spacing: 0.08em; color: var(--void-sys-color-text-subtle); }
+  .void-menu__sub-icon { margin-inline-start: auto; width: 1rem; height: 1rem; color: var(--void-sys-color-text-subtle); }
+  :where(.void-menu, .void-select-content) .void-menu__label {
+    padding: 0.375rem var(--void-sys-space-2) 0.25rem;
+    font: 500 var(--void-sys-text-xs)/1rem var(--void-sys-font-ui);
+    color: var(--void-sys-color-text-subtle);
+  }
+  :where(.void-menu, .void-select-content) .void-separator { margin: var(--void-overlay-padding) calc(-1 * var(--void-overlay-padding)); width: auto; }
+  .void-menu__header { display: grid; gap: 0.125rem; padding: var(--void-sys-space-2) var(--void-sys-space-2) var(--void-sys-space-1); }
+  .void-menu__header > b { font-weight: 500; color: var(--void-sys-color-text-strong); }
+  .void-menu__header > span { font-size: var(--void-sys-text-xs); color: var(--void-sys-color-text-muted); }
+}

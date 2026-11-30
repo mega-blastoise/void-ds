@@ -319,6 +319,17 @@ Specificity is kept flat by wrapping modifiers in `:where()` where needed. Targe
 - `@void-ds/css/base.css`, `@void-ds/css/reset.css`.
 - Built with `Bun.build` CSS bundling (resolves the `@import` graph, minifies, and emits source maps). No PostCSS unless OQ-6 requires fallbacks.
 
+**As built (Phase 2, 2026-11-30):**
+- **Sources:** `packages/css/src/{reset,base,index}.css` plus `src/components/*.css`, one file per component, in the cascade order listed in `components.txt`. Each private state variable is registered with `@property` in the file that owns it.
+- **Bundling, deviation from above:** `build.ts` inlines the `@import` graph verbatim instead of using `Bun.build`. Bun's CSS lowering rewrites `light-dark()` into `--buncss-*` fallbacks that resolve where a token is *declared* (`:root`), which breaks nested `[data-void-mode]` subtrees (§5.5).
+- **Outputs:** `dist/void.css` (everything, including `@void-ds/tokens/css/all`), `void.min.css`, `reset.css`, `base.css`, and `components/<name>.css`, each with the shared focus/tone rules prepended.
+- **lint:css** is Stylelint built-ins configured in `@void-ds/lint`:
+  - bans colour literals and `!important`;
+  - enforces the class and custom-property patterns;
+  - sets a specificity ceiling of `0,4,2`, which locks today's worst case. The (0,2,0) target in §6.2 remains a goal.
+- **Literal lengths are allowed** in component variable defaults. The remaining colour literals moved to tokens: `--void-sys-color-white`, `--void-sys-color-black`, `--void-sys-shadow-thumb`.
+- **check:refs** is `packages/lint/check-refs.ts`. It checks that `var(--void-*)` resolves, that private variables are registered and never set outside the CSS package, and that component selectors target `.void-*` or `[data-*]`.
+
 ### 6.4 Component polish recipe
 
 The stickersheet components follow one shared recipe, distilled from Chakra v3's source recipes and Tailwind Plus / Catalyst (details and the per-component table: `docs/research/ui-kit-polish.md`):
@@ -475,7 +486,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 |---|---|---|
 | **0 — Alignment** | ✅ **Complete 2026-11-30.** ✅ `stickersheet/palette.html` (palette v2, crimson danger) · ✅ `stickersheet/stickersheet.html` (polished components) · ✅ root scaffold (Bun workspaces, Turborepo, `@void-ds/tsconfig`, Changesets, `AGENTS.md`, package skeletons). Root scaffold (workspace, turbo, tsconfig, AGENTS.md). **`stickersheet/palette.html`**: 2–4 brand palette candidates (see below), each showing ramps, semantic roles in light and dark, live contrast badges, and sample UI. **`stickersheet/stickersheet.html`**: every T1–T4 component × variant × size × state (default, hover, focus-visible, active, disabled, invalid, loading, open) × mode, in static HTML+CSS already written in the §5.2 / §6.2 conventions. Forced states are shown by setting comp vars inline. No JS frameworks and no build step. | **GATE 0** (requester): palette chosen, inventory and state matrix approved, naming convention approved. Stickersheet CSS is promoted as the seed of `@void-ds/css`. |
 | 1 — Tokens | ✅ **Built 2026-11-30** (branch `phase-1/tokens`). DTCG sources, SD build, all §5.6 outputs, contrast gate, `check:refs`, consumer CLI, Nebula example, tests, publint + attw clean. | ✅ The stickersheet and palette page load `packages/tokens/dist`, and `brands.js` is retired. Before/after renders were **pixel-identical** across all six themes and the palette page, with animations frozen. That was before the deliberate neutral gamut fix (max Δ 4/255). |
-| 2 — CSS | Layers, reset, base, T1–T2 component CSS, lint rules. | Lint + refs green. |
+| 2 — CSS | ✅ **Built 2026-11-30.** Layers, reset, base, all T1–T4 component CSS (29 files), Stylelint config, check-refs, tests. The stickersheet and palette page load `packages/css/dist/void.css`. | ✅ Lint and refs green. The palette page is pixel-identical. The stickersheet's only change is pagination digits, which became tabular as intended once the reset let `font-variant-numeric` reach buttons. |
 | 3 — React T1–T2 + Storybook + Chromatic | Components, meta, stories, tests, CI. | Chromatic baseline accepted. **GATE 1** (requester). |
 | 4 — React T3–T4 | Overlays, navigation, portals, ThemeProvider. | All guardrails green. |
 | 5 — Elements v1 | Base class, the §8.2 subset, CEM, Storybook B. | Visual parity with React stories. |

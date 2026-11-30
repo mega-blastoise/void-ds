@@ -1,0 +1,14 @@
+/* @void-ds/css · reset
+ * Deliberately small: only what Void DS components rely on. Every rule is in
+ * @layer void.reset and wrapped in :where(), so any consumer CSS wins. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(html) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; tab-size: 4; }
+  :where(body) { margin: 0; }
+  :where(button, input, select, textarea) { font: inherit; letter-spacing: inherit; }
+  :where(img, picture, video, canvas) { max-width: 100%; }
+  :where(p, h1, h2, h3, h4, h5, h6) { overflow-wrap: break-word; }
+  :where([hidden]:not([hidden="until-found"])) { display: none; }
+}

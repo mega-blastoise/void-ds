@@ -1,0 +1,33 @@
+/* @void-ds/css · field
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* ══ T2 Forms ═════════════════════════════════════════════════════════ */
+
+  /* Label · Field
+   * Field anatomy (Catalyst): label → description → control → hint | error.
+   * An optional corner hint ("Optional", a counter) sits opposite the label. */
+  .void-label {
+    font: 500 var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+    color: var(--void-sys-color-text-strong);
+  }
+  .void-label[data-required]::after { content: " *"; color: var(--void-sys-color-danger-fg); }
+  .void-label:where([data-disabled]) { color: var(--void-sys-color-text-subtle); }
+
+  .void-field { display: grid; gap: 0.375rem; align-content: start; min-width: 0; }
+  .void-field__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--void-sys-space-3); }
+  .void-field__corner { font: var(--void-sys-text-xs)/1.25rem var(--void-sys-font-ui); color: var(--void-sys-color-text-subtle); }
+  .void-field__description { margin: -0.125rem 0 0.125rem; font: var(--void-sys-text-sm)/1.4 var(--void-sys-font-ui); color: var(--void-sys-color-text-muted); }
+  .void-field__hint { margin: 0; font: 0.8125rem/1.4 var(--void-sys-font-ui); color: var(--void-sys-color-text-muted); }
+  .void-field__error {
+    margin: 0;
+    display: flex; gap: 0.375rem; align-items: flex-start;
+    font: 0.8125rem/1.4 var(--void-sys-font-ui);
+    color: var(--void-sys-color-danger-fg);
+  }
+  .void-field__error > .void-icon { width: 1rem; height: 1rem; margin-top: 0.0625rem; }
+  .void-fieldset { display: grid; gap: var(--void-sys-space-4); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .void-fieldset__legend { padding: 0; font: 600 var(--void-sys-text-md)/1.5 var(--void-sys-font-ui); color: var(--void-sys-color-text-strong); }
+}

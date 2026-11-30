@@ -1,0 +1,50 @@
+/* @void-ds/css · alert
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* ══ T4 Navigation & feedback ═════════════════════════════════════════ */
+
+  /* Alert (callout)
+   * variant  soft (default) | surface (+ inset tone ring) | outline | bar (left accent rule)
+   * Tone shows in wash + icon; title medium; actions are soft buttons in the tone. */
+  .void-alert {
+    --void-alert-bg: var(--void-tone-wash);
+    --void-alert-fg: var(--void-tone-fg);
+    --void-alert-icon: var(--void-tone);
+    --void-alert-ring: transparent;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--void-sys-space-3);
+    padding: var(--void-sys-space-4);
+    font: var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+    color: var(--void-alert-fg);
+    background: var(--void-alert-bg);
+    border-radius: var(--void-sys-radius-md);
+    box-shadow: inset 0 0 0 1px var(--void-alert-ring);
+  }
+  .void-alert > :not(.void-icon) { grid-column: 2; }
+  .void-alert > .void-icon { grid-row: 1 / span 3; width: 1.25rem; height: 1.25rem; color: var(--void-alert-icon); }
+  .void-alert:not(:has(> .void-icon)) { grid-template-columns: 1fr; }
+  .void-alert:not(:has(> .void-icon)) > * { grid-column: 1; }
+  .void-alert__title { font-weight: 500; }
+  .void-alert__title + .void-alert__body { margin-top: 0.25rem; }
+  .void-alert__body { color: color-mix(in oklab, var(--void-alert-fg) 88%, var(--void-alert-bg)); }
+  .void-alert__body :where(ul) { margin: 0; padding-inline-start: 1.1rem; }
+  .void-alert__actions { display: flex; flex-wrap: wrap; gap: var(--void-sys-space-2); margin-top: var(--void-sys-space-3); }
+  /* Soft buttons sit one step deeper than the alert's own wash (Tailwind: red-100 on red-50). */
+  .void-alert__actions > .void-button:where([data-variant="soft"]) {
+    --void-button-bg: var(--void-tone-muted);
+    --void-button-bg-hover: color-mix(in oklab, var(--void-tone) 34%, var(--void-sys-color-surface-0));
+    --void-button-bg-active: var(--void-button-bg-hover);
+  }
+  .void-alert__actions > .void-button:where([data-variant="ghost"]) { --void-button-bg-hover: var(--void-tone-muted); }
+  .void-alert:where([data-variant="surface"]) { --void-alert-ring: color-mix(in oklab, var(--void-tone) 28%, transparent); }
+  .void-alert:where([data-variant="outline"]) { --void-alert-bg: transparent; --void-alert-ring: var(--void-tone-border); }
+  .void-alert:where([data-variant="bar"]) {
+    border-inline-start: 4px solid var(--void-tone);
+    border-radius: 0 var(--void-sys-radius-md) var(--void-sys-radius-md) 0;
+  }
+  .void-alert:where([data-tone="neutral"], :not([data-tone])) { --void-alert-fg: var(--void-sys-color-text-strong); }
+}

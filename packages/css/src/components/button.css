@@ -1,0 +1,206 @@
+/* @void-ds/css · button
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+/* Private transient-state variables (SPEC §5.2 rule 2): never inherited. */
+@property --_void-button-bg { syntax: "*"; inherits: false; }
+@property --_void-button-fg { syntax: "*"; inherits: false; }
+@property --_void-button-border { syntax: "*"; inherits: false; }
+@property --_void-button-lift { syntax: "*"; inherits: false; }
+@property --_void-button-shadow { syntax: "*"; inherits: false; }
+
+@layer void.components {
+
+  /* ── Button · IconButton · ButtonGroup ──────────────────────────────────
+   * variant  solid (default) | soft | outline | ghost | plain
+   *          aliases: secondary = raised neutral outline, danger = solid + danger tone
+   * tone     accent (default) | neutral | info | success | warning | danger
+   * size     xs | sm | md (default) | lg      icon-only: data-icon-only
+   * Polish (Catalyst, Chakra): solid fills get a 1px edge a step darker than the
+   * fill, a 1px inset top highlight and an xs shadow; the neutral outline is the
+   * raised "white" secondary button; icons sit one step quieter than the label
+   * in neutral variants; loading keeps the button's width. */
+  .void-button {
+    --void-button-bg: var(--void-tone-solid);
+    --void-button-bg-hover: var(--void-tone-solid-hover);
+    --void-button-bg-active: var(--void-tone-solid-hover);
+    --void-button-fg: var(--void-tone-on);
+    --void-button-fg-hover: var(--void-tone-on);
+    --void-button-border: color-mix(in oklab, var(--void-tone-solid) 80%, var(--void-sys-color-black));
+    --void-button-border-hover: color-mix(in oklab, var(--void-tone-solid-hover) 80%, var(--void-sys-color-black));
+    --void-button-shadow: var(--void-sys-shadow-xs), var(--void-sys-shadow-inset-highlight);
+    --void-button-shadow-hover: var(--void-sys-shadow-hover), var(--void-sys-shadow-inset-highlight);
+    --void-button-shadow-active: none;
+    --void-button-lift-hover: var(--void-sys-hover-lift, 0px);
+    --void-button-icon: currentColor;
+    --void-button-icon-hover: currentColor;
+    --void-button-height: var(--void-sys-size-control-md);
+    --void-button-px: 0.875rem;
+    --void-button-gap: 0.5rem;
+    --void-button-font-size: var(--void-sys-text-sm);
+    --void-button-icon-size: 1rem;
+    --void-button-radius: var(--void-sys-radius-md);
+
+    appearance: none;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: var(--void-button-gap);
+    height: var(--void-button-height);
+    min-width: var(--void-button-height);
+    padding: 0 var(--void-button-px);
+    font-family: var(--void-sys-font-ui);
+    font-size: var(--void-button-font-size);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--_void-button-fg, var(--void-button-fg));
+    background: var(--_void-button-bg, var(--void-button-bg));
+    border: 1px solid var(--_void-button-border, var(--void-button-border));
+    border-radius: var(--void-button-radius);
+    box-shadow: var(--_void-button-shadow, var(--void-button-shadow));
+    transform: translateY(var(--_void-button-lift, 0px));
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, color, border-color, box-shadow, transform;
+    transition-duration: var(--void-sys-motion-duration-fast);
+    transition-timing-function: var(--void-sys-motion-ease-standard);
+  }
+  .void-button > .void-icon {
+    width: var(--void-button-icon-size); height: var(--void-button-icon-size);
+    margin-inline: -0.125rem;
+    color: var(--void-button-icon);
+    transition: color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard);
+  }
+
+  /* Variants */
+  .void-button:where([data-variant="soft"]) {
+    --void-button-bg: var(--void-tone-wash);
+    --void-button-bg-hover: var(--void-tone-muted);
+    --void-button-bg-active: var(--void-tone-muted);
+    --void-button-fg: var(--void-tone-fg);
+    --void-button-fg-hover: var(--void-tone-fg);
+    --void-button-border: transparent;
+    --void-button-border-hover: transparent;
+    --void-button-shadow: none;
+    --void-button-shadow-hover: none;
+    --void-button-lift-hover: 0px;
+  }
+  .void-button:where([data-variant="outline"]) {
+    --void-button-bg: transparent;
+    --void-button-bg-hover: var(--void-tone-wash);
+    --void-button-bg-active: var(--void-tone-muted);
+    --void-button-fg: var(--void-tone-fg);
+    --void-button-fg-hover: var(--void-tone-fg);
+    --void-button-border: var(--void-tone-border);
+    --void-button-border-hover: var(--void-tone);
+    --void-button-shadow: none;
+    --void-button-shadow-hover: none;
+    --void-button-lift-hover: 0px;
+  }
+  /* Raised neutral outline: the workhorse secondary button. */
+  .void-button:where([data-variant="secondary"], [data-variant="outline"][data-tone="neutral"]) {
+    --void-button-bg: var(--void-sys-color-surface-raised);
+    --void-button-bg-hover: color-mix(in oklab, var(--void-sys-color-surface-raised), var(--void-sys-color-text-strong) 4%);
+    --void-button-bg-active: color-mix(in oklab, var(--void-sys-color-surface-raised), var(--void-sys-color-text-strong) 8%);
+    --void-button-fg: var(--void-sys-color-text-strong);
+    --void-button-fg-hover: var(--void-sys-color-text-strong);
+    --void-button-border: var(--void-sys-color-hairline-strong);
+    --void-button-border-hover: color-mix(in oklab, var(--void-sys-color-text-strong) 26%, transparent);
+    --void-button-shadow: var(--void-sys-shadow-xs);
+    --void-button-shadow-hover: var(--void-sys-shadow-xs);
+    --void-button-lift-hover: var(--void-sys-hover-lift, 0px);
+    --void-button-icon: var(--void-sys-color-text-subtle);
+    --void-button-icon-hover: var(--void-sys-color-text-muted);
+  }
+  .void-button:where([data-variant="ghost"]) {
+    --void-button-bg: transparent;
+    --void-button-bg-hover: var(--void-tone-wash);
+    --void-button-bg-active: var(--void-tone-muted);
+    --void-button-fg: var(--void-tone-fg);
+    --void-button-fg-hover: var(--void-tone-fg);
+    --void-button-border: transparent;
+    --void-button-border-hover: transparent;
+    --void-button-shadow: none;
+    --void-button-shadow-hover: none;
+    --void-button-lift-hover: 0px;
+  }
+  .void-button:where([data-variant="ghost"][data-tone="neutral"]) {
+    --void-button-fg: var(--void-sys-color-text);
+    --void-button-fg-hover: var(--void-sys-color-text-strong);
+    --void-button-icon: var(--void-sys-color-text-muted);
+    --void-button-icon-hover: var(--void-sys-color-text-strong);
+  }
+  .void-button:where([data-variant="plain"]) {
+    --void-button-bg: transparent;
+    --void-button-bg-hover: transparent;
+    --void-button-bg-active: transparent;
+    --void-button-fg: var(--void-tone-fg);
+    --void-button-fg-hover: var(--void-tone-solid-hover);
+    --void-button-border: transparent;
+    --void-button-border-hover: transparent;
+    --void-button-shadow: none;
+    --void-button-shadow-hover: none;
+    --void-button-lift-hover: 0px;
+    --void-button-px: 0;
+    min-width: 0;
+    height: auto;
+  }
+  .void-button:where([data-variant="plain"][data-tone="neutral"]) { --void-button-fg: var(--void-sys-color-text-muted); --void-button-fg-hover: var(--void-sys-color-text-strong); }
+
+  /* Sizes */
+  .void-button:where([data-size="xs"]) {
+    --void-button-height: var(--void-sys-size-control-xs);
+    --void-button-px: 0.5rem;
+    --void-button-gap: 0.25rem;
+    --void-button-font-size: var(--void-sys-text-xs);
+    --void-button-icon-size: 0.875rem;
+    --void-button-radius: var(--void-sys-radius-sm);
+  }
+  .void-button:where([data-size="sm"]) {
+    --void-button-height: var(--void-sys-size-control-sm);
+    --void-button-px: 0.75rem;
+    --void-button-gap: 0.375rem;
+    --void-button-font-size: 0.8125rem;
+  }
+  .void-button:where([data-size="lg"]) {
+    --void-button-height: var(--void-sys-size-control-lg);
+    --void-button-px: 1rem;
+    --void-button-font-size: 0.9375rem;
+    --void-button-icon-size: 1.125rem;
+  }
+  .void-button:where([data-icon-only]) { --void-button-px: 0; width: var(--void-button-height); }
+  .void-button:where([data-icon-only]) > .void-icon { margin: 0; }
+  .void-button:where([data-shape="pill"]) { --void-button-radius: var(--void-sys-radius-full); }
+
+  /* States */
+  .void-button:hover:not(:disabled, [data-disabled], [data-loading]) {
+    --_void-button-bg: var(--void-button-bg-hover);
+    --_void-button-fg: var(--void-button-fg-hover);
+    --_void-button-border: var(--void-button-border-hover);
+    --_void-button-shadow: var(--void-button-shadow-hover);
+    --_void-button-lift: var(--void-button-lift-hover);
+  }
+  .void-button:hover:not(:disabled, [data-disabled], [data-loading]) > .void-icon { color: var(--void-button-icon-hover); }
+  .void-button:where([data-variant="plain"]):hover:not(:disabled, [data-disabled]) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .void-button:active:not(:disabled, [data-disabled], [data-loading]) {
+    --_void-button-bg: var(--void-button-bg-active);
+    --_void-button-fg: var(--void-button-fg-hover);
+    --_void-button-shadow: var(--void-button-shadow-active);
+    --_void-button-lift: 0px;
+  }
+  .void-button:is(:disabled, [data-disabled]) { opacity: 0.5; cursor: not-allowed; --_void-button-shadow: none; }
+  .void-button[data-loading] { cursor: progress; }
+  .void-button[data-loading] > :not(.void-spinner) { visibility: hidden; }
+  .void-button[data-loading] > .void-spinner { position: absolute; inset: 0; margin: auto; }
+
+  /* ButtonGroup: attached buttons share edges (Tailwind "button group"). */
+  .void-button-group { display: inline-flex; isolation: isolate; border-radius: var(--void-sys-radius-md); box-shadow: var(--void-sys-shadow-xs); }
+  .void-button-group > .void-button { --void-button-shadow: none; --void-button-shadow-hover: none; --void-button-lift-hover: 0px; border-radius: 0; }
+  .void-button-group > .void-button + .void-button { margin-inline-start: -1px; }
+  .void-button-group > .void-button:first-child { border-start-start-radius: var(--void-button-radius); border-end-start-radius: var(--void-button-radius); }
+  .void-button-group > .void-button:last-child { border-start-end-radius: var(--void-button-radius); border-end-end-radius: var(--void-button-radius); }
+  .void-button-group > .void-button:is(:hover, :focus-visible, [aria-current], [data-state="on"]) { z-index: 1; }
+}

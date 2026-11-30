@@ -1,0 +1,26 @@
+/* @void-ds/css · popover
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Popover: overlay surface, optional header/footer, no arrow by default. */
+  .void-popover {
+    --void-popover-width: 20rem;
+    width: min(100vw - 2rem, var(--void-popover-width));
+    padding: var(--void-sys-space-4);
+    font: var(--void-sys-text-sm)/1.5 var(--void-sys-font-ui);
+  }
+  .void-popover__header { display: grid; gap: 0.125rem; margin-bottom: var(--void-sys-space-3); }
+  .void-popover__title { margin: 0; font-weight: 600; color: var(--void-sys-color-text-strong); }
+  .void-popover__description { margin: 0; color: var(--void-sys-color-text-muted); }
+  .void-popover__footer {
+    display: flex; justify-content: flex-end; gap: var(--void-sys-space-2);
+    margin: var(--void-sys-space-4) calc(-1 * var(--void-sys-space-4)) calc(-1 * var(--void-sys-space-4));
+    padding: var(--void-sys-space-3) var(--void-sys-space-4);
+    background: var(--void-sys-color-fill-hover);
+    border-top: 1px solid var(--void-sys-color-hairline);
+    border-radius: 0 0 calc(var(--void-overlay-radius) - 1px) calc(var(--void-overlay-radius) - 1px);
+  }
+  .void-popover__arrow { display: block; fill: var(--void-overlay-bg); stroke: var(--void-overlay-ring); }
+}

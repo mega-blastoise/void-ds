@@ -1,0 +1,23 @@
+/* @void-ds/css · spinner
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Spinner: a quiet track with a moving arc. */
+  .void-spinner {
+    --void-spinner-size: 1em;
+    --void-spinner-width: 2px;
+    display: inline-block;
+    flex: none;
+    width: var(--void-spinner-size); height: var(--void-spinner-size);
+    border: var(--void-spinner-width) solid color-mix(in oklab, currentColor 22%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: void-spin var(--void-sys-motion-duration-spin) linear infinite;
+  }
+  .void-spinner:where([data-size="sm"]) { --void-spinner-size: 0.875rem; }
+  .void-spinner:where([data-size="lg"]) { --void-spinner-size: 1.5rem; --void-spinner-width: 2.5px; }
+  .void-spinner:where([data-size="xl"]) { --void-spinner-size: 2rem; --void-spinner-width: 3px; }
+  @keyframes void-spin { to { transform: rotate(1turn); } }
+}

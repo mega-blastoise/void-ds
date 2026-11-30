@@ -1,0 +1,47 @@
+/* @void-ds/css · accordion
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Accordion (Radix: data-state open|closed)
+   * variant  line (default; FAQ list with hairline dividers) | enclosed (separate raised items) */
+  .void-accordion { border-top: 1px solid var(--void-sys-color-hairline); }
+  .void-accordion__item { border-bottom: 1px solid var(--void-sys-color-hairline); }
+  .void-accordion__trigger {
+    appearance: none;
+    display: flex; width: 100%; align-items: center; justify-content: space-between;
+    gap: var(--void-sys-space-4);
+    padding: var(--void-sys-space-4) var(--void-sys-space-1);
+    font: 500 var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+    text-align: start;
+    color: var(--void-sys-color-text-strong);
+    background: none; border: 0;
+    border-radius: var(--void-sys-radius-sm);
+    cursor: pointer;
+  }
+  .void-accordion__trigger > .void-icon {
+    width: 1rem; height: 1rem;
+    color: var(--void-sys-color-text-subtle);
+    transition: transform var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out), color var(--void-sys-motion-duration-fast);
+  }
+  .void-accordion__trigger:hover:not([data-disabled]) > .void-icon { color: var(--void-sys-color-text-strong); }
+  .void-accordion__trigger[data-state="open"] > .void-icon { transform: rotate(180deg); color: var(--void-sys-color-text-strong); }
+  .void-accordion__trigger[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+  .void-accordion__content {
+    padding: 0 var(--void-sys-space-1) var(--void-sys-space-4);
+    padding-inline-end: var(--void-sys-space-10);
+    font: var(--void-sys-text-sm)/var(--void-sys-leading-normal) var(--void-sys-font-body);
+    color: var(--void-sys-color-text-muted);
+  }
+  .void-accordion__content[data-state="closed"] { display: none; }
+  .void-accordion:where([data-variant="enclosed"]) { display: grid; gap: var(--void-sys-space-2); border: 0; }
+  .void-accordion:where([data-variant="enclosed"]) .void-accordion__item {
+    background: var(--void-sys-color-surface-raised);
+    border: 1px solid var(--void-sys-color-hairline);
+    border-radius: var(--void-sys-radius-lg);
+    box-shadow: var(--void-sys-shadow-xs);
+  }
+  .void-accordion:where([data-variant="enclosed"]) .void-accordion__trigger { padding-inline: var(--void-sys-space-4); border-radius: calc(var(--void-sys-radius-lg) - 1px); }
+  .void-accordion:where([data-variant="enclosed"]) .void-accordion__content { padding-inline: var(--void-sys-space-4) var(--void-sys-space-10); }
+}

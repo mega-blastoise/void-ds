@@ -2,16 +2,40 @@
   "name": "@void-ds/css",
   "version": "0.0.0",
   "private": true,
-  "description": "Framework-free component CSS built on @void-ds/tokens. Same visual contract for React, web components and plain HTML.",
+  "description": "Framework-free component CSS for Void DS: cascade-layered, CSS-variable driven, data-attribute variants. One visual contract for React, web components and plain HTML.",
+  "license": "MIT",
   "type": "module",
-  "files": [
-    "dist"
-  ],
-  "devDependencies": {
-    "@void-ds/tsconfig": "workspace:*"
+  "engines": {
+    "node": ">=20.19",
+    "bun": ">=1.3.14"
   },
   "sideEffects": [
     "**/*.css"
   ],
-  "license": "MIT"
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    ".": "./dist/void.css",
+    "./reset.css": "./dist/reset.css",
+    "./base.css": "./dist/base.css",
+    "./components/*": "./dist/components/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun build.ts",
+    "lint": "stylelint --config ../lint/stylelint.config.js \"src/**/*.css\"",
+    "check": "bun ../lint/check-refs.ts --css src",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@void-ds/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@void-ds/lint": "workspace:*",
+    "@void-ds/tsconfig": "workspace:*",
+    "stylelint": "18.1.0"
+  }
 }

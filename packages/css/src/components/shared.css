@@ -1,0 +1,100 @@
+/* @void-ds/css · shared
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* ── Shared: focus ring, icon, tones ─────────────────────────────────── */
+  /* One focus treatment everywhere (Tailwind/Chakra): a 2px ring in the focus
+   * role, outset by default. Fields use border + soft ring instead (see Input). */
+  :where(.void-button, .void-link, .void-checkbox, .void-radio, .void-switch,
+         .void-tabs__trigger, .void-accordion__trigger, .void-navlink,
+         .void-segmented__item, .void-card[data-interactive],
+         .void-breadcrumb__link, .void-breadcrumb__ellipsis, .void-pagination__link):focus-visible {
+    outline: var(--void-sys-focus-width) solid var(--void-sys-color-focus);
+    outline-offset: var(--void-sys-focus-offset);
+  }
+  /* Items flush in a row or list draw the ring inside their box, so it never
+   * clips against a container edge or collides with a neighbour. */
+  :where(.void-tabs__trigger, .void-accordion__trigger, .void-segmented__item,
+         .void-navlink, .void-pagination__link, .void-button-group > .void-button):focus-visible {
+    outline-offset: var(--void-sys-focus-offset-inset);
+  }
+  :where(.void-breadcrumb__link, .void-breadcrumb__ellipsis):focus-visible { outline-offset: 0; }
+
+  .void-icon {
+    width: 1em; height: 1em;
+    flex: none;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    vertical-align: -0.125em;
+  }
+
+  /* Tone mechanism (Chakra's colorPalette, as CSS vars). Tone-aware components
+   * set neutral defaults on themselves; [data-tone] on the component overrides
+   * them. Components read only --void-tone-*:
+   *   tone   base hue (icons, dots, bars)      fg     text on wash / plain
+   *   wash   subtle fill                      muted  stronger fill (soft hover)
+   *   border ring/edge                        solid  filled background
+   *   solid-hover                             on     text on solid */
+  :where(.void-badge, .void-alert, .void-toast, .void-avatar, .void-dialog__icon),
+  [data-tone="neutral"] {
+    --void-tone: var(--void-sys-color-text-muted);
+    --void-tone-fg: var(--void-sys-color-text-strong);
+    --void-tone-wash: var(--void-sys-color-fill-hover);
+    --void-tone-muted: var(--void-sys-color-fill-active);
+    --void-tone-border: var(--void-sys-color-hairline-strong);
+    --void-tone-solid: var(--void-sys-color-text-strong);
+    --void-tone-solid-hover: color-mix(in oklab, var(--void-sys-color-text-strong) 84%, var(--void-sys-color-surface-0));
+    --void-tone-on: var(--void-sys-color-surface-0);
+  }
+  :where(.void-button, .void-progress), [data-tone="accent"] {
+    --void-tone: var(--void-sys-color-accent);
+    --void-tone-fg: var(--void-sys-color-accent);
+    --void-tone-wash: var(--void-sys-color-accent-wash);
+    --void-tone-muted: var(--void-sys-color-accent-muted);
+    --void-tone-border: color-mix(in oklab, var(--void-sys-color-accent) 45%, transparent);
+    --void-tone-solid: var(--void-sys-color-accent);
+    --void-tone-solid-hover: var(--void-sys-color-accent-hover);
+    --void-tone-on: var(--void-sys-color-accent-fg);
+  }
+  [data-tone="info"] {
+    --void-tone: var(--void-sys-color-info);
+    --void-tone-fg: var(--void-sys-color-info-fg);
+    --void-tone-wash: var(--void-sys-color-info-wash);
+    --void-tone-muted: var(--void-sys-color-info-muted);
+    --void-tone-border: var(--void-sys-color-info-border);
+    --void-tone-solid: var(--void-sys-color-info);
+    --void-tone-solid-hover: var(--void-sys-color-info-hover);
+    --void-tone-on: var(--void-sys-color-info-on);
+  }
+  [data-tone="success"] {
+    --void-tone: var(--void-sys-color-success);
+    --void-tone-fg: var(--void-sys-color-success-fg);
+    --void-tone-wash: var(--void-sys-color-success-wash);
+    --void-tone-muted: var(--void-sys-color-success-muted);
+    --void-tone-border: var(--void-sys-color-success-border);
+    --void-tone-solid: var(--void-sys-color-success);
+    --void-tone-solid-hover: var(--void-sys-color-success-hover);
+    --void-tone-on: var(--void-sys-color-success-on);
+  }
+  [data-tone="warning"] {
+    --void-tone: var(--void-sys-color-warning);
+    --void-tone-fg: var(--void-sys-color-warning-fg);
+    --void-tone-wash: var(--void-sys-color-warning-wash);
+    --void-tone-muted: var(--void-sys-color-warning-muted);
+    --void-tone-border: var(--void-sys-color-warning-border);
+    --void-tone-solid: var(--void-sys-color-warning);
+    --void-tone-solid-hover: var(--void-sys-color-warning-hover);
+    --void-tone-on: var(--void-sys-color-warning-on);
+  }
+  [data-tone="danger"], .void-button[data-variant="danger"] {
+    --void-tone: var(--void-sys-color-danger);
+    --void-tone-fg: var(--void-sys-color-danger-fg);
+    --void-tone-wash: var(--void-sys-color-danger-wash);
+    --void-tone-muted: var(--void-sys-color-danger-muted);
+    --void-tone-border: var(--void-sys-color-danger-border);
+    --void-tone-solid: var(--void-sys-color-danger);
+    --void-tone-solid-hover: var(--void-sys-color-danger-hover);
+    --void-tone-on: var(--void-sys-color-danger-on);
+  }
+}

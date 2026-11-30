@@ -1,0 +1,17 @@
+/* @void-ds/css · select
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Select trigger (Radix Select): a .void-input button with a selector icon. */
+  .void-select-trigger {
+    display: inline-flex; align-items: center; justify-content: space-between;
+    gap: var(--void-sys-space-2);
+    text-align: start;
+    cursor: pointer;
+  }
+  .void-select-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .void-select-trigger[data-placeholder] { --void-input-fg: var(--void-sys-color-text-subtle); }
+  .void-select-trigger > .void-icon { width: 1rem; height: 1rem; margin-inline-end: -0.25rem; color: var(--void-sys-color-text-subtle); }
+}

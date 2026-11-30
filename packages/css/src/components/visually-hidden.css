@@ -1,0 +1,13 @@
+/* @void-ds/css · visually-hidden
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  .void-visually-hidden {
+    /* stylelint-disable-next-line declaration-no-important -- lint-allow: the one sanctioned !important (must beat consumer position rules) */
+    position: absolute !important; /* lint-allow */
+    width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}

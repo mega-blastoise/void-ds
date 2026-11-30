@@ -1,0 +1,35 @@
+/* @void-ds/css · progress
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* Progress (Radix: data-state loading|complete|indeterminate, data-value) */
+  .void-progress {
+    --void-progress-height: 0.5rem;
+    --void-progress-track: var(--void-sys-color-fill-active);
+    --void-progress-fill: var(--void-tone-solid);
+    position: relative;
+    overflow: hidden;
+    height: var(--void-progress-height);
+    background: var(--void-progress-track);
+    border-radius: var(--void-sys-radius-full);
+  }
+  .void-progress:where([data-size="sm"]) { --void-progress-height: 0.25rem; }
+  .void-progress:where([data-size="lg"]) { --void-progress-height: 0.75rem; }
+  .void-progress__indicator {
+    width: 100%; height: 100%;
+    background: var(--void-progress-fill);
+    border-radius: inherit;
+    transition: transform var(--void-sys-motion-duration-slow) var(--void-sys-motion-ease-out);
+  }
+  .void-progress[data-state="indeterminate"] .void-progress__indicator {
+    width: 40%;
+    animation: void-progress-slide calc(var(--void-sys-motion-duration-spin) * 1.75) var(--void-sys-motion-ease-standard) infinite;
+  }
+  .void-progress-field { display: grid; gap: var(--void-sys-space-2); }
+  .void-progress-field__meta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--void-sys-space-3); font: 500 var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui); color: var(--void-sys-color-text-strong); }
+  .void-progress-field__value { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--void-sys-color-text-muted); }
+  .void-progress-field__hint { font: 0.8125rem/1.4 var(--void-sys-font-ui); color: var(--void-sys-color-text-muted); }
+  @keyframes void-progress-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+}

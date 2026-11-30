@@ -1,0 +1,80 @@
+/* @void-ds/css · card
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+/* Private transient-state variables (SPEC §5.2 rule 2): never inherited. */
+@property --_void-card-ring { syntax: "*"; inherits: false; }
+@property --_void-card-lift { syntax: "*"; inherits: false; }
+@property --_void-card-shadow { syntax: "*"; inherits: false; }
+
+@layer void.components {
+
+  /* ── Card ────────────────────────────────────────────────────────────────
+   * Slots: __media, __header (__title, __description, optional action), __body, __footer.
+   * variant  default (raised: hairline ring + xs shadow) | outline | subtle | elevated
+   * Cards with no slots pad their content directly. Interactive cards take the
+   * brand's hover personality (lift, glow) on top of a md shadow. */
+  .void-card {
+    --void-card-bg: var(--void-sys-color-surface-raised);
+    --void-card-fg: var(--void-sys-color-text);
+    --void-card-ring: var(--void-sys-color-hairline);
+    --void-card-ring-hover: var(--void-sys-color-hairline-strong);
+    --void-card-shadow: var(--void-sys-shadow-xs);
+    --void-card-shadow-hover: var(--void-sys-shadow-md), var(--void-sys-shadow-hover);
+    --void-card-padding: 1.25rem;
+    --void-card-radius: var(--void-sys-radius-lg);
+    position: relative;
+    display: flex; flex-direction: column;
+    min-width: 0;
+    color: var(--void-card-fg);
+    font: var(--void-sys-text-sm)/1.5 var(--void-sys-font-ui);
+    background: var(--void-card-bg);
+    border: 1px solid var(--_void-card-ring, var(--void-card-ring));
+    border-radius: var(--void-card-radius);
+    box-shadow: var(--_void-card-shadow, var(--void-card-shadow));
+    transform: translateY(var(--_void-card-lift, 0px));
+    transition-property: border-color, box-shadow, transform;
+    transition-duration: var(--void-sys-motion-duration-base);
+    transition-timing-function: var(--void-sys-motion-ease-standard);
+  }
+  .void-card:not(:has(> :is(.void-card__header, .void-card__body, .void-card__footer, .void-card__media))) {
+    gap: var(--void-sys-space-2);
+    padding: var(--void-card-padding);
+  }
+  .void-card:where([data-size="sm"]) { --void-card-padding: 1rem; }
+  .void-card:where([data-size="lg"]) { --void-card-padding: 1.5rem; }
+  .void-card:where([data-variant="outline"]) { --void-card-bg: transparent; --void-card-ring: var(--void-sys-color-border); --void-card-shadow: none; }
+  .void-card:where([data-variant="subtle"]) { --void-card-bg: var(--void-sys-color-fill-hover); --void-card-ring: transparent; --void-card-shadow: none; }
+  .void-card:where([data-variant="elevated"]) { --void-card-shadow: var(--void-sys-shadow-lg); }
+
+  .void-card__media { margin: -1px -1px 0; overflow: hidden; border-radius: var(--void-card-radius) var(--void-card-radius) 0 0; }
+  .void-card__media > * { display: block; width: 100%; }
+  .void-card__header { display: flex; align-items: flex-start; gap: var(--void-sys-space-4); padding: var(--void-card-padding) var(--void-card-padding) 0; }
+  .void-card__header > :first-child { flex: 1; min-width: 0; display: grid; gap: var(--void-sys-space-1); }
+  .void-card__header:last-child { padding-bottom: var(--void-card-padding); }
+  .void-card__title {
+    margin: 0;
+    font: var(--void-sys-heading-weight, 700) var(--void-sys-text-md)/1.35 var(--void-sys-font-display);
+    letter-spacing: var(--void-sys-heading-tracking, normal);
+    color: var(--void-sys-color-text-strong);
+  }
+  .void-card__description { margin: 0; color: var(--void-sys-color-text-muted); }
+  .void-card__body { flex: 1; display: grid; gap: var(--void-sys-space-3); align-content: start; padding: var(--void-card-padding); }
+  .void-card__header + .void-card__body { padding-top: var(--void-sys-space-4); }
+  .void-card__footer {
+    display: flex; align-items: center; justify-content: flex-end; gap: var(--void-sys-space-3);
+    padding: var(--void-sys-space-3) var(--void-card-padding);
+    background: var(--void-sys-color-fill-hover);
+    border-top: 1px solid var(--void-sys-color-hairline);
+    border-radius: 0 0 calc(var(--void-card-radius) - 1px) calc(var(--void-card-radius) - 1px);
+  }
+  .void-card__footer:where([data-align="between"]) { justify-content: space-between; }
+  .void-card__footer > .void-text { margin-inline-end: auto; }
+  .void-card__header + .void-card__footer { margin-top: var(--void-card-padding); }
+  .void-card[data-interactive] { cursor: pointer; }
+  .void-card[data-interactive]:hover {
+    --_void-card-ring: var(--void-card-ring-hover);
+    --_void-card-shadow: var(--void-card-shadow-hover);
+    --_void-card-lift: calc(var(--void-sys-hover-lift, 0px) * 2);
+  }
+}
