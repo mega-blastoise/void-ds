@@ -2,6 +2,7 @@ import type { Decorator, Preview } from '@storybook/react-vite';
 import { ThemeScope } from '@void-ds/react';
 import '@void-ds/css';
 import './force-states.css';
+import { voidTheme } from './void-theme';
 
 const BRANDS = ['signal', 'neon', 'editorial'] as const;
 const MODES = ['light', 'dark'] as const;
@@ -33,6 +34,8 @@ const preview: Preview = {
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },
+    docs: { theme: voidTheme('signal', 'light') },
+    options: { storySort: { order: ['T1 Foundations', 'T2 Forms', 'T3 Overlays', 'T4 Navigation', 'T4 Feedback'] } },
     a11y: { test: 'error', config: { rules: [{ id: 'color-contrast', enabled: false }] } }, // contrast is gated at the token layer
     // Chromatic snapshots every story in every brand × mode (SPEC §10.3).
     chromatic: {

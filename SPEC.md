@@ -94,7 +94,8 @@ void-ds/
 │   └── tsconfig/             # @void-ds/tsconfig    (private)
 └── apps/
     ├── storybook/            # React Storybook; composes elements via refs; Chromatic project A
-    └── storybook-elements/   # web-components-vite Storybook; Chromatic project B
+    ├── storybook-elements/   # web-components-vite Storybook; Chromatic project B
+    └── docs/                 # docs site: Markdown content rendered with @void-ds/react (§10.4)
 ```
 
 ### 4.2 Dependency graph
@@ -103,7 +104,7 @@ void-ds/
 @void-ds/tokens ──► @void-ds/css ──► @void-ds/react     (peer: react, react-dom)
                                 └──► @void-ds/elements  (no framework peer)
 @void-ds/build, @void-ds/tsconfig, @void-ds/lint ──► (devDependency of all)
-apps/storybook* ──► built dist/ of the public packages
+apps/storybook*, apps/docs ──► built dist/ of the public packages
 ```
 
 **Why a separate `@void-ds/css` (decided, OQ-1):** React and web components must render the *same* visual contract. If component CSS lived inside `@void-ds/react`, the elements package would have to depend on React or copy the CSS. A framework-free CSS package also lets plain HTML and non-React projects use the system. This is the same split arcturus already has (`void-tokens` / `void-css` / `void-components`), but without the namespace drift.
@@ -280,6 +281,7 @@ Neon's "every hover pivots to rose" is *not* a personality token. It falls out o
 | `@void-ds/tokens/css/brands/*` | `dist/css/brands/{signal,neon,editorial}.css` | One brand each, scoped to `[data-void-brand]`, for on-demand loading. `@void-ds/tokens/css/all` bundles all three. |
 | `@void-ds/tokens` | `dist/{bun,node,browser}/index.js` + `.d.ts` | Typed token values and names (`tokens.sys.color.accent` → `"var(--void-sys-color-accent)"`) |
 | `@void-ds/tokens/json` | `dist/json/tokens.json` | Flat and nested, with `$extensions` preserved |
+| `@void-ds/tokens/resolved` | `dist/json/resolved.json` | Every sys colour as sRGB hex per brand × mode (`#rrggbbaa` when translucent) plus font stacks, evaluated by the contrast gate's colour engine. For surfaces that can't read custom properties (Storybook's manager theme, native, canvas). |
 | `@void-ds/tokens/manifest` | `dist/void.tokens.manifest.json` | Agent manifest (§9.1) |
 | `@void-ds/tokens/iife` | `dist/iife/void-tokens.js` | `window.VoidTokens` (names, brand metadata, theme script) for pages without a bundler, and for the stickersheet over `file://` |
 | `bin: void-tokens` | `dist/cli.js` (Bun) | `brand init`, `build --brand`, `check --brand`: the consumer-brand path (§5.5) |
@@ -509,6 +511,18 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 - TurboSnap (`onlyChanged`) is enabled, and each Storybook is a separate Chromatic project.
 - Interaction tests (`play`) cover keyboard paths: open/close, roving focus, Escape.
 - The a11y addon runs as a test. A violation fails CI.
+
+### 10.4 Storybook chrome and the docs site
+
+**Storybook chrome.** Both Storybooks theme their own UI (manager and docs pages) from `@void-ds/tokens/resolved` through one module, `apps/storybook/.storybook/void-theme.ts`. First paint follows the OS colour scheme; after that the chrome follows the Brand / Mode toolbar globals, so the whole UI re-skins with the canvas.
+
+**Docs site (`apps/docs`).** A static site that dogfoods the system.
+- **Copy is Markdown.** Every page is `content/<section>/<page>.md`, with frontmatter for title, description, eyebrow and order. Section labels live in `content/<section>/_section.md`.
+- **Rendering.** Bun's built-in `Bun.markdown.react` maps Markdown onto `@void-ds/react`: pages sit in `Prose`, callouts (`> [!NOTE]`) become `Alert`, and code becomes `Pre`/`Code`. The chrome is Nav, Breadcrumb, Card, ThemeSwitcher and friends.
+- **Demos.** A ```` ```demo file/Export ```` fence renders a live example from `src/demos/<file>.tsx`, then shows that export's source sliced from the same file. Each demo is its own React root (with a unique `identifierPrefix`) and hydrates as an island. The theme controls mount client-side.
+- **API.** An ```` ```api Name … ```` fence renders props, keyboard map, anatomy and do/don't from `@void-ds/react/manifest`.
+- **Gates.** The build fails on an unknown demo, an unknown api block or a broken internal link. Tests assert that every demo is used and every manifest component has an API section.
+- **Commands.** `bun run docs:dev` (watch + serve on :4321) and `bun run build` (`apps/docs/dist`).
 
 ## 11. Phases and gates
 

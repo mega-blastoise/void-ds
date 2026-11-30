@@ -7,7 +7,8 @@
     "states": "bun ../../stickersheet/tools/gen-force-states.ts --out .storybook/force-states.css",
     "dev": "bun run states && storybook dev -p 6006",
     "build": "bun run states && storybook build -o storybook-static --quiet",
-    "chromatic": "chromatic --build-script-name build --only-changed --exit-zero-on-changes"
+    "chromatic": "chromatic --build-script-name build --only-changed --exit-zero-on-changes",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.9",

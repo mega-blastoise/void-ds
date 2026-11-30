@@ -38,6 +38,7 @@ Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pag
 | `stickersheet/force-states.css` | **Generated** from `packages/css/dist/void.css`. Run `bun run build && bun run stickersheet:states` after editing component CSS. |
 | `stickersheet/palette.html` | Brand sheet with a live WCAG table (must stay 100% AA). Reads `packages/tokens/dist`, so build first. |
 | `stickersheet/stickersheet.html` | Every component × variant × state. Use `?brand=&mode=&only=id,id` to filter. |
+| `apps/docs/content/**/*.md` | **Docs copy.** Markdown pages; ```` ```demo file/Export ```` and ```` ```api Name ```` fences pull live demos (`apps/docs/src/demos`) and manifest API tables. New component → add a page + api block (the docs tests enforce it). |
 
 ## Conventions (SPEC §5.2, §6.2)
 
@@ -79,10 +80,11 @@ bun run typecheck | test | check
 bun run stickersheet:states    # regenerate stickersheet/force-states.css
 bun run check:manifest         # meta + story per component, every state has a story
 bun run docs:design            # regenerate DESIGN.md / README.agent.md (CI runs --check)
+bun run docs:dev               # docs site at http://localhost:4321 (rebuilds on change)
 bun run release:dry-run        # pack + validate every public package
 bun run changeset              # record a release note for a public package
 ```
 
 ## Layout
 
-See SPEC §4.1. `packages/{tokens,css,react,elements}` are public (kept `"private": true` until the Gate 2 publish). `packages/{build,lint,tsconfig}` are internal. `apps/storybook*` arrive in Phase 3. Agents and skills (`.claude/agents`, `.claude/skills`) arrive in Phase 6 (SPEC §9.3).
+See SPEC §4.1. `packages/{tokens,css,react,elements}` are public (kept `"private": true` until the Gate 2 publish). `packages/{build,lint,tsconfig}` are internal. `apps/storybook*` arrive in Phase 3; `apps/docs` is the docs site (SPEC §10.4). Agents and skills (`.claude/agents`, `.claude/skills`) arrive in Phase 6 (SPEC §9.3).

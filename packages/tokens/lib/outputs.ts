@@ -128,3 +128,23 @@ export function manifest(brands: LoadedBrand[], version: string) {
     })),
   };
 }
+
+/**
+ * Every sys colour role as an sRGB hex per brand × mode (translucent roles keep
+ * their alpha as #rrggbbaa), plus the font stacks. For surfaces that cannot read
+ * CSS custom properties: Storybook's manager theme, emails, native shells, canvas.
+ */
+export function resolvedOutput(brands: LoadedBrand[], resolve: (b: LoadedBrand, role: string, mode: 'light' | 'dark') => string) {
+  const out: Record<string, unknown> = {
+    $description: 'Void DS sys colours resolved to sRGB hex per brand × mode. Generated; prefer the CSS custom properties wherever CSS runs.',
+  };
+  for (const b of brands) {
+    const roles = b.all.filter((t) => t.path[0] === 'sys' && t.path[1] === 'color').map((t) => t.path.slice(2).join('-'));
+    const fonts = Object.fromEntries(
+      b.all.filter((t) => t.path[0] === 'sys' && t.path[1] === 'font').map((t) => [t.path.slice(2).join('-'), b.renderer.declaration(asLike(t))]),
+    );
+    const mode = (m: 'light' | 'dark') => Object.fromEntries(roles.map((r) => [r, resolve(b, r, m)]));
+    out[b.meta.id] = { name: b.meta.name, light: mode('light'), dark: mode('dark'), font: fonts };
+  }
+  return out;
+}

@@ -11,7 +11,8 @@ import { checkRefs } from './lib/checks.ts';
 import { checkContrast } from './lib/contrast.ts';
 import { loadBrand, lookupFor, readJson, type LoadedBrand } from './lib/pipeline.ts';
 import { brandBlock, brandCss, globalCss } from './lib/render.ts';
-import { jsonOutput, manifest, moduleSource } from './lib/outputs.ts';
+import { evaluate, hex, toSrgb8 } from './lib/color.ts';
+import { jsonOutput, manifest, moduleSource, resolvedOutput } from './lib/outputs.ts';
 
 const here = (p: string) => new URL(p, import.meta.url).pathname;
 const pkg = JSON.parse(await Bun.file(here('package.json')).text()) as { version: string };
@@ -80,6 +81,13 @@ async function main() {
 
   // ── JSON, manifest, report ─────────────────────────────────────────────
   await Bun.write(here('dist/json/tokens.json'), JSON.stringify(jsonOutput(brands), null, 2) + '\n');
+  const lookups = new Map(brands.map((b) => [b, lookupFor(b)]));
+  const resolved = resolvedOutput(brands, (b, role, mode) => {
+    const c = evaluate(`var(--void-sys-color-${role})`, mode, lookups.get(b)!);
+    const a = Math.round(c.alpha * 255);
+    return hex(toSrgb8(c)) + (a < 255 ? a.toString(16).padStart(2, '0') : '');
+  });
+  await Bun.write(here('dist/json/resolved.json'), JSON.stringify(resolved, null, 2) + '\n');
   await Bun.write(here('dist/void.tokens.manifest.json'), JSON.stringify(manifest(brands, pkg.version), null, 2) + '\n');
   await Bun.write(here('dist/reports/contrast.json'), JSON.stringify(report, null, 2) + '\n');
 

@@ -25,6 +25,7 @@
     "check:manifest": "bun scripts/check-manifest.ts",
     "lint:css": "turbo run lint",
     "docs:design": "bun scripts/docs-design.ts",
+    "docs:dev": "bun run --cwd apps/docs dev",
     "release:dry-run": "bun scripts/release-dry-run.ts"
   },
   "devDependencies": {

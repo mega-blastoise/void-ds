@@ -32,6 +32,7 @@
     "./css/all": "./dist/css/all.css",
     "./css/brands/*": "./dist/css/brands/*.css",
     "./json": "./dist/json/tokens.json",
+    "./resolved": "./dist/json/resolved.json",
     "./manifest": "./dist/void.tokens.manifest.json",
     "./theme-script": "./dist/theme-script.js",
     "./iife": "./dist/iife/void-tokens.js",
@@ -45,7 +46,7 @@
     "check": "bun build.ts",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json",
-    "check:publish": "publint && attw --pack --profile esm-only --exclude-entrypoints ./css ./css/all ./css/brands/signal ./iife ./json ./manifest ./theme-script ."
+    "check:publish": "publint && attw --pack --profile esm-only --exclude-entrypoints ./css ./css/all ./css/brands/signal ./iife ./json ./resolved ./manifest ./theme-script ."
   },
   "dependencies": {
     "style-dictionary": "5.8.0"
