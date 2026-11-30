@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, Choice, ChoiceDescription, ChoiceLabel, ChoiceText, Fieldset, FieldsetLegend, Radio, RadioGroup, Switch, type CheckboxProps } from '@void-ds/react';
 import { Matrix, Row, forced } from '../../../stories/Matrix';
 
-const meta = { title: 'T2 Forms/Checkbox, Radio & Switch', component: Checkbox } satisfies Meta<typeof Checkbox>;
+const meta = { title: 'T2 Forms/Checkbox & Radio', component: Checkbox } satisfies Meta<typeof Checkbox>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -18,6 +18,7 @@ export const States: Story = {
     />
   ),
 };
+
 export const Radios: Story = {
   render: () => (
     <Row gap={48}>
@@ -36,6 +37,7 @@ export const Radios: Story = {
     </Row>
   ),
 };
+
 export const Choices: Story = {
   render: () => (
     <Fieldset style={{ maxWidth: 420 }}>

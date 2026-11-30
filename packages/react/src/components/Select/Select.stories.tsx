@@ -50,6 +50,12 @@ export const KeyboardSelect: Story = {
   },
 };
 
-export const Open: Story = {
+/** Open with the checked item (accent check) and the next item highlighted via the keyboard. */
+export const OpenItemCheckedAndHighlighted: Story = {
   render: () => <div style={{ height: 300 }}><Select defaultOpen defaultValue="expanded"><SelectTrigger aria-label="Format" style={{ maxWidth: 360 }} /><Items /></Select></div>,
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await body.findByRole('listbox');
+    await userEvent.keyboard('{ArrowDown}');
+  },
 };

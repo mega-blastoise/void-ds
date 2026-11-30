@@ -7,7 +7,8 @@
   "files": [
     "dist",
     "custom-elements.json",
-    "README.md"
+    "README.md",
+    "README.agent.md"
   ],
   "devDependencies": {
     "@happy-dom/global-registrator": "21.0.4",

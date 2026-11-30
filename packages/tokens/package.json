@@ -17,7 +17,8 @@
     "dist",
     "src/brands",
     "src/global",
-    "src/theme-script.js"
+    "src/theme-script.js",
+    "README.agent.md"
   ],
   "exports": {
     ".": {

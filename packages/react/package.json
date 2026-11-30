@@ -12,6 +12,7 @@
   "sideEffects": false,
   "files": [
     "dist",
+    "agent",
     "README.md",
     "README.agent.md"
   ],
@@ -25,7 +26,8 @@
     },
     "./manifest": "./dist/void.manifest.json",
     "./package.json": "./package.json",
-    "./manifest.schema.json": "./dist/void.manifest.schema.json"
+    "./manifest.schema.json": "./dist/void.manifest.schema.json",
+    "./agent/SKILL.md": "./agent/SKILL.md"
   },
   "scripts": {
     "build": "bun build.ts",
@@ -37,8 +39,8 @@
     "radix-ui": "1.8.1"
   },
   "peerDependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react": "^19",
+    "react-dom": "^19"
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "21.0.4",
@@ -56,6 +58,8 @@
     "axe-core": "4.14.1",
     "happy-dom": "21.0.4",
     "storybook": "10.6.9",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

@@ -7,6 +7,8 @@ import { Container, Grid, Separator, Stack } from '../Layout';
 import { Code, Heading, Kbd, Text } from '../Typography';
 import { Prose } from '../Prose';
 import { Link } from '../Link';
+import { Spinner } from '../Spinner';
+import { VisuallyHidden } from '../VisuallyHidden';
 
 describe('T1 foundations', () => {
   test('Card slots and interactive asChild', async () => {
@@ -34,6 +36,14 @@ describe('T1 foundations', () => {
     expect(screen.getByText('meta').dataset.tone).toBe('muted');
     const badge = screen.getByText('Draft');
     expect(badge.hasAttribute('data-variant')).toBe(false);
+  });
+
+  test('Spinner is a labelled status unless hidden; VisuallyHidden keeps text in the a11y tree', () => {
+    render(<><Spinner size="lg" label="Loading decks" /><Spinner aria-hidden="true" /><VisuallyHidden>Only for screen readers</VisuallyHidden></>);
+    const s = screen.getByRole('status', { name: 'Loading decks' });
+    expect(s.dataset.size).toBe('lg');
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(screen.getByText('Only for screen readers').className).toContain('void-visually-hidden');
   });
 
   test('Layout primitives, separators, prose, code, kbd, link', async () => {

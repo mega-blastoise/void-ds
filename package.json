@@ -15,11 +15,17 @@
     "dev": "turbo run dev",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run check",
+    "check": "turbo run check && bun run check:manifest && bun run docs:design --check",
     "stickersheet:states": "bun stickersheet/tools/gen-force-states.ts",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "check:refs": "turbo run check",
+    "check:contrast": "bun --filter @void-ds/tokens build",
+    "check:manifest": "bun scripts/check-manifest.ts",
+    "lint:css": "turbo run lint",
+    "docs:design": "bun scripts/docs-design.ts",
+    "release:dry-run": "bun scripts/release-dry-run.ts"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",
