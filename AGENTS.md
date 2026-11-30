@@ -26,7 +26,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | 1 Tokens | ✅ Built on `phase-1/tokens`: `packages/tokens` (DTCG + Style Dictionary, contrast gate, CLI). |
 | 2 CSS | ✅ `packages/css`: component CSS, lint (`bun run lint`) and `check-refs`. |
 | 3 React T1–T2 | ✅ `packages/react` (T1–T2) + `apps/storybook`. Chromatic is wired; it runs when the `CHROMATIC_PROJECT_TOKEN` secret exists. |
-| 4 React T3–T4 | Next: overlays, navigation, ThemeProvider, portals. |
+| 4 React T3–T4 | ✅ Overlays, navigation, feedback, VoidThemeProvider, portal theming. |
+| 5 Elements | Next: light-DOM custom elements on the same CSS. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
 

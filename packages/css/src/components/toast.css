@@ -4,6 +4,31 @@
 
 @layer void.components {
 
+  /* Toast viewport (Radix Toast.Viewport): bottom-right stack, newest last. */
+  .void-toast-viewport {
+    --void-toast-viewport-gap: var(--void-sys-space-3);
+    --void-toast-viewport-padding: var(--void-sys-space-6);
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    z-index: var(--void-sys-z-toast);
+    display: flex; flex-direction: column; gap: var(--void-toast-viewport-gap);
+    width: min(100vw, calc(22.5rem + 2 * var(--void-toast-viewport-padding)));
+    max-height: 100dvh;
+    margin: 0;
+    padding: var(--void-toast-viewport-padding);
+    list-style: none;
+    outline: none;
+  }
+  .void-toast[data-state="open"] { animation: void-toast-in var(--void-sys-motion-duration-slow) var(--void-sys-motion-ease-out); }
+  .void-toast[data-state="closed"] { animation: void-toast-out var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-in) forwards; }
+  .void-toast[data-swipe="move"] { transform: translateX(var(--radix-toast-swipe-move-x)); }
+  .void-toast[data-swipe="cancel"] { transform: translateX(0); transition: transform var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out); }
+  .void-toast[data-swipe="end"] { animation: void-toast-swipe-out var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out) forwards; }
+  @keyframes void-toast-in { from { opacity: 0; transform: translateY(0.5rem) scale(0.98); } }
+  @keyframes void-toast-out { to { opacity: 0; transform: scale(0.98); } }
+  @keyframes void-toast-swipe-out { from { transform: translateX(var(--radix-toast-swipe-end-x)); } to { transform: translateX(110%); opacity: 0; } }
+
   /* Toast: Tailwind "notification". Overlay surface + ring + lg shadow, tone
    * shows only in the icon; actions are plain buttons; close is a quiet x. */
   .void-toast {

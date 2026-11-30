@@ -16,6 +16,12 @@
     background: var(--void-sys-color-scrim);
     backdrop-filter: blur(var(--void-sys-backdrop-blur));
     z-index: var(--void-sys-z-overlay);
+    /* The overlay is also the positioner (Radix scrollable-overlay pattern):
+     * content is centred and the overlay scrolls when content is taller. */
+    display: grid;
+    place-items: center;
+    padding: var(--void-sys-space-4);
+    overflow-y: auto;
   }
   .void-dialog-overlay[data-state="open"] { animation: void-fade-in var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out); }
   @keyframes void-fade-in { from { opacity: 0; } }

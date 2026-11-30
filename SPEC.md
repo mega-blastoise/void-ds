@@ -388,6 +388,12 @@ Behavior comes from `radix-ui`. Void components are thin styled wrappers that ad
 
 Radix portals render outside the themed subtree. `VoidPortalContainer` / context therefore re-applies the nearest `data-void-brand` / `data-void-mode` to portal content, so a nested theme also covers its overlays.
 
+**As built (Phase 4, 2026-11-30):**
+- **`VoidThemeProvider` / `useVoidTheme` / `ThemeSwitcher`** write the same `localStorage` key and `{ brand, mode }` shape as `@void-ds/tokens/theme-script`, so the server-rendered first paint and React state agree. Mode `system` removes `data-void-mode`. `target` lets a subtree (e.g. a Storybook canvas) host the attributes.
+- **Portals:** every portalled surface re-applies the nearest `ThemeScope` brand/mode. That covers Select, Dialog/AlertDialog (on the overlay), Popover, Tooltip, DropdownMenu and its sub-menus, and the Toast viewport. The Storybook decorator itself is a `ThemeScope`.
+- **Dialog layout:** the overlay doubles as the centring, scrollable positioner (the Radix scrollable-overlay pattern), so `.void-dialog` stays `position: relative`.
+- **Toast** gains a `.void-toast-viewport` plus swipe/enter/exit CSS. `ToastProvider` + `useToast()` provide an imperative queue.
+
 ### 7.5 v1 inventory
 
 The inventory is the union of what both repos already built (arcturus `void-components` + `void-css`, deckvault `components/`), mapped to Radix where possible.
@@ -497,7 +503,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 | 1 — Tokens | ✅ **Built 2026-11-30** (branch `phase-1/tokens`). DTCG sources, SD build, all §5.6 outputs, contrast gate, `check:refs`, consumer CLI, Nebula example, tests, publint + attw clean. | ✅ The stickersheet and palette page load `packages/tokens/dist`, and `brands.js` is retired. Before/after renders were **pixel-identical** across all six themes and the palette page, with animations frozen. That was before the deliberate neutral gamut fix (max Δ 4/255). |
 | 2 — CSS | ✅ **Built 2026-11-30.** Layers, reset, base, all T1–T4 component CSS (29 files), Stylelint config, check-refs, tests. The stickersheet and palette page load `packages/css/dist/void.css`. | ✅ Lint and refs green. The palette page is pixel-identical. The stickersheet's only change is pagination digits, which became tabular as intended once the reset let `font-variant-numeric` reach buttons. |
 | 3 — React T1–T2 + Storybook + Chromatic | ✅ **Built 2026-11-30.** T1–T2 components with meta, stories, tests (axe), a dist import test, `.github/workflows/ci.yml`, and Storybook 10. | Storybook builds and renders from dist (verified headless across brands). The Chromatic baseline needs a project token, so the CI step is ready but dormant. **GATE 1** was waived by the requester ("work through these phases autonomously"). |
-| 4 — React T3–T4 | Overlays, navigation, portals, ThemeProvider. | All guardrails green. |
+| 4 — React T3–T4 | ✅ **Built 2026-11-30.** Dialog/AlertDialog, Popover, Tooltip, DropdownMenu, Toast (+ `useToast`), Tabs, Segmented, Accordion, Breadcrumb, Pagination (+ `getPageRange`), Nav/NavLink, Progress/ProgressField, Alert, Avatar/AvatarGroup, ScrollArea, VoidThemeProvider/ThemeSwitcher. 32 tests (behaviour + axe); stories for every component. | ✅ All guardrails green (build, lint, check-refs, typecheck, tests). Overlays verified in Storybook across brands/modes. |
 | 5 — Elements v1 | Base class, the §8.2 subset, CEM, Storybook B. | Visual parity with React stories. |
 | 6 — Agent layer + release | Manifests, generated DESIGN.md, skills/agents, changesets, publish pipeline. | Dry-run publish passes. **GATE 2** (requester) before the first real publish. |
 

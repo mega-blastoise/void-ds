@@ -74,6 +74,7 @@
     font: 500 var(--void-sys-text-xs)/1rem var(--void-sys-font-ui);
     color: var(--void-sys-color-text-subtle);
   }
+  :where(.void-menu, .void-select-content) .void-menu__label:where([data-inset]) { padding-inline-start: 1.75rem; }
   :where(.void-menu, .void-select-content) .void-separator { margin: var(--void-overlay-padding) calc(-1 * var(--void-overlay-padding)); width: auto; }
   .void-menu__header { display: grid; gap: 0.125rem; padding: var(--void-sys-space-2) var(--void-sys-space-2) var(--void-sys-space-1); }
   .void-menu__header > b { font-weight: 500; color: var(--void-sys-color-text-strong); }

@@ -1,21 +1,25 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
+import { ThemeScope } from '@void-ds/react';
 import '@void-ds/css';
 import './force-states.css';
 
 const BRANDS = ['signal', 'neon', 'editorial'] as const;
 const MODES = ['light', 'dark'] as const;
 
-/** The story canvas is a theme scope: data-void-brand / data-void-mode on a full-bleed wrapper. */
+/**
+ * The story canvas is a ThemeScope: data-void-brand / data-void-mode on a full-bleed
+ * wrapper, and portalled overlays (Dialog, Menu, Select…) carry the same attributes.
+ */
 const withTheme: Decorator = (Story, ctx) => {
-  const { brand, mode } = ctx.globals as { brand: string; mode: string };
+  const { brand, mode } = ctx.globals as { brand: string; mode: 'light' | 'dark' };
   return (
-    <div
-      data-void-brand={brand}
-      data-void-mode={mode}
+    <ThemeScope
+      brand={brand}
+      mode={mode}
       style={{ background: 'var(--void-sys-color-surface-0)', color: 'var(--void-sys-color-text)', padding: '1.5rem', minHeight: '100vh', boxSizing: 'border-box' }}
     >
       <Story />
-    </div>
+    </ThemeScope>
   );
 };
 

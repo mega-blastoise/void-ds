@@ -28,5 +28,6 @@ export interface ComponentVar {
   tab: "--void-tab-fg" | "--void-tab-fg-active" | "--void-tab-fg-hover" | "--void-tab-indicator";
   tabs: "--void-tabs-gap";
   text: "--void-text-fg" | "--void-text-size";
+  toast: "--void-toast-viewport-gap" | "--void-toast-viewport-padding";
   tooltip: "--void-tooltip-bg" | "--void-tooltip-fg";
 }

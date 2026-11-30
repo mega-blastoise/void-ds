@@ -7,6 +7,7 @@
   /* Accordion (Radix: data-state open|closed)
    * variant  line (default; FAQ list with hairline dividers) | enclosed (separate raised items) */
   .void-accordion { border-top: 1px solid var(--void-sys-color-hairline); }
+  .void-accordion__header { margin: 0; font: inherit; }
   .void-accordion__item { border-bottom: 1px solid var(--void-sys-color-hairline); }
   .void-accordion__trigger {
     appearance: none;
