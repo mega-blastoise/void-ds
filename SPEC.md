@@ -420,6 +420,15 @@ Radix is React-only (C6 applies to React). The elements package honours the same
 - Overlays (dialog, popover, tooltip, menu) come in v2, built on native `<dialog>`, `popover` and CSS anchor positioning, and checked against the same Chromatic stories.
 - Custom element names use the `void-` prefix. `customElements.define` is guarded against double registration. Each element is importable on its own (`@void-ds/elements/button`).
 
+**As built (Phase 5, 2026-11-30):**
+- **The v1 subset is implemented,** plus `void-tab` and `void-tab-panel`.
+- **Wrappers vs hosts:** wrapper elements (`void-button`, `void-switch`, `void-theme-switcher`) upgrade into native controls with `display: contents`. Presentational elements style their host.
+- **Late children:** a base-class `MutationObserver` adopts children that arrive after `connectedCallback`, which the streaming parser and frameworks both cause.
+- **Build:** modules are preserved (`Bun.Transpiler`), because `Bun.build` splitting drops barrel re-exports.
+- **Manifest:** the CEM (`custom-elements.json`) is enriched from the React manifests.
+- **Parity:** structural parity with React is unit-tested (`renderToStaticMarkup`). Visual parity was checked by pixel-diffing the two Storybooks: the Badge matrix is identical, and the Button state matrix is identical except for spinner animation phase.
+- **Storybook B:** `apps/storybook-elements` (`@storybook/web-components-vite`) has the same globals and Chromatic modes.
+
 ## 9. Agent layer
 
 ### 9.1 Manifest
@@ -504,7 +513,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 | 2 — CSS | ✅ **Built 2026-11-30.** Layers, reset, base, all T1–T4 component CSS (29 files), Stylelint config, check-refs, tests. The stickersheet and palette page load `packages/css/dist/void.css`. | ✅ Lint and refs green. The palette page is pixel-identical. The stickersheet's only change is pagination digits, which became tabular as intended once the reset let `font-variant-numeric` reach buttons. |
 | 3 — React T1–T2 + Storybook + Chromatic | ✅ **Built 2026-11-30.** T1–T2 components with meta, stories, tests (axe), a dist import test, `.github/workflows/ci.yml`, and Storybook 10. | Storybook builds and renders from dist (verified headless across brands). The Chromatic baseline needs a project token, so the CI step is ready but dormant. **GATE 1** was waived by the requester ("work through these phases autonomously"). |
 | 4 — React T3–T4 | ✅ **Built 2026-11-30.** Dialog/AlertDialog, Popover, Tooltip, DropdownMenu, Toast (+ `useToast`), Tabs, Segmented, Accordion, Breadcrumb, Pagination (+ `getPageRange`), Nav/NavLink, Progress/ProgressField, Alert, Avatar/AvatarGroup, ScrollArea, VoidThemeProvider/ThemeSwitcher. 32 tests (behaviour + axe); stories for every component. | ✅ All guardrails green (build, lint, check-refs, typecheck, tests). Overlays verified in Storybook across brands/modes. |
-| 5 — Elements v1 | Base class, the §8.2 subset, CEM, Storybook B. | Visual parity with React stories. |
+| 5 — Elements v1 | ✅ **Built 2026-11-30.** Base class, the §8.2 subset (+ tab/tab-panel), CEM, Storybook B, 13 tests including React parity and a dist import test. | ✅ Visual parity: the Badge matrix is pixel-identical to React across brands/modes, and the Button matrix differs only by spinner animation phase. |
 | 6 — Agent layer + release | Manifests, generated DESIGN.md, skills/agents, changesets, publish pipeline. | Dry-run publish passes. **GATE 2** (requester) before the first real publish. |
 
 **GATE 0 APPROVED (2026-11-30):** the requester approved the palette v2 (crimson danger), the polished stickersheet (inventory, state matrix) and the naming conventions. Phase 1 (tokens) may start.

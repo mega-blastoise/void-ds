@@ -2,13 +2,63 @@
   "name": "@void-ds/elements",
   "version": "0.0.0",
   "private": true,
-  "description": "Light-DOM custom elements styled by @void-ds/css.",
+  "description": "Void DS light-DOM custom elements: <void-button>, <void-tabs>, <void-switch>… styled by @void-ds/css, no framework.",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "custom-elements.json",
+    "README.md"
   ],
   "devDependencies": {
-    "@void-ds/tsconfig": "workspace:*"
+    "@happy-dom/global-registrator": "21.0.4",
+    "@storybook/web-components-vite": "10.6.9",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@void-ds/css": "workspace:*",
+    "@void-ds/lint": "workspace:*",
+    "@void-ds/react": "workspace:*",
+    "@void-ds/tokens": "workspace:*",
+    "@void-ds/tsconfig": "workspace:*",
+    "happy-dom": "21.0.4",
+    "lit": "3.3.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "10.6.9",
+    "typescript": "7.0.2"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19",
+    "bun": ">=1.3.14"
+  },
+  "sideEffects": [
+    "./dist/*/index.js",
+    "./dist/*/elements/*.js"
+  ],
+  "customElements": "custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "bun": "./dist/bun/index.js",
+      "node": "./dist/node/index.js",
+      "browser": "./dist/browser/index.js",
+      "default": "./dist/browser/index.js"
+    },
+    "./*": {
+      "types": "./dist/types/elements/*.d.ts",
+      "bun": "./dist/bun/elements/*.js",
+      "node": "./dist/node/elements/*.js",
+      "browser": "./dist/browser/elements/*.js",
+      "default": "./dist/browser/elements/*.js"
+    },
+    "./manifest": "./custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun build.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "bun ../lint/check-refs.ts --css ../css/src --src src"
+  }
 }

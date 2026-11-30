@@ -9,3 +9,4 @@ storybook-static/
 coverage/
 .generated/
 apps/storybook/.storybook/force-states.css
+apps/storybook-elements/.storybook/force-states.css

@@ -27,7 +27,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | 2 CSS | ✅ `packages/css`: component CSS, lint (`bun run lint`) and `check-refs`. |
 | 3 React T1–T2 | ✅ `packages/react` (T1–T2) + `apps/storybook`. Chromatic is wired; it runs when the `CHROMATIC_PROJECT_TOKEN` secret exists. |
 | 4 React T3–T4 | ✅ Overlays, navigation, feedback, VoidThemeProvider, portal theming. |
-| 5 Elements | Next: light-DOM custom elements on the same CSS. |
+| 5 Elements | ✅ `packages/elements` + `apps/storybook-elements`. |
+| 6 Agent layer + release | Next: manifests, generated DESIGN.md, skills/agents, changesets, publish dry-run. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
 

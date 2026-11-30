@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@void-ds/tsconfig/library.json",
+  "compilerOptions": { "types": [], "isolatedDeclarations": false },
+  "exclude": ["${configDir}/src/**/*.test.ts", "${configDir}/src/**/*.stories.ts"]
+}

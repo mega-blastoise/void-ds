@@ -1,0 +1,7 @@
+{
+  "$schema": "https://www.chromatic.com/config-file.schema.json",
+  "onlyChanged": true,
+  "buildScriptName": "build",
+  "storybookBaseDir": "apps/storybook-elements",
+  "zip": true
+}
