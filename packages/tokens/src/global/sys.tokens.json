@@ -1,0 +1,251 @@
+{
+  "$description": "Void DS global semantic tokens (brand-independent).",
+  "sys": {
+    "space": {
+      "0": {
+        "$type": "dimension",
+        "$value": "{ref.space.0}"
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": "{ref.space.1}"
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "{ref.space.2}"
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": "{ref.space.3}"
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "{ref.space.4}"
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": "{ref.space.5}"
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": "{ref.space.6}"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "{ref.space.8}"
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": "{ref.space.10}"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "{ref.space.12}"
+      }
+    },
+    "text": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{ref.text.xs}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{ref.text.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{ref.text.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{ref.text.lg}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{ref.text.xl}"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{ref.text.2xl}"
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "{ref.text.3xl}"
+      },
+      "4xl": {
+        "$type": "dimension",
+        "$value": "{ref.text.4xl}"
+      }
+    },
+    "leading": {
+      "tight": {
+        "$type": "number",
+        "$value": "{ref.leading.tight}"
+      },
+      "snug": {
+        "$type": "number",
+        "$value": "{ref.leading.snug}"
+      },
+      "normal": {
+        "$type": "number",
+        "$value": "{ref.leading.normal}"
+      }
+    },
+    "size": {
+      "control-xs": {
+        "$type": "dimension",
+        "$value": "{ref.size.7}",
+        "$description": "Control height xs"
+      },
+      "control-sm": {
+        "$type": "dimension",
+        "$value": "{ref.size.8}",
+        "$description": "Control height sm"
+      },
+      "control-md": {
+        "$type": "dimension",
+        "$value": "{ref.size.9}",
+        "$description": "Control height md"
+      },
+      "control-lg": {
+        "$type": "dimension",
+        "$value": "{ref.size.10}",
+        "$description": "Control height lg"
+      },
+      "control-xl": {
+        "$type": "dimension",
+        "$value": "{ref.size.11}",
+        "$description": "Control height xl"
+      }
+    },
+    "radius": {
+      "full": {
+        "$type": "dimension",
+        "$value": "{ref.radius.full}"
+      }
+    },
+    "focus": {
+      "width": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "offset-inset": {
+        "$type": "dimension",
+        "$value": "-2px",
+        "$description": "Ring drawn inside items that sit flush in a row or list."
+      }
+    },
+    "motion": {
+      "duration-fast": {
+        "$type": "duration",
+        "$value": "{ref.motion.duration.120}",
+        "$extensions": {
+          "dev.void-ds": {
+            "reducedMotion": "0ms"
+          }
+        }
+      },
+      "duration-base": {
+        "$type": "duration",
+        "$value": "{ref.motion.duration.200}",
+        "$extensions": {
+          "dev.void-ds": {
+            "reducedMotion": "0ms"
+          }
+        }
+      },
+      "duration-slow": {
+        "$type": "duration",
+        "$value": "{ref.motion.duration.320}",
+        "$extensions": {
+          "dev.void-ds": {
+            "reducedMotion": "0ms"
+          }
+        }
+      },
+      "duration-spin": {
+        "$type": "duration",
+        "$value": "{ref.motion.duration.800}",
+        "$extensions": {
+          "dev.void-ds": {
+            "reducedMotion": "2400ms"
+          }
+        }
+      },
+      "ease-standard": {
+        "$type": "cubicBezier",
+        "$value": "{ref.motion.ease.standard}"
+      },
+      "ease-out": {
+        "$type": "cubicBezier",
+        "$value": "{ref.motion.ease.out}"
+      },
+      "ease-in": {
+        "$type": "cubicBezier",
+        "$value": "{ref.motion.ease.in}"
+      }
+    },
+    "shadow": {
+      "xs": {
+        "$type": "shadow",
+        "$value": "{ref.shadow.xs}"
+      },
+      "sm": {
+        "$type": "shadow",
+        "$value": "{ref.shadow.sm}"
+      },
+      "md": {
+        "$type": "shadow",
+        "$value": "{ref.shadow.md}"
+      },
+      "lg": {
+        "$type": "shadow",
+        "$value": "{ref.shadow.lg}"
+      },
+      "xl": {
+        "$type": "shadow",
+        "$value": "{ref.shadow.xl}"
+      },
+      "inset-highlight": {
+        "$type": "shadow",
+        "$value": "{ref.shadow.inset-highlight}"
+      },
+      "overlay": {
+        "$type": "shadow",
+        "$value": "{sys.shadow.lg}",
+        "$description": "Alias of shadow-lg for overlay surfaces."
+      }
+    },
+    "color": {
+      "scrim": {
+        "$type": "color",
+        "$value": "light-dark(oklch(0.2 0.02 265 / 0.4), oklch(0 0 0 / 0.65))",
+        "$description": "Dialog backdrop."
+      }
+    },
+    "backdrop": {
+      "blur": {
+        "$type": "dimension",
+        "$value": "2px"
+      }
+    },
+    "z": {
+      "overlay": {
+        "$type": "number",
+        "$value": "{ref.z.1000}"
+      },
+      "toast": {
+        "$type": "number",
+        "$value": "{ref.z.1100}"
+      },
+      "tooltip": {
+        "$type": "number",
+        "$value": "{ref.z.1200}"
+      }
+    }
+  }
+}

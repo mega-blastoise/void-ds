@@ -23,16 +23,17 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | Phase | Status |
 |---|---|
 | 0 Alignment | ✅ Gate 0 approved 2026-11-30: palette v2 (crimson danger), stickersheet, naming. Root scaffold done. |
-| 1 Tokens | Next. Port `stickersheet/brands.js` (ramp generator, tone slots, derived roles) to DTCG + Style Dictionary in `packages/tokens`. |
+| 1 Tokens | ✅ Built on `phase-1/tokens`: `packages/tokens` (DTCG + Style Dictionary, contrast gate, CLI). |
+| 2 CSS | Next: promote `stickersheet/void.css` into `@void-ds/css` (needs requester go-ahead). |
 
-`stickersheet/` is the visual source of truth until Phase 2 promotes `void.css` into `@void-ds/css`:
+`stickersheet/` is the visual source of truth until Phase 2 promotes `void.css` into `@void-ds/css`. Both pages load `packages/tokens/dist/css/all.css`, so run `bun run build` before opening them.
 
 | File | Role |
 |---|---|
-| `stickersheet/brands.js` | Brand data, the OKLCH ramp generator, tone slots, derived roles (SPEC §5.3, §5.5) |
+| `packages/tokens/src/**/*.tokens.json` | **Token sources.** Brands, palettes, roles. Edit here, then run `bun run build`. |
 | `stickersheet/void.css` | Component CSS seed (SPEC §6.4 polish recipe) |
 | `stickersheet/force-states.css` | **Generated.** Run `bun run stickersheet:states` after editing `void.css`. |
-| `stickersheet/palette.html` | Brand sheet with a live WCAG table (must stay 100% AA) |
+| `stickersheet/palette.html` | Brand sheet with a live WCAG table (must stay 100% AA). Reads `packages/tokens/dist`, so build first. |
 | `stickersheet/stickersheet.html` | Every component × variant × state. Use `?brand=&mode=&only=id,id` to filter. |
 
 ## Conventions (SPEC §5.2, §6.2)
@@ -62,7 +63,7 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 **Colors:**
 - Never introduce a new hue in a component.
 - Derived roles (`hairline`, `fill-hover`, `surface-raised`/`overlay`/`selected`, `field`) are mixed from brand roles per brand.
-- Any palette change must keep `palette.html` at 138/138 AA.
+- Any palette change must keep the contrast gate green. `bun run build` fails otherwise. It checks 23 pairs × brand × mode, and `palette.html` shows the same table live.
 
 **Brands never fork components.** A brand changes only sys tokens, plus the personality tokens in SPEC §5.5.1.
 

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@void-ds/tsconfig/library.json",
+  "compilerOptions": {
+    "rootDir": "${configDir}/.generated",
+    "outDir": "${configDir}/dist/types"
+  },
+  "include": ["${configDir}/.generated/index.ts"],
+  "exclude": []
+}

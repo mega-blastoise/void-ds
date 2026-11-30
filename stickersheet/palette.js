@@ -1,4 +1,8 @@
-// Void DS — palette / brand sheet renderer. Requires brands.js.
+// Void DS — palette / brand sheet renderer.
+// Brand metadata comes from @void-ds/tokens (dist/iife/void-tokens.js → window.VoidTokens);
+// every colour shown is read back from the built CSS custom properties.
+const BRANDS = VoidTokens.brands;
+const STATUS = [...VoidTokens.statuses];
 
 // Role chips, grouped the way components consume them.
 const CHIP_GROUPS = [
@@ -118,7 +122,7 @@ function render() {
   renderPlayground();
 
   for (const t of BRANDS) {
-    const famNames = [...Object.keys(t.neutrals), ...Object.keys(t.hues)];
+    const famNames = Object.keys(t.families);
     const section = document.createElement('section');
     section.className = 'pg-candidate';
     section.id = t.id;
@@ -137,7 +141,7 @@ function render() {
       </header>
       <div class="pg-ramps" data-void-brand="${t.id}">
         ${famNames.map((f) => {
-          const steps = (t.neutrals[f] ? NEUTRAL_STEPS : HUE_STEPS).map((s) => s[0]);
+          const steps = t.families[f].steps;
           return `<div class="pg-ramp"><span class="pg-ramp__name">${f}</span>${steps
             .map((s) => `<span class="pg-swatch" style="background:var(--void-ref-color-${f}-${s})" data-ref="--void-ref-color-${f}-${s}"><b>${s}</b><i></i></span>`)
             .join('')}</div>`;

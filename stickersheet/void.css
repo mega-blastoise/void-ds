@@ -2,10 +2,8 @@
  * Void DS — component CSS seed (Phase 0)
  * Promotes to @void-ds/css in Phase 2. Conventions: SPEC §5.2, §6.
  *
- *   - Brand tokens (--void-ref-*, --void-sys-color-*, fonts, radii, personality)
- *     come from brands.js, emitted into @layer void.themes.
- *   - Non-brand sys tokens (space, type scale, motion, focus) are stand-ins here
- *     in @layer void.tokens until @void-ds/tokens exists.
+ *   - All tokens (--void-ref-*, --void-sys-*) come from @void-ds/tokens
+ *     (packages/tokens/dist/css/all.css), loaded before this file.
  *   - Components read only their own --void-{component}-* public vars.
  *     States write private, non-inheriting --_void-* vars (SPEC §5.2 rule 2).
  *   - Variants/sizes/tones are data-* attributes; behavior state uses Radix's
@@ -33,82 +31,6 @@
 @property --_void-nav-bg { syntax: "*"; inherits: false; }
 @property --_void-breadcrumb-fg { syntax: "*"; inherits: false; }
 @property --_void-breadcrumb-bg { syntax: "*"; inherits: false; }
-
-/* ── Stand-in sys tokens (non-brand) ─────────────────────────────────────── */
-@layer void.tokens {
-  :root {
-    --void-sys-space-0: 0;
-    --void-sys-space-1: 0.25rem;
-    --void-sys-space-2: 0.5rem;
-    --void-sys-space-3: 0.75rem;
-    --void-sys-space-4: 1rem;
-    --void-sys-space-5: 1.25rem;
-    --void-sys-space-6: 1.5rem;
-    --void-sys-space-8: 2rem;
-    --void-sys-space-10: 2.5rem;
-    --void-sys-space-12: 3rem;
-
-    --void-sys-text-xs: 0.75rem;
-    --void-sys-text-sm: 0.875rem;
-    --void-sys-text-md: 1rem;
-    --void-sys-text-lg: 1.125rem;
-    --void-sys-text-xl: 1.375rem;
-    --void-sys-text-2xl: 1.75rem;
-    --void-sys-text-3xl: 2.25rem;
-    --void-sys-text-4xl: 3rem;
-    --void-sys-leading-tight: 1.2;
-    --void-sys-leading-snug: 1.4;
-    --void-sys-leading-normal: 1.6;
-
-    /* Control heights (Tailwind/Catalyst/Chakra converge on 36px default). */
-    --void-sys-size-control-xs: 1.75rem;
-    --void-sys-size-control-sm: 2rem;
-    --void-sys-size-control-md: 2.25rem;
-    --void-sys-size-control-lg: 2.5rem;
-    --void-sys-size-control-xl: 2.75rem;
-
-    --void-sys-focus-width: 2px;
-    --void-sys-focus-offset: 2px;
-    --void-sys-focus-offset-inset: -2px;
-
-    --void-sys-motion-duration-fast: 120ms;
-    --void-sys-motion-duration-base: 200ms;
-    --void-sys-motion-duration-slow: 320ms;
-    --void-sys-motion-duration-spin: 800ms;
-    --void-sys-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --void-sys-motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --void-sys-motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
-
-    /* Elevation. Two-layer shadows (ambient + key), mode-aware via light-dark(). */
-    --void-sys-shadow-xs: 0 1px 2px 0 light-dark(oklch(0.2 0.02 265 / 0.07), oklch(0 0 0 / 0.4));
-    --void-sys-shadow-sm: 0 1px 3px 0 light-dark(oklch(0.2 0.02 265 / 0.1), oklch(0 0 0 / 0.5)), 0 1px 2px -1px light-dark(oklch(0.2 0.02 265 / 0.1), oklch(0 0 0 / 0.5));
-    --void-sys-shadow-md: 0 4px 6px -1px light-dark(oklch(0.2 0.02 265 / 0.1), oklch(0 0 0 / 0.5)), 0 2px 4px -2px light-dark(oklch(0.2 0.02 265 / 0.1), oklch(0 0 0 / 0.5));
-    --void-sys-shadow-lg: 0 10px 15px -3px light-dark(oklch(0.2 0.02 265 / 0.1), oklch(0 0 0 / 0.55)), 0 4px 6px -4px light-dark(oklch(0.2 0.02 265 / 0.1), oklch(0 0 0 / 0.55));
-    --void-sys-shadow-xl: 0 20px 25px -5px light-dark(oklch(0.2 0.02 265 / 0.12), oklch(0 0 0 / 0.6)), 0 8px 10px -6px light-dark(oklch(0.2 0.02 265 / 0.1), oklch(0 0 0 / 0.6));
-    --void-sys-shadow-inset-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.16);
-    --void-sys-shadow-overlay: var(--void-sys-shadow-lg);
-    --void-sys-color-scrim: light-dark(oklch(0.2 0.02 265 / 0.4), oklch(0 0 0 / 0.65));
-    --void-sys-backdrop-blur: 2px;
-
-    --void-sys-z-overlay: 1000;
-    --void-sys-z-toast: 1100;
-    --void-sys-z-tooltip: 1200;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :root {
-      --void-sys-motion-duration-fast: 0ms;
-      --void-sys-motion-duration-base: 0ms;
-      --void-sys-motion-duration-slow: 0ms;
-      --void-sys-motion-duration-spin: 2400ms;
-    }
-  }
-}
-
-/* ── Modes ───────────────────────────────────────────────────────────────── */
-@layer void.themes {
-  [data-void-mode="light"] { color-scheme: light; }
-  [data-void-mode="dark"] { color-scheme: dark; }
-}
 
 /* ── Base ────────────────────────────────────────────────────────────────── */
 @layer void.base {

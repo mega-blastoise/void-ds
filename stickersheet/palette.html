@@ -7,10 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+  <!-- Tokens come from the built package: run `bun run build` (or `bun --filter @void-ds/tokens build`) first. -->
+  <link rel="stylesheet" href="../packages/tokens/dist/css/all.css">
   <link rel="stylesheet" href="./void.css">
   <link rel="stylesheet" href="./force-states.css">
   <link rel="stylesheet" href="./palette.css">
-  <script src="./brands.js"></script>
+  <script src="../packages/tokens/dist/iife/void-tokens.js"></script>
 </head>
 <body>
   <div class="pg-top">
@@ -22,7 +24,7 @@
       Three first-party brands, each a set of <code>--void-sys-*</code> overrides on <code>[data-void-brand]</code>, crossed with <code>[data-void-mode]</code> for light and dark.
       The components never branch on brand. They only read their own <code>--void-{component}-*</code> vars, which default to sys tokens (SPEC §5.2, §5.5).
       Use the playground to switch the shell and a nested card independently. Below it, each brand shows ramps, roles, live WCAG contrast and samples in both modes.
-      Ramps are generated in OKLCH from each brand's hue + peak chroma with per-family lightness lift and hue drift (fitted to Tailwind v4), then gamut-mapped to sRGB. Tone slots follow Chakra's colorPalette model. To tweak a brand, edit <code>brands.js</code> and reload.
+      Ramps are generated in OKLCH from each brand's hue + peak chroma with per-family lightness lift and hue drift (fitted to Tailwind v4), then gamut-mapped to sRGB. Tone slots follow Chakra's colorPalette model. To tweak a brand, edit <code>packages/tokens/src/brands/&lt;id&gt;.tokens.json</code>, run <code>bun run build</code> and reload.
     </p>
     <section class="pg-play" id="playground" aria-label="Brand playground"></section>
     <div id="candidates"></div>

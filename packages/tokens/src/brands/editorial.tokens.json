@@ -1,0 +1,409 @@
+{
+  "$description": "The Void palette with serif reading type: a soft-ink dark, one azure accent, roomy prose and quiet hovers.",
+  "$extensions": {
+    "dev.void-ds": {
+      "brand": {
+        "id": "editorial",
+        "name": "Void Editorial",
+        "letter": "E",
+        "default": false,
+        "order": 3,
+        "source": "arcturus apps/web/public/css/v2/redesign.css (\"UI Refactor V3\"), reconciled 2026-11-25 onto Signal’s ink + azure ramps and the shared Fira UI / JetBrains code fonts",
+        "changes": [
+          "Type · headings and reading text stay serif (Source Serif 4, one family, optical sizes); Fraunces dropped. UI chrome (buttons, inputs, labels, menus) uses Fira Sans and code uses JetBrains Mono, shared with Signal and Neon",
+          "Palette · warm paper + cool ink neutrals → Signal’s ink ramp; one-off blue → shared azure ramp; status hues shared with Signal",
+          "Reading · prose tokens: 19px body, 1.75 leading, 66ch measure, 1.25em paragraph rhythm (Signal / Neon: 16px, 1.65, 72ch)",
+          "Dark · canvas is ink-950, a softer dark than Signal’s ink-1000, for long-form reading",
+          "Hovers stay in hue (azure-700 → 800) with no lift or shadow; no rose pivot",
+          "Palette v2 · ramps refit to Tailwind v4 OKLCH: per-family lightness lift (amber/green brighter mid-ramp), hue drift light→dark, near-grey tints, sRGB gamut-mapped",
+          "Palette v2 · danger → new crimson ramp (17°, no warm drift; solid 600 light / 500 dark), was orange; info → new sky ramp (was azure, identical to the accent)",
+          "Palette v2 · Chakra-style tone slots for accent + every status: wash · muted · border · base · hover · fg · on; dark tone text 200 → 300, washes 18% → 22%"
+        ],
+        "status": {
+          "info": "sky",
+          "success": "green",
+          "warning": "amber",
+          "danger": "red"
+        },
+        "white": "ink.0",
+        "black": "ink.1000"
+      }
+    }
+  },
+  "ref": {
+    "color": {
+      "ink": {
+        "$type": "color",
+        "$description": "ink neutral ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "neutral": {
+              "hue": 265,
+              "chroma": 0.012,
+              "lightness": {
+                "300": 0.8,
+                "400": 0.66,
+                "500": 0.54,
+                "700": 0.31,
+                "800": 0.25,
+                "900": 0.2,
+                "950": 0.165,
+                "1000": 0.13
+              }
+            }
+          }
+        }
+      },
+      "azure": {
+        "$type": "color",
+        "$description": "azure ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 262,
+              "chroma": 0.19
+            }
+          }
+        }
+      },
+      "rose": {
+        "$type": "color",
+        "$description": "rose ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 5,
+              "chroma": 0.23
+            }
+          }
+        }
+      },
+      "violet": {
+        "$type": "color",
+        "$description": "violet ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 293,
+              "chroma": 0.22
+            }
+          }
+        }
+      },
+      "amber": {
+        "$type": "color",
+        "$description": "amber ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 80,
+              "chroma": 0.16
+            }
+          }
+        }
+      },
+      "orange": {
+        "$type": "color",
+        "$description": "orange ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 42,
+              "chroma": 0.19
+            }
+          }
+        }
+      },
+      "green": {
+        "$type": "color",
+        "$description": "green ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 160,
+              "chroma": 0.14
+            }
+          }
+        }
+      },
+      "red": {
+        "$type": "color",
+        "$description": "red ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 17,
+              "chroma": 0.22
+            }
+          }
+        }
+      },
+      "sky": {
+        "$type": "color",
+        "$description": "sky ramp (generated)",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 232,
+              "chroma": 0.14
+            }
+          }
+        }
+      }
+    }
+  },
+  "sys": {
+    "color": {
+      "surface-0": {
+        "$type": "color",
+        "$value": "{ref.color.ink.0}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.950}"
+          }
+        }
+      },
+      "surface-1": {
+        "$type": "color",
+        "$value": "{ref.color.ink.50}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.900}"
+          }
+        }
+      },
+      "surface-2": {
+        "$type": "color",
+        "$value": "{ref.color.ink.100}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.800}"
+          }
+        }
+      },
+      "surface-3": {
+        "$type": "color",
+        "$value": "{ref.color.ink.200}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.700}"
+          }
+        }
+      },
+      "text-strong": {
+        "$type": "color",
+        "$value": "{ref.color.ink.1000}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.0}"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.color.ink.900}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.100}"
+          }
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{ref.color.ink.600}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.300}"
+          }
+        }
+      },
+      "text-subtle": {
+        "$type": "color",
+        "$value": "{ref.color.ink.500}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.400}"
+          }
+        }
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": "{ref.color.ink.200}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.800}"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{ref.color.ink.300}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.700}"
+          }
+        }
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{ref.color.ink.500}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.500}"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{ref.color.azure.700}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.azure.400}"
+          }
+        }
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{ref.color.azure.800}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.azure.300}"
+          }
+        }
+      },
+      "accent-fg": {
+        "$type": "color",
+        "$value": "{ref.color.ink.0}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.1000}"
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{ref.color.ink.800}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.200}"
+          }
+        }
+      },
+      "secondary-hover": {
+        "$type": "color",
+        "$value": "{ref.color.ink.950}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.100}"
+          }
+        }
+      },
+      "secondary-fg": {
+        "$type": "color",
+        "$value": "{ref.color.ink.0}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.ink.1000}"
+          }
+        }
+      },
+      "code-fg": {
+        "$type": "color",
+        "$value": "{ref.color.violet.700}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.amber.300}"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{ref.color.azure.600}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.azure.400}"
+          }
+        }
+      }
+    },
+    "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "'Source Serif 4', Georgia, serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "'Source Serif 4', Georgia, serif"
+      },
+      "ui": {
+        "$type": "fontFamily",
+        "$value": "'Fira Sans', sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "'JetBrains Mono', monospace"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "8px"
+      }
+    },
+    "hover": {
+      "lift": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "Vertical offset on hover for solid/secondary buttons and interactive cards."
+      }
+    },
+    "shadow": {
+      "hover": {
+        "$type": "shadow",
+        "$value": "0 0 0 0 transparent",
+        "$description": "Shadow layered on hover (glow, drop shadow or a no-op)."
+      }
+    },
+    "heading": {
+      "rule": {
+        "$type": "border",
+        "$value": "none",
+        "$description": "Rule under h1–h3 headings."
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "-0.012em"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "600"
+      }
+    },
+    "prose": {
+      "size": {
+        "$type": "dimension",
+        "$value": "1.1875rem"
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "1.75"
+      },
+      "measure": {
+        "$type": "dimension",
+        "$value": "66ch"
+      },
+      "flow": {
+        "$type": "dimension",
+        "$value": "1.25em"
+      }
+    }
+  }
+}

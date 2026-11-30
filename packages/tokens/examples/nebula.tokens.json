@@ -1,0 +1,364 @@
+{
+  "$description": "Deep-space violet neutrals and a marketplace blue and violet. Rounder and softer. (Consumer-brand example from deckvault.)",
+  "$extensions": {
+    "dev.void-ds": {
+      "brand": {
+        "id": "nebula",
+        "name": "Nebula",
+        "default": false,
+        "source": "deckvault apps/web/public/css/index.css [data-theme=\"nebula\"]",
+        "changes": [
+          "AA · neutral space-500 L .58 → .53 (light placeholder 4.13 → ≥4.5)",
+          "AA · dark subtle text space-500 → space-400 (4.26 → ≥4.5)",
+          "AA · light accent blue-700 → blue-800, hover → blue-900 (soft-button label 4.29 → ≥4.5)"
+        ],
+        "status": {
+          "info": "blue",
+          "success": "green",
+          "warning": "yellow",
+          "danger": "red"
+        },
+        "white": "space.0",
+        "black": "space.1000"
+      }
+    }
+  },
+  "ref": {
+    "color": {
+      "space": {
+        "$type": "color",
+        "$extensions": {
+          "dev.void-ds": {
+            "neutral": {
+              "hue": 285,
+              "chroma": 0.015,
+              "lightness": {
+                "1000": 0.15,
+                "950": 0.19,
+                "900": 0.225,
+                "800": 0.26,
+                "500": 0.53
+              }
+            }
+          }
+        }
+      },
+      "blue": {
+        "$type": "color",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 252,
+              "chroma": 0.17,
+              "lift": -0.01,
+              "drift": 8
+            }
+          }
+        }
+      },
+      "violet": {
+        "$type": "color",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 285,
+              "chroma": 0.22
+            }
+          }
+        }
+      },
+      "green": {
+        "$type": "color",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 145,
+              "chroma": 0.18,
+              "lift": 0.07,
+              "drift": -4
+            }
+          }
+        }
+      },
+      "yellow": {
+        "$type": "color",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 92,
+              "chroma": 0.17,
+              "lift": 0.14,
+              "drift": -30
+            }
+          }
+        }
+      },
+      "red": {
+        "$type": "color",
+        "$extensions": {
+          "dev.void-ds": {
+            "ramp": {
+              "hue": 22,
+              "chroma": 0.22,
+              "drift": -4
+            }
+          }
+        }
+      }
+    }
+  },
+  "sys": {
+    "color": {
+      "surface-0": {
+        "$type": "color",
+        "$value": "{ref.color.space.50}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.1000}"
+          }
+        }
+      },
+      "surface-1": {
+        "$type": "color",
+        "$value": "{ref.color.space.0}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.950}"
+          }
+        }
+      },
+      "surface-2": {
+        "$type": "color",
+        "$value": "{ref.color.space.100}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.900}"
+          }
+        }
+      },
+      "surface-3": {
+        "$type": "color",
+        "$value": "{ref.color.space.200}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.800}"
+          }
+        }
+      },
+      "text-strong": {
+        "$type": "color",
+        "$value": "{ref.color.space.1000}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.0}"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.color.space.900}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.50}"
+          }
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{ref.color.space.600}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.400}"
+          }
+        }
+      },
+      "text-subtle": {
+        "$type": "color",
+        "$value": "{ref.color.space.500}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.400}"
+          }
+        }
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": "{ref.color.space.200}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.800}"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{ref.color.space.300}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.700}"
+          }
+        }
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{ref.color.space.500}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.500}"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{ref.color.blue.800}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.blue.400}"
+          }
+        }
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{ref.color.blue.900}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.blue.300}"
+          }
+        }
+      },
+      "accent-fg": {
+        "$type": "color",
+        "$value": "{ref.color.space.0}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.1000}"
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{ref.color.violet.700}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.violet.400}"
+          }
+        }
+      },
+      "secondary-hover": {
+        "$type": "color",
+        "$value": "{ref.color.violet.800}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.violet.300}"
+          }
+        }
+      },
+      "secondary-fg": {
+        "$type": "color",
+        "$value": "{ref.color.space.0}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.space.1000}"
+          }
+        }
+      },
+      "code-fg": {
+        "$type": "color",
+        "$value": "{ref.color.violet.700}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.violet.300}"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{ref.color.blue.800}",
+        "$extensions": {
+          "dev.void-ds": {
+            "dark": "{ref.color.blue.400}"
+          }
+        }
+      }
+    },
+    "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "'Inter', system-ui, sans-serif"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "'Inter', system-ui, sans-serif"
+      },
+      "ui": {
+        "$type": "fontFamily",
+        "$value": "'Inter', system-ui, sans-serif"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "'JetBrains Mono', monospace"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "12px"
+      }
+    },
+    "hover": {
+      "lift": {
+        "$type": "dimension",
+        "$value": "-1px",
+        "$description": "Vertical offset on hover for solid/secondary buttons and interactive cards."
+      }
+    },
+    "shadow": {
+      "hover": {
+        "$type": "shadow",
+        "$value": "0 4px 10px -3px light-dark(oklch(0 0 0 / 0.25), oklch(0 0 0 / 0.6))",
+        "$description": "Shadow layered on hover (glow, drop shadow or a no-op)."
+      }
+    },
+    "heading": {
+      "rule": {
+        "$type": "border",
+        "$value": "none",
+        "$description": "Rule under h1–h3 headings."
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "-0.01em"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "700"
+      }
+    },
+    "prose": {
+      "size": {
+        "$type": "dimension",
+        "$value": "1rem"
+      },
+      "leading": {
+        "$type": "number",
+        "$value": "1.65"
+      },
+      "measure": {
+        "$type": "dimension",
+        "$value": "72ch"
+      },
+      "flow": {
+        "$type": "dimension",
+        "$value": "1em"
+      }
+    }
+  }
+}

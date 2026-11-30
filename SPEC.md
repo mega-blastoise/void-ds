@@ -144,6 +144,13 @@ packages/tokens/src/
 └── comp/         # OPTIONAL component-default tokens (button.json, …) — see §5.2 tier 3
 ```
 
+**As built (Phase 1, 2026-11-30):**
+- **Source layout:** `src/global/{ref,sys}.tokens.json` for brand-independent tokens, and `src/brands/<id>.tokens.json` with one file per brand. The generator, renderer and gates live in `lib/*.ts`.
+- **Style Dictionary 5.8:** a `void/expand-brand` preprocessor expands palette inputs and derives roles, then SD resolves aliases.
+- **Brand files** carry metadata in root `$extensions["dev.void-ds"].brand`: id, name, order, default, status → family, white/black label steps, and changes.
+- **Dark values** live in `$extensions["dev.void-ds"].dark`, and reduced-motion values in `.reducedMotion`.
+- **No `comp/` tier yet.** Component defaults stay in `@void-ds/css` until Phase 2.
+
 ### 5.2 Naming grammar (the "cascading convention")
 
 There are three tiers. Each tier may only reference the tier above it.
@@ -176,7 +183,7 @@ Rules:
      - outset (`--void-sys-focus-offset`) for standalone controls;
      - inset (`--void-sys-focus-offset-inset`) for items flush in a row or list: tabs, accordion, segmented, nav links, pagination;
      - hugging (`0`) for inline links in a trail (breadcrumb).
-3. Category vocabulary is closed (lint-enforced): `color, space, size, radius, border, font, text, leading, tracking, weight, shadow, motion, z, opacity, breakpoint`.
+3. Category vocabulary is closed (lint-enforced by `check:refs`): `color, space, size, radius, border, font, text, leading, tracking, weight, shadow, motion, z, opacity, breakpoint`, plus the personality and behaviour categories `hover, heading, prose, focus, backdrop` (amended 2026-11-30, §5.5.1).
 4. No abbreviations beyond `bg`, `fg`, `sys`, `ref`, `comp`.
 
 ### 5.3 Color
@@ -191,7 +198,9 @@ Rules:
 - Every tone (accent, info, success, warning, danger) exposes the same slots: base, `-hover`, `-fg`, `-wash`, `-muted`, `-border`, `-on`.
 - Danger moved to a dedicated **crimson** `red` ramp (17°, cooling as it darkens, so it never reads brick or coral). Its solid sits at step 600 in light and 500 in dark. Info moved to a `sky` ramp distinct from the azure accent.
 - The contrast gate now covers 23 pairs per brand × mode, including solid status labels, soft hovers, placeholders and focus inside overlays: 138/138 pass.
-- Phase 1 ports this generator to the Style Dictionary build as a custom transform. Brands keep authoring only `[hue, chroma]` plus roles.
+- **Ported in Phase 1** to `packages/tokens/lib/palette.ts` and `expand.ts` as the SD preprocessor. Brands author only `[hue, chroma]` (with optional `lift`/`drift`) plus roles.
+- **Deviation, by design:** ref colour ramps are **brand-scoped**. They are emitted inside each brand's selector, not on `:root`, because each brand generates its own ramps (Neon's azure is more saturated than Signal's). Non-colour refs are global on `:root`.
+- **Neutral ramps are now gamut-mapped** like hue ramps. Signal's and Editorial's tinted `ink-0` (L=1) used to clip to `#fdffff` in the browser; it now maps to `#ffffff`. The largest pixel change anywhere is 4/255.
 
 ### 5.4 Type, space, motion, elevation
 
@@ -272,7 +281,9 @@ Neon's "every hover pivots to rose" is *not* a personality token. It falls out o
 | `@void-ds/tokens` | `dist/{bun,node,browser}/index.js` + `.d.ts` | Typed token values and names (`tokens.sys.color.accent` → `"var(--void-sys-color-accent)"`) |
 | `@void-ds/tokens/json` | `dist/json/tokens.json` | Flat and nested, with `$extensions` preserved |
 | `@void-ds/tokens/manifest` | `dist/void.tokens.manifest.json` | Agent manifest (§9.1) |
-| `@void-ds/tokens/theme-script` | `dist/theme-script.js` | ~400B blocking inline snippet that reads the persisted brand/mode and sets `data-void-brand` / `data-void-mode` before first paint (fixes K7 FOUC) |
+| `@void-ds/tokens/iife` | `dist/iife/void-tokens.js` | `window.VoidTokens` (names, brand metadata, theme script) for pages without a bundler, and for the stickersheet over `file://` |
+| `bin: void-tokens` | `dist/cli.js` (Bun) | `brand init`, `build --brand`, `check --brand`: the consumer-brand path (§5.5) |
+| `@void-ds/tokens/theme-script` | `dist/theme-script.js` | ~250B (as built) blocking inline snippet that reads the persisted brand/mode and sets `data-void-brand` / `data-void-mode` before first paint (fixes K7 FOUC) |
 
 Possible later output: a Tailwind v4 `@theme` mapping (`@void-ds/tokens/tailwind.css`), because arcturus already bridges Void to Tailwind. Not in v1.
 
@@ -463,7 +474,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 | Phase | Deliverable | Exit / gate |
 |---|---|---|
 | **0 — Alignment** | ✅ **Complete 2026-11-30.** ✅ `stickersheet/palette.html` (palette v2, crimson danger) · ✅ `stickersheet/stickersheet.html` (polished components) · ✅ root scaffold (Bun workspaces, Turborepo, `@void-ds/tsconfig`, Changesets, `AGENTS.md`, package skeletons). Root scaffold (workspace, turbo, tsconfig, AGENTS.md). **`stickersheet/palette.html`**: 2–4 brand palette candidates (see below), each showing ramps, semantic roles in light and dark, live contrast badges, and sample UI. **`stickersheet/stickersheet.html`**: every T1–T4 component × variant × size × state (default, hover, focus-visible, active, disabled, invalid, loading, open) × mode, in static HTML+CSS already written in the §5.2 / §6.2 conventions. Forced states are shown by setting comp vars inline. No JS frameworks and no build step. | **GATE 0** (requester): palette chosen, inventory and state matrix approved, naming convention approved. Stickersheet CSS is promoted as the seed of `@void-ds/css`. |
-| 1 — Tokens | DTCG sources, SD build, all §5.6 outputs, contrast gate, `check:refs`. | Outputs consumed by the stickersheet with no visual diff. |
+| 1 — Tokens | ✅ **Built 2026-11-30** (branch `phase-1/tokens`). DTCG sources, SD build, all §5.6 outputs, contrast gate, `check:refs`, consumer CLI, Nebula example, tests, publint + attw clean. | ✅ The stickersheet and palette page load `packages/tokens/dist`, and `brands.js` is retired. Before/after renders were **pixel-identical** across all six themes and the palette page, with animations frozen. That was before the deliberate neutral gamut fix (max Δ 4/255). |
 | 2 — CSS | Layers, reset, base, T1–T2 component CSS, lint rules. | Lint + refs green. |
 | 3 — React T1–T2 + Storybook + Chromatic | Components, meta, stories, tests, CI. | Chromatic baseline accepted. **GATE 1** (requester). |
 | 4 — React T3–T4 | Overlays, navigation, portals, ThemeProvider. | All guardrails green. |
