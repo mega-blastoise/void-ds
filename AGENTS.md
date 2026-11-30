@@ -1,0 +1,81 @@
+# Void DS: agent guide
+
+Void DS is a cross-project design system with three layers:
+- DTCG tokens, built with Style Dictionary;
+- framework-free component CSS;
+- React (on Radix) and light-DOM web components that both render that CSS.
+
+There are three first-party brands, **Signal** (the default), **Neon** and **Editorial**, each with light and dark modes.
+
+**`SPEC.md` is the source of truth.** Read the section that covers your task before changing anything. This file is the short version.
+
+## Hard rules
+
+1. **This repo is purely additive.** `~/dev/github-mega-blastoise/deckvault` and `~/dev/github-nicholasgalante1997/arcturus` are *read-only references*. Never modify them.
+2. **Gates belong to the requester.** Do not start a phase (SPEC §11) until the requester has approved the previous gate.
+3. **No CSS modules.** Styling is plain CSS in cascade layers, driven by CSS variables and data attributes.
+4. **Packages export built `dist/` only, never `.ts` source.** JS comes from `Bun.build` (bun / node / browser targets). Types come from a separate declaration-only `tsc` pass. ESM only.
+5. **Every PR that touches a public package adds a changeset** (`bun run changeset`). Repo-only changes add `--empty`.
+6. **Commit or push only when asked.**
+
+## Current state
+
+| Phase | Status |
+|---|---|
+| 0 Alignment | ✅ Gate 0 approved 2026-11-30: palette v2 (crimson danger), stickersheet, naming. Root scaffold done. |
+| 1 Tokens | Next. Port `stickersheet/brands.js` (ramp generator, tone slots, derived roles) to DTCG + Style Dictionary in `packages/tokens`. |
+
+`stickersheet/` is the visual source of truth until Phase 2 promotes `void.css` into `@void-ds/css`:
+
+| File | Role |
+|---|---|
+| `stickersheet/brands.js` | Brand data, the OKLCH ramp generator, tone slots, derived roles (SPEC §5.3, §5.5) |
+| `stickersheet/void.css` | Component CSS seed (SPEC §6.4 polish recipe) |
+| `stickersheet/force-states.css` | **Generated.** Run `bun run stickersheet:states` after editing `void.css`. |
+| `stickersheet/palette.html` | Brand sheet with a live WCAG table (must stay 100% AA) |
+| `stickersheet/stickersheet.html` | Every component × variant × state. Use `?brand=&mode=&only=id,id` to filter. |
+
+## Conventions (SPEC §5.2, §6.2)
+
+**Token tiers:**
+- `--void-ref-*` are primitives.
+- `--void-sys-*` are semantic roles, and the only brand override surface.
+- `--void-{component}-*` are each component's public vars.
+
+**Component CSS** reads only its own `--void-{component}-*` vars.
+
+**States:**
+- Variants and persistent states (`data-state="checked"`, `aria-current`) re-assign **public** vars.
+- Transient states (`:hover`, `:active`, `:focus-visible`) write **private** `--_void-*` vars, registered with `@property { inherits: false }`.
+- Properties read `var(--_void-x, var(--void-x))`.
+- Pseudo-elements can't read private vars, so set those properties directly.
+
+**Selectors:**
+- `.void-{block}` and `.void-{block}__{part}`.
+- Variant, size, tone and shape are `data-*` attributes.
+- Behavior state uses Radix's own attributes (`data-state`, `data-disabled`, `data-highlighted`, `data-orientation`, `data-side`).
+
+**Cascade layers:** `void.reset, void.tokens, void.themes, void.base, void.components, void.utilities`. Consumer CSS is unlayered and always wins.
+
+**Tones:** `data-tone` is accent, neutral, info, success, warning or danger, read through `--void-tone-*`. Never hard-code a status color.
+
+**Colors:**
+- Never introduce a new hue in a component.
+- Derived roles (`hairline`, `fill-hover`, `surface-raised`/`overlay`/`selected`, `field`) are mixed from brand roles per brand.
+- Any palette change must keep `palette.html` at 138/138 AA.
+
+**Brands never fork components.** A brand changes only sys tokens, plus the personality tokens in SPEC §5.5.1.
+
+## Commands
+
+```sh
+bun install                    # workspace install (exact versions, bunfig.toml)
+bun run build                  # turbo: tokens → css → react/elements → storybook
+bun run typecheck | test | check
+bun run stickersheet:states    # regenerate stickersheet/force-states.css
+bun run changeset              # record a release note for a public package
+```
+
+## Layout
+
+See SPEC §4.1. `packages/{tokens,css,react,elements}` are public (kept `"private": true` until the Gate 2 publish). `packages/{build,lint,tsconfig}` are internal. `apps/storybook*` arrive in Phase 3. Agents and skills (`.claude/agents`, `.claude/skills`) arrive in Phase 6 (SPEC §9.3).

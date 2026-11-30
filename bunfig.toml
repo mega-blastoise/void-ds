@@ -1,0 +1,7 @@
+[install]
+# Exact versions everywhere (SPEC §4.3); workspace deps use workspace:*.
+exact = true
+
+[test]
+# happy-dom preload is added in Phase 3 with @void-ds/react tests.
+coverage = false

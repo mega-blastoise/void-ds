@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.turbo/
+storybook-static/
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+coverage/

@@ -1,0 +1,18 @@
+{
+  "name": "@void-ds/react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React components on Radix, styled by @void-ds/css.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@void-ds/tsconfig": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "license": "MIT"
+}

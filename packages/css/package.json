@@ -1,0 +1,17 @@
+{
+  "name": "@void-ds/css",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-free component CSS built on @void-ds/tokens. Same visual contract for React, web components and plain HTML.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@void-ds/tsconfig": "workspace:*"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "license": "MIT"
+}

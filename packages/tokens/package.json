@@ -1,0 +1,14 @@
+{
+  "name": "@void-ds/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Design tokens (DTCG) built with Style Dictionary: CSS variables, brand files, theme script.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@void-ds/tsconfig": "workspace:*"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,102 @@
+/* Void DS stickersheet chrome. Un-layered on purpose, and built from Void sys
+ * tokens: the page itself is themed by the brand/mode on <html> (dogfooding). */
+
+* { box-sizing: border-box; }
+html { background: var(--void-sys-color-surface-0); }
+body {
+  margin: 0;
+  color: var(--void-sys-color-text);
+  font: var(--void-sys-text-sm)/1.5 var(--void-sys-font-ui);
+  transition: background-color var(--void-sys-motion-duration-base);
+}
+
+.sk-top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--void-sys-space-3) var(--void-sys-space-6);
+  padding: var(--void-sys-space-3) var(--void-sys-space-4);
+  background: color-mix(in oklab, var(--void-sys-color-surface-0) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--void-sys-color-border-subtle);
+}
+.sk-top h1 { margin: 0; font: 700 var(--void-sys-text-md)/1.2 var(--void-sys-font-ui); color: var(--void-sys-color-text-strong); }
+.sk-top h1 span { font-weight: 400; color: var(--void-sys-color-text-muted); }
+.sk-switch { display: flex; align-items: center; gap: var(--void-sys-space-2); }
+.sk-switch > span { font: 600 var(--void-sys-text-xs)/1 var(--void-sys-font-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--void-sys-color-text-muted); }
+.sk-attrs { margin-left: auto; font: var(--void-sys-text-xs) var(--void-sys-font-mono); color: var(--void-sys-color-text-muted); }
+
+.sk-toc {
+  display: flex; flex-wrap: wrap; gap: var(--void-sys-space-1) var(--void-sys-space-4);
+  padding: var(--void-sys-space-3) var(--void-sys-space-4);
+  border-bottom: 1px solid var(--void-sys-color-border-subtle);
+  font-size: var(--void-sys-text-xs);
+}
+.sk-toc b { color: var(--void-sys-color-text-strong); margin-right: var(--void-sys-space-1); }
+.sk-toc a { color: var(--void-sys-color-text-muted); text-decoration: none; }
+.sk-toc a:hover { color: var(--void-sys-color-accent); }
+
+main { max-width: 1400px; margin: 0 auto; padding: 0 var(--void-sys-space-4) var(--void-sys-space-12); }
+.sk-intro { max-width: 90ch; color: var(--void-sys-color-text-muted); margin: var(--void-sys-space-6) 0; }
+.sk-intro code { font-family: var(--void-sys-font-mono); font-size: 0.9em; color: var(--void-sys-color-text-strong); }
+
+.sk-tier { margin: var(--void-sys-space-12) 0 0; padding-bottom: var(--void-sys-space-2); font: 700 var(--void-sys-text-xs)/1 var(--void-sys-font-ui); text-transform: uppercase; letter-spacing: 0.1em; color: var(--void-sys-color-accent); border-bottom: 2px solid var(--void-sys-color-accent); }
+
+.sk-section { padding: var(--void-sys-space-8) 0; border-bottom: 1px solid var(--void-sys-color-border-subtle); scroll-margin-top: 120px; }
+.sk-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--void-sys-space-2) var(--void-sys-space-4); margin-bottom: var(--void-sys-space-4); }
+.sk-head h2 { margin: 0; font: 700 var(--void-sys-text-xl)/1.2 var(--void-sys-font-ui); color: var(--void-sys-color-text-strong); }
+.sk-meta { display: flex; flex-wrap: wrap; gap: var(--void-sys-space-1); }
+.sk-meta code {
+  font: var(--void-sys-text-xs)/1.6 var(--void-sys-font-mono);
+  padding: 0 var(--void-sys-space-2);
+  color: var(--void-sys-color-text-muted);
+  background: var(--void-sys-color-surface-1);
+  border: 1px solid var(--void-sys-color-border-subtle);
+  border-radius: var(--void-sys-radius-sm);
+}
+.sk-note { margin: 0 0 var(--void-sys-space-4); max-width: 90ch; color: var(--void-sys-color-text-muted); }
+.sk-note code { font-family: var(--void-sys-font-mono); font-size: 0.9em; }
+
+.sk-scroll { overflow-x: auto; }
+.sk-matrix { border-collapse: collapse; }
+.sk-matrix th {
+  padding: var(--void-sys-space-2) var(--void-sys-space-3);
+  font: 600 var(--void-sys-text-xs)/1.2 var(--void-sys-font-ui);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  text-align: left; white-space: nowrap;
+  color: var(--void-sys-color-text-muted);
+}
+.sk-matrix td { padding: var(--void-sys-space-3); vertical-align: middle; }
+.sk-matrix tbody tr + tr td, .sk-matrix tbody tr + tr th { border-top: 1px dashed var(--void-sys-color-border-subtle); }
+
+.sk-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--void-sys-space-3); }
+.sk-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--void-sys-space-6); align-items: start; }
+.sk-label { display: block; margin-bottom: var(--void-sys-space-2); font: 600 var(--void-sys-text-xs)/1 var(--void-sys-font-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--void-sys-color-text-muted); }
+
+.sk-stage {
+  position: relative;
+  display: grid; place-items: center;
+  min-height: 260px;
+  padding: var(--void-sys-space-8) var(--void-sys-space-4);
+  background:
+    radial-gradient(circle, var(--void-sys-color-border-subtle) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--void-sys-color-surface-0);
+  border: 1px solid var(--void-sys-color-border-subtle);
+  border-radius: var(--void-sys-radius-lg);
+  overflow: hidden;
+}
+.sk-stage > .sk-scrim { position: absolute; inset: 0; background: var(--void-sys-color-scrim); }
+.sk-anchor { display: grid; justify-items: center; gap: 6px; }
+.sk-anchor > svg { margin-top: -7px; margin-bottom: -6px; }
+
+.sk-demo-box {
+  display: grid; place-items: center;
+  min-height: 3rem; padding: var(--void-sys-space-2);
+  font: var(--void-sys-text-xs) var(--void-sys-font-mono);
+  color: var(--void-sys-color-text-muted);
+  background: var(--void-sys-color-accent-wash);
+  border: 1px dashed var(--void-sys-color-accent);
+  border-radius: var(--void-sys-radius-sm);
+}
+.sk-type-row { display: grid; grid-template-columns: 7rem 1fr; gap: var(--void-sys-space-4); align-items: baseline; padding: var(--void-sys-space-2) 0; border-bottom: 1px dashed var(--void-sys-color-border-subtle); }
+.sk-type-row > code { font: var(--void-sys-text-xs) var(--void-sys-font-mono); color: var(--void-sys-color-text-muted); }
+.sk-scroll-content { height: 100%; overflow: hidden; padding: var(--void-sys-space-3) var(--void-sys-space-6) var(--void-sys-space-3) var(--void-sys-space-3); }
+.sk-scroll-content p { margin: 0 0 var(--void-sys-space-2); }
