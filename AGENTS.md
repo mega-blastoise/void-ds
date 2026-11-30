@@ -7,7 +7,7 @@ Void DS is a cross-project design system with three layers:
 
 There are three first-party brands, **Signal** (the default), **Neon** and **Editorial**, each with light and dark modes.
 
-**`SPEC.md` is the source of truth.** Read the section that covers your task before changing anything. This file is the short version.
+**`SPEC.md` is the source of truth.** `SPEC-AGENTIC.md` is the approved plan for the agentic layer (phases A0–A7). Read the section that covers your task before changing anything. This file is the short version.
 
 ## Hard rules
 

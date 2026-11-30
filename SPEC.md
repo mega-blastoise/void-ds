@@ -433,6 +433,8 @@ Radix is React-only (C6 applies to React). The elements package honours the same
 
 ## 9. Agent layer
 
+> **Next:** `SPEC-AGENTIC.md` (draft) evolves this layer into an agentic design system: knowledge model v2, delivery tiers, eslint enforcement, MCP server, verification, generative UI and an eval-driven learning loop.
+
 ### 9.1 Manifest
 
 `Button.meta.ts` (React) is the single source. It declares the description, anatomy/parts, props → data-attr map, variants, sizes, states, the comp CSS variables the component reads and their sys defaults, a11y notes (keyboard map, ARIA), `do` / `dont` lists, Radix primitive, element equivalent, and status (`experimental | stable | deprecated`).
