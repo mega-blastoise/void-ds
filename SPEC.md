@@ -454,6 +454,12 @@ The build merges the meta files with the token manifest into:
 | `void-reviewer` agent | `.claude/agents/` | Read-only. Checks a diff against §5–§8 and runs the guardrails. |
 | `AGENTS.md` | root | Repo map, commands, gates, and "never edit generated files". |
 
+**As built (Phase 6, 2026-11-30):**
+- `scripts/docs-design.ts` renders `DESIGN.md` (arcturus frontmatter, per brand × mode quick colours resolved to hex by the token colour evaluator, component reference, example prompts) and `README.agent.md` in every public package, and copies the consume skill to `@void-ds/react/agent/SKILL.md`. `--check` fails on drift.
+- `scripts/rules.ts` holds the stable rule IDs (e.g. `NO_RAW_COLOR`, `OVERRIDE_VIA_COMP_VAR`, `PORTAL_SCOPE`). DESIGN.md, the slices and the skills all quote them.
+- `scripts/check-manifest.ts` checks that every component folder has a meta and a story, that meta props exist in the source, that every declared state appears in its story, and that every component is tested. Stories are one file per component folder.
+- Skills `void-ds-consume` and `void-ds-contribute`; agents `void-implementor` and `void-reviewer` (model `claude-opus-5-5`).
+
 ### 9.4 Guardrails (agent-runnable, CI-enforced)
 
 | Command | Fails when |
@@ -514,7 +520,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 | 3 — React T1–T2 + Storybook + Chromatic | ✅ **Built 2026-11-30.** T1–T2 components with meta, stories, tests (axe), a dist import test, `.github/workflows/ci.yml`, and Storybook 10. | Storybook builds and renders from dist (verified headless across brands). The Chromatic baseline needs a project token, so the CI step is ready but dormant. **GATE 1** was waived by the requester ("work through these phases autonomously"). |
 | 4 — React T3–T4 | ✅ **Built 2026-11-30.** Dialog/AlertDialog, Popover, Tooltip, DropdownMenu, Toast (+ `useToast`), Tabs, Segmented, Accordion, Breadcrumb, Pagination (+ `getPageRange`), Nav/NavLink, Progress/ProgressField, Alert, Avatar/AvatarGroup, ScrollArea, VoidThemeProvider/ThemeSwitcher. 32 tests (behaviour + axe); stories for every component. | ✅ All guardrails green (build, lint, check-refs, typecheck, tests). Overlays verified in Storybook across brands/modes. |
 | 5 — Elements v1 | ✅ **Built 2026-11-30.** Base class, the §8.2 subset (+ tab/tab-panel), CEM, Storybook B, 13 tests including React parity and a dist import test. | ✅ Visual parity: the Badge matrix is pixel-identical to React across brands/modes, and the Button matrix differs only by spinner animation phase. |
-| 6 — Agent layer + release | Manifests, generated DESIGN.md, skills/agents, changesets, publish pipeline. | Dry-run publish passes. **GATE 2** (requester) before the first real publish. |
+| 6 — Agent layer + release | ✅ **Built 2026-11-30.** Generated DESIGN.md + README.agent.md slices, rule IDs, check:manifest, skills/agents, root guardrail scripts, `release:dry-run`, `.github/workflows/release.yml` (Changesets; publish only in the protected `npm-publish` environment). | ✅ Dry-run passes: every public package packs with `workspace:*` rewritten, all export targets present, publint and attw clean. **GATE 2 is the requester's:** pick the npm scope (OQ-4), remove `"private": true`, set the `NPM_TOKEN` secret and environment reviewers, then merge the Changesets version PR. |
 
 **GATE 0 APPROVED (2026-11-30):** the requester approved the palette v2 (crimson danger), the polished stickersheet (inventory, state matrix) and the naming conventions. Phase 1 (tokens) may start.
 

@@ -28,6 +28,11 @@ for (const f of sources) {
   for (const target of ['bun', 'node', 'browser']) await Bun.write(join(root, 'dist', target, f.replace(/\.ts$/, '.js')), js);
 }
 await $`${join(root, '../../node_modules/.bin/tsc')} -p ${join(root, 'tsconfig.build.json')}`;
+// Same specifier rewrite for declarations, so node16/nodenext consumers resolve them.
+for (const f of new Bun.Glob('**/*.d.ts').scanSync(join(root, 'dist/types'))) {
+  const file = join(root, 'dist/types', f);
+  await Bun.write(file, rewrite(await Bun.file(file).text(), join(src, f.replace(/\.d\.ts$/, '.ts'))));
+}
 
 // ── Custom Elements Manifest, enriched from the React component manifest (one source of truth).
 const reactManifest = JSON.parse(await Bun.file(join(root, '../react/dist/void.manifest.json')).text());

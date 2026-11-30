@@ -28,7 +28,7 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | 3 React T1–T2 | ✅ `packages/react` (T1–T2) + `apps/storybook`. Chromatic is wired; it runs when the `CHROMATIC_PROJECT_TOKEN` secret exists. |
 | 4 React T3–T4 | ✅ Overlays, navigation, feedback, VoidThemeProvider, portal theming. |
 | 5 Elements | ✅ `packages/elements` + `apps/storybook-elements`. |
-| 6 Agent layer + release | Next: manifests, generated DESIGN.md, skills/agents, changesets, publish dry-run. |
+| 6 Agent layer + release | ✅ DESIGN.md (generated), skills/agents, check:manifest, release dry-run + workflow. Gate 2 (real publish) is the requester's. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
 
@@ -77,6 +77,9 @@ bun install                    # workspace install (exact versions, bunfig.toml)
 bun run build                  # turbo: tokens → css → react/elements → storybook
 bun run typecheck | test | check
 bun run stickersheet:states    # regenerate stickersheet/force-states.css
+bun run check:manifest         # meta + story per component, every state has a story
+bun run docs:design            # regenerate DESIGN.md / README.agent.md (CI runs --check)
+bun run release:dry-run        # pack + validate every public package
 bun run changeset              # record a release note for a public package
 ```
 

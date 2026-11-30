@@ -17,11 +17,17 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run build      # tokens (contrast gate + check:refs) → css → react/elements → storybooks
       - run: bun run lint       # stylelint
-      - run: bun run check      # check-refs (CSS + TSX), manifest, docs drift
+      - run: bun run check      # check-refs (CSS + TSX), check:manifest, docs:design --check
       - run: bun run typecheck
       - run: bun run test       # bun test + happy-dom + axe
+      - run: bun run release:dry-run   # pack every public package; publint + attw on the tarballs
       - name: Chromatic (React Storybook)
         if: ${{ env.CHROMATIC_PROJECT_TOKEN != '' }}
         env: { CHROMATIC_PROJECT_TOKEN: '${{ secrets.CHROMATIC_PROJECT_TOKEN }}' }
         working-directory: apps/storybook
         run: bunx chromatic --project-token "$CHROMATIC_PROJECT_TOKEN" --only-changed --exit-zero-on-changes --storybook-build-dir storybook-static
+      - name: Chromatic (Elements Storybook)
+        if: ${{ env.CHROMATIC_ELEMENTS_PROJECT_TOKEN != '' }}
+        env: { CHROMATIC_ELEMENTS_PROJECT_TOKEN: '${{ secrets.CHROMATIC_ELEMENTS_PROJECT_TOKEN }}' }
+        working-directory: apps/storybook-elements
+        run: bunx chromatic --project-token "$CHROMATIC_ELEMENTS_PROJECT_TOKEN" --only-changed --exit-zero-on-changes --storybook-build-dir storybook-static
