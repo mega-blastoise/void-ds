@@ -2,17 +2,60 @@
   "name": "@void-ds/react",
   "version": "0.0.0",
   "private": true,
-  "description": "React components on Radix, styled by @void-ds/css.",
+  "description": "React components for Void DS: thin, open-by-default wrappers over Radix primitives, styled by @void-ds/css.",
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=20.19",
+    "bun": ">=1.3.14"
+  },
+  "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "README.agent.md"
   ],
-  "devDependencies": {
-    "@void-ds/tsconfig": "workspace:*"
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "bun": "./dist/bun/index.js",
+      "node": "./dist/node/index.js",
+      "browser": "./dist/browser/index.js",
+      "default": "./dist/browser/index.js"
+    },
+    "./manifest": "./dist/void.manifest.json",
+    "./package.json": "./package.json",
+    "./manifest.schema.json": "./dist/void.manifest.schema.json"
+  },
+  "scripts": {
+    "build": "bun build.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "bun ../lint/check-refs.ts --css ../css/src --src src"
+  },
+  "dependencies": {
+    "radix-ui": "1.8.1"
   },
   "peerDependencies": {
-    "react": "^19",
-    "react-dom": "^19"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
-  "license": "MIT"
+  "devDependencies": {
+    "@happy-dom/global-registrator": "21.0.4",
+    "@storybook/react-vite": "10.6.9",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@void-ds/css": "workspace:*",
+    "@void-ds/lint": "workspace:*",
+    "@void-ds/tokens": "workspace:*",
+    "@void-ds/tsconfig": "workspace:*",
+    "axe-core": "4.14.1",
+    "happy-dom": "21.0.4",
+    "storybook": "10.6.9",
+    "typescript": "7.0.2"
+  }
 }

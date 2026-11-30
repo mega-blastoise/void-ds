@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://void-ds.dev/schemas/void.manifest.schema.json",
+  "title": "Void DS component manifest",
+  "type": "object",
+  "required": ["package", "version", "components"],
+  "properties": {
+    "package": { "type": "string" },
+    "version": { "type": "string" },
+    "css": { "type": "string" },
+    "theming": { "type": "object" },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "tier", "status", "description", "css", "anatomy", "props", "states", "a11y", "do", "dont"],
+        "properties": {
+          "name": { "type": "string" },
+          "tier": { "enum": ["T1", "T2", "T3", "T4"] },
+          "status": { "enum": ["experimental", "stable", "deprecated"] },
+          "description": { "type": "string" },
+          "radix": { "type": "string" },
+          "element": { "type": "string" },
+          "css": { "type": "string" },
+          "anatomy": { "type": "object", "additionalProperties": { "type": "string" } },
+          "props": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["type", "description"],
+              "properties": { "type": { "type": "string" }, "description": { "type": "string" }, "values": { "type": "array", "items": { "type": "string" } }, "default": { "type": "string" }, "attribute": { "type": "string" } }
+            }
+          },
+          "states": { "type": "array", "items": { "type": "string" } },
+          "a11y": { "type": "object", "required": ["notes"], "properties": { "keyboard": { "type": "object" }, "notes": { "type": "array", "items": { "type": "string" } } } },
+          "do": { "type": "array", "items": { "type": "string" } },
+          "dont": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

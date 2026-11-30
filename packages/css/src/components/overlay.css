@@ -27,6 +27,8 @@
     animation: void-pop-in var(--void-sys-motion-duration-base) var(--void-sys-motion-ease-out);
   }
   @keyframes void-pop-in { from { opacity: 0; transform: scale(0.96); } }
+  /* Select content is at least as wide as its trigger (Radix sets the variable). */
+  .void-select-content { min-width: max(12rem, var(--radix-select-trigger-width, 0px)); }
   :where(.void-select-content, .void-menu) {
     padding: var(--void-overlay-padding);
     font: var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);

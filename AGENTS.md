@@ -12,7 +12,7 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 ## Hard rules
 
 1. **This repo is purely additive.** `~/dev/github-mega-blastoise/deckvault` and `~/dev/github-nicholasgalante1997/arcturus` are *read-only references*. Never modify them.
-2. **Gates belong to the requester.** Do not start a phase (SPEC §11) until the requester has approved the previous gate.
+2. **Gates belong to the requester.** On 2026-11-30 the requester said to work through the phases autonomously. Still never publish to npm, or push to a remote, without an explicit request.
 3. **No CSS modules.** Styling is plain CSS in cascade layers, driven by CSS variables and data attributes.
 4. **Packages export built `dist/` only, never `.ts` source.** JS comes from `Bun.build` (bun / node / browser targets). Types come from a separate declaration-only `tsc` pass. ESM only.
 5. **Every PR that touches a public package adds a changeset** (`bun run changeset`). Repo-only changes add `--empty`.
@@ -25,7 +25,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | 0 Alignment | ✅ Gate 0 approved 2026-11-30: palette v2 (crimson danger), stickersheet, naming. Root scaffold done. |
 | 1 Tokens | ✅ Built on `phase-1/tokens`: `packages/tokens` (DTCG + Style Dictionary, contrast gate, CLI). |
 | 2 CSS | ✅ `packages/css`: component CSS, lint (`bun run lint`) and `check-refs`. |
-| 3 React T1–T2 | Next. Storybook + Chromatic; Chromatic upload needs a project token, so it's wired but not run. |
+| 3 React T1–T2 | ✅ `packages/react` (T1–T2) + `apps/storybook`. Chromatic is wired; it runs when the `CHROMATIC_PROJECT_TOKEN` secret exists. |
+| 4 React T3–T4 | Next: overlays, navigation, ThemeProvider, portals. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
 

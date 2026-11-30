@@ -1,0 +1,27 @@
+# Void DS CI (SPEC §9.4, §10). Every PR and main push runs the full guardrail set.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+
+concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # Chromatic TurboSnap needs history
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.3.14 }
+      - run: bun install --frozen-lockfile
+      - run: bun run build      # tokens (contrast gate + check:refs) → css → react/elements → storybooks
+      - run: bun run lint       # stylelint
+      - run: bun run check      # check-refs (CSS + TSX), manifest, docs drift
+      - run: bun run typecheck
+      - run: bun run test       # bun test + happy-dom + axe
+      - name: Chromatic (React Storybook)
+        if: ${{ env.CHROMATIC_PROJECT_TOKEN != '' }}
+        env: { CHROMATIC_PROJECT_TOKEN: '${{ secrets.CHROMATIC_PROJECT_TOKEN }}' }
+        working-directory: apps/storybook
+        run: bunx chromatic --project-token "$CHROMATIC_PROJECT_TOKEN" --only-changed --exit-zero-on-changes --storybook-build-dir storybook-static

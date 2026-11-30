@@ -12,7 +12,8 @@
         "!**/*.stories.tsx"
       ],
       "outputs": [
-        "dist/**"
+        "dist/**",
+        "storybook-static/**"
       ]
     },
     "dev": {
@@ -24,7 +25,8 @@
     },
     "typecheck": {
       "dependsOn": [
-        "^build"
+        "^build",
+        "build"
       ],
       "outputs": []
     },

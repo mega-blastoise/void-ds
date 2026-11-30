@@ -1,0 +1,40 @@
+import type { Decorator, Preview } from '@storybook/react-vite';
+import '@void-ds/css';
+import './force-states.css';
+
+const BRANDS = ['signal', 'neon', 'editorial'] as const;
+const MODES = ['light', 'dark'] as const;
+
+/** The story canvas is a theme scope: data-void-brand / data-void-mode on a full-bleed wrapper. */
+const withTheme: Decorator = (Story, ctx) => {
+  const { brand, mode } = ctx.globals as { brand: string; mode: string };
+  return (
+    <div
+      data-void-brand={brand}
+      data-void-mode={mode}
+      style={{ background: 'var(--void-sys-color-surface-0)', color: 'var(--void-sys-color-text)', padding: '1.5rem', minHeight: '100vh', boxSizing: 'border-box' }}
+    >
+      <Story />
+    </div>
+  );
+};
+
+const preview: Preview = {
+  decorators: [withTheme],
+  globalTypes: {
+    brand: { description: 'Void brand', toolbar: { title: 'Brand', icon: 'paintbrush', items: [...BRANDS], dynamicTitle: true } },
+    mode: { description: 'Colour mode', toolbar: { title: 'Mode', icon: 'mirror', items: [...MODES], dynamicTitle: true } },
+  },
+  initialGlobals: { brand: 'signal', mode: 'light' },
+  parameters: {
+    layout: 'fullscreen',
+    controls: { expanded: true },
+    a11y: { test: 'error', config: { rules: [{ id: 'color-contrast', enabled: false }] } }, // contrast is gated at the token layer
+    // Chromatic snapshots every story in every brand × mode (SPEC §10.3).
+    chromatic: {
+      modes: Object.fromEntries(BRANDS.flatMap((brand) => MODES.map((mode) => [`${brand} ${mode}`, { brand, mode }]))),
+      delay: 150,
+    },
+  },
+};
+export default preview;

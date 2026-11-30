@@ -8,3 +8,4 @@ storybook-static/
 !.env.example
 coverage/
 .generated/
+apps/storybook/.storybook/force-states.css

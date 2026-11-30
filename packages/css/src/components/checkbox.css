@@ -46,6 +46,12 @@
   }
   .void-checkbox > .void-icon { width: 0.75rem; height: 0.75rem; stroke-width: 3; }
   .void-checkbox[data-state="unchecked"] > .void-icon { visibility: hidden; }
+  /* One icon with both marks (React/elements): show the dash when indeterminate. */
+  .void-checkbox__dash { display: none; }
+  .void-checkbox[data-state="indeterminate"] .void-checkbox__check { display: none; }
+  .void-checkbox[data-state="indeterminate"] .void-checkbox__dash { display: inline; }
+  .void-radio-group { display: grid; gap: var(--void-sys-space-3); }
+  .void-radio-group:where([data-orientation="horizontal"]) { grid-auto-flow: column; justify-content: start; gap: var(--void-sys-space-6); }
   :where(.void-checkbox, .void-radio)[aria-invalid="true"] { --void-control-border: var(--void-sys-color-danger); }
   :where(.void-checkbox, .void-radio, .void-switch):is(:disabled, [data-disabled]) { opacity: 0.5; cursor: not-allowed; }
 

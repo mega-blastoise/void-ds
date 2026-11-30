@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@void-ds/tsconfig/base.json",
+  "compilerOptions": { "noEmit": true, "jsx": "react-jsx" },
+  "include": [".storybook"]
+}

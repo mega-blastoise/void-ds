@@ -371,6 +371,15 @@ Behavior comes from `radix-ui`. Void components are thin styled wrappers that ad
    ```
    The CSS for it lives at `packages/css/src/components/button.css`.
 
+**As built (Phase 3, 2026-11-30):**
+- **Build:** modules are preserved, with every source file emitted one-to-one. `.tsx` files go through `Bun.build` (production `react/jsx-runtime`). `.ts` barrels go through `Bun.Transpiler`, because `Bun.build` drops the import half of externalized `export { x } from` re-exports.
+- **`'use client'`** is hoisted to the top of exactly the modules that declare it. `test/dist.test.ts` imports the built package and asserts this.
+- **Imports** are rewritten to explicit `.js` paths in JS and in `.d.ts`.
+- **`VoidCSSVars<'button'>`** is generated from the variables each component declares in `@void-ds/css` (`scripts/gen-css-vars.ts`).
+- **`ThemeScope`** (§7.4) provides nested brand/mode context, and portal content (Select now, every overlay in Phase 4) re-applies it.
+- **Tests** run under `bun test` with happy-dom, Testing Library and axe-core. Contrast stays with the token gate.
+- **Storybook 10** (`apps/storybook`) resolves the built package. Its preview has `brand`/`mode` globals and Chromatic modes for all six themes, and its state matrices reuse the generated `force-states.css`. Chromatic runs in CI when the `CHROMATIC_PROJECT_TOKEN` secret is set.
+
 ### 7.3 `ThemeProvider`
 
 `<VoidThemeProvider brand mode storageKey>` sets attributes on a target element (`<html>` by default) and persists the choice. It pairs with the `theme-script` for no-FOUC SSR, and exposes `useVoidTheme()`. It contains no styling logic, because themes are pure CSS.
@@ -487,7 +496,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 | **0 — Alignment** | ✅ **Complete 2026-11-30.** ✅ `stickersheet/palette.html` (palette v2, crimson danger) · ✅ `stickersheet/stickersheet.html` (polished components) · ✅ root scaffold (Bun workspaces, Turborepo, `@void-ds/tsconfig`, Changesets, `AGENTS.md`, package skeletons). Root scaffold (workspace, turbo, tsconfig, AGENTS.md). **`stickersheet/palette.html`**: 2–4 brand palette candidates (see below), each showing ramps, semantic roles in light and dark, live contrast badges, and sample UI. **`stickersheet/stickersheet.html`**: every T1–T4 component × variant × size × state (default, hover, focus-visible, active, disabled, invalid, loading, open) × mode, in static HTML+CSS already written in the §5.2 / §6.2 conventions. Forced states are shown by setting comp vars inline. No JS frameworks and no build step. | **GATE 0** (requester): palette chosen, inventory and state matrix approved, naming convention approved. Stickersheet CSS is promoted as the seed of `@void-ds/css`. |
 | 1 — Tokens | ✅ **Built 2026-11-30** (branch `phase-1/tokens`). DTCG sources, SD build, all §5.6 outputs, contrast gate, `check:refs`, consumer CLI, Nebula example, tests, publint + attw clean. | ✅ The stickersheet and palette page load `packages/tokens/dist`, and `brands.js` is retired. Before/after renders were **pixel-identical** across all six themes and the palette page, with animations frozen. That was before the deliberate neutral gamut fix (max Δ 4/255). |
 | 2 — CSS | ✅ **Built 2026-11-30.** Layers, reset, base, all T1–T4 component CSS (29 files), Stylelint config, check-refs, tests. The stickersheet and palette page load `packages/css/dist/void.css`. | ✅ Lint and refs green. The palette page is pixel-identical. The stickersheet's only change is pagination digits, which became tabular as intended once the reset let `font-variant-numeric` reach buttons. |
-| 3 — React T1–T2 + Storybook + Chromatic | Components, meta, stories, tests, CI. | Chromatic baseline accepted. **GATE 1** (requester). |
+| 3 — React T1–T2 + Storybook + Chromatic | ✅ **Built 2026-11-30.** T1–T2 components with meta, stories, tests (axe), a dist import test, `.github/workflows/ci.yml`, and Storybook 10. | Storybook builds and renders from dist (verified headless across brands). The Chromatic baseline needs a project token, so the CI step is ready but dormant. **GATE 1** was waived by the requester ("work through these phases autonomously"). |
 | 4 — React T3–T4 | Overlays, navigation, portals, ThemeProvider. | All guardrails green. |
 | 5 — Elements v1 | Base class, the §8.2 subset, CEM, Storybook B. | Visual parity with React stories. |
 | 6 — Agent layer + release | Manifests, generated DESIGN.md, skills/agents, changesets, publish pipeline. | Dry-run publish passes. **GATE 2** (requester) before the first real publish. |
