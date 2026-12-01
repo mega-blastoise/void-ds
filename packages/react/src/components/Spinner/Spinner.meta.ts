@@ -7,4 +7,12 @@ export const SpinnerMeta = defineMeta({
   states: ['default'],
   a11y: { notes: ['role="status" with a label, unless aria-hidden (e.g. inside a loading Button, which sets aria-busy).'] },
   do: ['Pair long waits with text ("Syncing set data…").'], dont: ["Don't use for determinate progress; use Progress."],
+  intent: {
+    purpose: 'Signal that something is loading in a small area.',
+    useWhen: ['Inside buttons (via loading)', 'Small regions awaiting data'],
+    avoidWhen: [{ when: 'Long tasks with a known end', use: 'Progress' }, { when: 'Whole-page loading', use: 'loading-states' }],
+    alternatives: ['Progress'],
+  },
+  examples: ['progress/Spinners'],
+  antiPatterns: [{ id: 'unlabelled-spinner', description: 'A spinner with no label and no visible text.' }],
 });

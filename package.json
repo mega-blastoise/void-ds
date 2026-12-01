@@ -22,11 +22,12 @@
     "lint": "turbo run lint",
     "check:refs": "turbo run check",
     "check:contrast": "bun --filter @void-ds/tokens build",
-    "check:manifest": "bun scripts/check-manifest.ts",
+    "check:manifest": "bun scripts/check-manifest.ts && bun packages/knowledge/src/cli.ts check",
     "lint:css": "turbo run lint",
-    "docs:design": "bun scripts/docs-design.ts",
+    "docs:design": "bun packages/knowledge/src/cli.ts design",
     "docs:dev": "bun run --cwd apps/docs dev",
-    "release:dry-run": "bun scripts/release-dry-run.ts"
+    "release:dry-run": "bun scripts/release-dry-run.ts",
+    "knowledge": "bun packages/knowledge/src/cli.ts"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",

@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://void-ds.dev/schemas/knowledge.schema.json",
+  "title": "Void DS knowledge (SPEC-AGENTIC \u00a73)",
+  "type": "object",
+  "required": [
+    "version",
+    "rules",
+    "patterns",
+    "decisions",
+    "content",
+    "components",
+    "gaps"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "generatedFrom": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pattern"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "content": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/content"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "gap"
+        ],
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "gap": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "check": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "rule"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "eslint",
+                "stylelint",
+                "axe"
+              ]
+            },
+            "rule": {
+              "type": "string"
+            },
+            "phase": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "command"
+          ],
+          "properties": {
+            "kind": {
+              "const": "gate"
+            },
+            "command": {
+              "type": "string"
+            },
+            "phase": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "judgement"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "level",
+        "scope",
+        "text",
+        "rationale",
+        "checks",
+        "examples",
+        "since"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]+$"
+        },
+        "level": {
+          "enum": [
+            "MUST",
+            "MUST_NOT",
+            "SHOULD",
+            "SHOULD_NOT"
+          ]
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "app",
+              "component-css",
+              "tokens",
+              "brand",
+              "content",
+              "a11y"
+            ]
+          }
+        },
+        "text": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        "fix": {
+          "type": "string"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "bad",
+              "good"
+            ],
+            "properties": {
+              "bad": {
+                "type": "string"
+              },
+              "good": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "steering": {
+          "type": "number"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "since": {
+          "type": "string"
+        },
+        "deprecated": {
+          "type": "string"
+        }
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "intent",
+        "components",
+        "rules",
+        "demo",
+        "variants",
+        "gaps",
+        "order"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "intent": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "demo": {
+          "type": "string",
+          "description": "Docs demo id (file/Export); its source is the recipe."
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "react",
+              "elements",
+              "html"
+            ]
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown body"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "status",
+        "date",
+        "rules"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "superseded",
+            "proposed"
+          ]
+        },
+        "date": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown body"
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "rules"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown body"
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "name",
+        "intent",
+        "examples",
+        "tokens"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "intent": {
+          "$ref": "https://void-ds.dev/schemas/void.manifest.schema.json#/properties/components/items/properties/intent"
+        },
+        "composition": {
+          "type": "object"
+        },
+        "content": {
+          "type": "object"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "antiPatterns": {
+          "type": "array"
+        },
+        "deprecated": {
+          "type": "object"
+        },
+        "tokens": {
+          "type": "object",
+          "required": [
+            "reads"
+          ],
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "--void-sys-* tokens the component stylesheet reads"
+            }
+          }
+        }
+      }
+    }
+  }
+}

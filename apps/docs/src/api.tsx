@@ -5,10 +5,15 @@
 import manifest from '@void-ds/react/manifest';
 import { Badge, Card, CardHeader, CardTitle, Code, Grid, Kbd, Stack } from '@void-ds/react';
 import { slugify } from './content';
+import { refHref, ruleHref } from './xref';
+import { inline } from './inline';
 
 interface PropMeta { type?: string; values?: string[]; default?: string | number | boolean; attribute?: string; description?: string; required?: boolean }
 interface ComponentMeta {
   name: string;
+  intent?: { purpose: string; useWhen: string[]; avoidWhen?: { when: string; use: string }[]; alternatives?: string[] };
+  composition?: { requires?: string[] };
+  antiPatterns?: { id: string; description: string; rule?: string }[];
   tier?: string;
   status?: string;
   radix?: string;
@@ -26,6 +31,12 @@ interface ComponentMeta {
 const byName = new Map((manifest as unknown as { components: ComponentMeta[] }).components.map((c) => [c.name, c]));
 export const componentNames = (): string[] => [...byName.keys()];
 export const componentMeta = (name: string): ComponentMeta | undefined => byName.get(name);
+
+/** A component or pattern reference, linked when the docs cover it. */
+function Ref({ name }: { name: string }) {
+  const href = refHref(name);
+  return href ? <a href={href}><Code>{name}</Code></a> : <Code>{name}</Code>;
+}
 
 /** "⌘ K" / "Enter / Space" → <Kbd> runs. */
 function Keys({ combo }: { combo: string }) {
@@ -46,7 +57,21 @@ function One({ meta }: { meta: ComponentMeta }) {
         <Code>{`<${meta.name}>`}</Code>
         <a href={`#api-${slugify(meta.name)}`} className="docs-anchor__link" aria-label={`Link to ${meta.name} API`}>#</a>
       </h3>
+      {meta.intent?.purpose && <p><strong>{meta.intent.purpose}</strong></p>}
       {meta.description && <p>{meta.description}</p>}
+      {meta.intent && (
+        <Grid cols={2} gap={3} className="docs-dodont">
+          <Card variant="subtle" size="sm">
+            <CardHeader><CardTitle>Use it for</CardTitle></CardHeader>
+            <Stack gap={2} asChild><ul>{meta.intent.useWhen.map((u) => <li key={u}>{inline(u)}</li>)}</ul></Stack>
+          </Card>
+          <Card variant="subtle" size="sm">
+            <CardHeader><CardTitle>Use something else</CardTitle></CardHeader>
+            <Stack gap={2} asChild><ul>{(meta.intent.avoidWhen ?? []).map((a) => <li key={a.when}>{inline(a.when)} → <Ref name={a.use} /></li>)}</ul></Stack>
+          </Card>
+        </Grid>
+      )}
+      {meta.composition?.requires?.length ? <p className="docs-api__facts"><span className="docs-rule__label">Requires</span>{meta.composition.requires.map((r) => <Code key={r}>{r}</Code>)}</p> : null}
       <p className="docs-api__facts">
         {meta.status && <Badge tone={meta.status === 'stable' ? 'success' : 'warning'} variant="soft" size="sm">{meta.status}</Badge>}
         {meta.radix && <Badge variant="outline" size="sm">Radix {meta.radix}</Badge>}
@@ -88,6 +113,15 @@ function One({ meta }: { meta: ComponentMeta }) {
           {anatomy.map(([part, sel]) => <Code key={part} title={part}>{sel}</Code>)}
         </p>
       )}
+
+      {meta.antiPatterns?.length ? (
+        <>
+        <p className="docs-rule__label">Common mistakes</p>
+        <ul className="docs-antipatterns">
+          {meta.antiPatterns.map((a) => <li key={a.id}>{inline(a.description)}{a.rule && <> <a href={ruleHref(a.rule)}><Code>{a.rule}</Code></a></>}</li>)}
+        </ul>
+        </>
+      ) : null}
 
       {(meta.do?.length || meta.dont?.length) ? (
         <Grid cols={2} gap={3} className="docs-dodont">

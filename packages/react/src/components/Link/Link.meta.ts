@@ -7,4 +7,15 @@ export const LinkMeta = defineMeta({
   states: ['default', 'hover', 'focus'],
   a11y: { notes: ['Links navigate; use Button for actions.'] },
   do: ['Use asChild with your router link.'], dont: ["Don't use a Link styled as a button for actions; use Button asChild with an <a> only for navigation."],
+  intent: {
+    purpose: 'Navigate to another page or resource.',
+    useWhen: ['Inline references in text', 'Standalone \'View all\' links'],
+    avoidWhen: [{ when: 'Performing an action on this page', use: 'Button' }],
+    alternatives: ['Button'],
+  },
+  content: {
+    label: 'Link text describes the destination; never \'click here\'.',
+    examples: [{ good: 'Read the theming guide', bad: 'Click here', why: 'Screen-reader users list links out of context.' }],
+  },
+  examples: ['link/Links'],
 });

@@ -14,6 +14,7 @@ import { loadSite, type Page, type Site } from './src/content';
 import { Island, type RenderContext } from './src/demo';
 import { DocPage, HomePage, type Assets } from './src/layout';
 import { renderMarkdown } from './src/markdown';
+import { indexSite } from './src/xref';
 
 const here = (p: string) => new URL(p, import.meta.url).pathname;
 const OUT = here('dist');
@@ -70,6 +71,7 @@ export async function build(): Promise<{ pages: number; ms: number }> {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(join(OUT, 'assets'), { recursive: true });
   const site = loadSite(here('content'));
+  indexSite(site);
   const assets: Assets = { css: await copyCss(), js: await bundleClient(), themeScript };
 
   const html = new Map<string, string>();

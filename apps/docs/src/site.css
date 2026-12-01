@@ -183,3 +183,16 @@
   display: grid; place-items: center; font: 600 1rem var(--void-sys-font-ui);
 }
 .docs-swatch code { font-family: var(--void-sys-font-mono); }
+
+/* ── Knowledge (patterns, decisions, rules) ─────────────────────────────── */
+.docs-facts { display: flex; flex-direction: column; gap: var(--void-sys-space-3); margin-top: var(--void-sys-space-2); }
+.docs-facts p { margin: 0; }
+.docs-facts a { text-decoration: none; }
+.docs-rule__label { font: 600 var(--void-sys-text-sm) var(--void-sys-font-ui); color: var(--void-sys-color-text-muted); margin-inline-end: var(--void-sys-space-1); }
+.docs-rule + .docs-rule { margin-top: var(--void-sys-space-10); }
+.docs-rule > * + * { margin-top: var(--void-sys-space-3); }
+.docs-rule a { text-decoration: none; }
+.docs-prose pre[data-verdict] { margin-top: var(--void-sys-space-2); }
+.docs-prose pre[data-verdict="bad"] { box-shadow: inset 3px 0 0 var(--void-sys-color-danger); }
+.docs-prose pre[data-verdict="good"] { box-shadow: inset 3px 0 0 var(--void-sys-color-success); }
+.docs-antipatterns { font-size: var(--void-sys-text-sm); }

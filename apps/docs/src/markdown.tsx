@@ -5,6 +5,7 @@
 //   > [!NOTE] / [!TIP] / [!WARNING] / [!DANGER]   → <Alert tone=…>
 //   ```demo  button/Variants  ```                  → live demo island + its source
 //   ```api   Button IconButton ```                 → API reference from the component manifest
+//   ```rules scope:content ```                     → rules v2 from @void-ds/knowledge
 //   `inline code`                                  → <Code>
 //   ``` fenced ```                                 → <Pre>
 //   ---                                            → <Separator>
@@ -15,6 +16,7 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from 'rea
 import { Api } from './api';
 import { slugify } from './content';
 import { Demo, type RenderContext } from './demo';
+import { Rules } from './rules';
 
 type P = { children?: ReactNode; language?: string; href?: string; [k: string]: unknown };
 
@@ -82,6 +84,7 @@ export function renderMarkdown(body: string, ctx: RenderContext): ReactElement {
       const text = textOf(children).replace(/\n$/, '');
       if (language === 'demo') return <Demo id={text.trim()} ctx={ctx} />;
       if (language === 'api') return <Api names={text.trim().split(/\s+/)} />;
+      if (language === 'rules') return <Rules spec={text} />;
       return <Pre data-language={language || undefined}><code>{text}</code></Pre>;
     },
   };

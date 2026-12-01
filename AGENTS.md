@@ -28,6 +28,7 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | 3 React T1–T2 | ✅ `packages/react` (T1–T2) + `apps/storybook`. Chromatic is wired; it runs when the `CHROMATIC_PROJECT_TOKEN` secret exists. |
 | 4 React T3–T4 | ✅ Overlays, navigation, feedback, VoidThemeProvider, portal theming. |
 | 5 Elements | ✅ `packages/elements` + `apps/storybook-elements`. |
+| A0 Knowledge v2 | ✅ `packages/knowledge`, metas v2 (intent/examples required), rules v2 (23), 12 patterns, 6 decisions, voice guide. Next: A1 eval baseline, then Gate B. |
 | 6 Agent layer + release | ✅ DESIGN.md (generated), skills/agents, check:manifest, release dry-run + workflow. Gate 2 (real publish) is the requester's. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
@@ -38,6 +39,7 @@ Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pag
 | `stickersheet/force-states.css` | **Generated** from `packages/css/dist/void.css`. Run `bun run build && bun run stickersheet:states` after editing component CSS. |
 | `stickersheet/palette.html` | Brand sheet with a live WCAG table (must stay 100% AA). Reads `packages/tokens/dist`, so build first. |
 | `stickersheet/stickersheet.html` | Every component × variant × state. Use `?brand=&mode=&only=id,id` to filter. |
+| `packages/knowledge/{patterns,decisions,content}/*.md`, `src/rules.ts` | **Knowledge v2** (SPEC-AGENTIC §3): patterns, decision records, the voice guide, rules v2. The docs site, DESIGN.md and (from A4) the MCP server all read these. `bun run check:manifest` validates every cross-reference. |
 | `apps/docs/content/**/*.md` | **Docs copy.** Markdown pages; ```` ```demo file/Export ```` and ```` ```api Name ```` fences pull live demos (`apps/docs/src/demos`) and manifest API tables. New component → add a page + api block (the docs tests enforce it). |
 
 ## Conventions (SPEC §5.2, §6.2)

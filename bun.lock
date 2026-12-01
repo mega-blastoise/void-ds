@@ -25,6 +25,7 @@
         "@types/bun": "1.4.5",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
+        "@void-ds/knowledge": "workspace:*",
         "@void-ds/tsconfig": "workspace:*",
         "typescript": "7.0.2",
       },
@@ -104,6 +105,18 @@
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "storybook": "10.6.9",
+        "typescript": "7.0.2",
+      },
+    },
+    "packages/knowledge": {
+      "name": "@void-ds/knowledge",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@types/bun": "1.4.5",
+        "@void-ds/elements": "workspace:*",
+        "@void-ds/react": "workspace:*",
+        "@void-ds/tokens": "workspace:*",
+        "@void-ds/tsconfig": "workspace:*",
         "typescript": "7.0.2",
       },
     },
@@ -776,6 +789,8 @@
     "@void-ds/docs": ["@void-ds/docs@workspace:apps/docs"],
 
     "@void-ds/elements": ["@void-ds/elements@workspace:packages/elements"],
+
+    "@void-ds/knowledge": ["@void-ds/knowledge@workspace:packages/knowledge"],
 
     "@void-ds/lint": ["@void-ds/lint@workspace:packages/lint"],
 

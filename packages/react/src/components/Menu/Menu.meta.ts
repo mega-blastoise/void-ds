@@ -5,4 +5,20 @@ export const DropdownMenuMeta = defineMeta({ name: 'DropdownMenu', tier: 'T3', s
   props: { variant: { type: "'default' | 'danger'", values: ['default', 'danger'], attribute: 'data-variant (item)', description: 'Danger items for destructive actions.' }, inset: { type: 'boolean', attribute: 'data-inset', description: 'Align with checkbox/radio items.' }, shortcut: { type: 'string', description: 'Trailing shortcut.' } },
   states: ['open', 'item-highlighted', 'item-disabled', 'checkbox-checked', 'submenu', 'danger'],
   a11y: { keyboard: { 'Enter / Space / ↓': 'open', '↑ ↓': 'move', '→ / ←': 'open / close submenu', Esc: 'close', 'Type-ahead': 'jump' }, notes: ['Radix manages roles (menu, menuitem, menuitemcheckbox) and roving focus.'] },
-  do: ['Separate destructive items at the end.'], dont: ["Don't use a menu for navigation; use Nav."] });
+  do: ['Separate destructive items at the end.'], dont: ["Don't use a menu for navigation; use Nav."],
+  intent: {
+    purpose: 'Offer a list of actions or options from a single trigger.',
+    useWhen: ['Overflow (\'More\') actions', 'Account menus', 'Row actions'],
+    avoidWhen: [{ when: 'Choosing a form value', use: 'Select' }, { when: 'Site navigation', use: 'Nav' }],
+    alternatives: ['Select', 'Popover'],
+  },
+  composition: {
+    slots: { trigger: { accepts: ['DropdownMenuTrigger'], required: true }, content: { accepts: ['DropdownMenuContent'], required: true }, item: { accepts: ['DropdownMenuItem', 'DropdownMenuCheckboxItem', 'DropdownMenuRadioItem', 'DropdownMenuSub'], required: true } },
+    commonWith: ['Button', 'IconButton'],
+  },
+  content: {
+    label: 'Verb-first items; destructive items last with variant=\'danger\'.',
+  },
+  examples: ['menu/Actions'],
+  antiPatterns: [{ id: 'menu-for-values', description: 'Using a menu to pick a form value (no form semantics).' }],
+});

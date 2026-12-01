@@ -4,10 +4,10 @@
 
 Import `@void-ds/tokens/css` (or `@void-ds/css`, which includes it). Brands: `signal`, `neon`, `editorial`; modes: `light`, `dark`.
 
-- **NEVER** Write colour literals (hex, rgb(), oklch()) in app or component CSS; use `--void-sys-color-*` roles. (ID: NO_RAW_COLOR)
-- **ALWAYS** Re-theme by overriding `--void-sys-*` tokens (or building a brand with `bunx @void-ds/tokens brand init`); never edit `--void-ref-*`. (ID: OVERRIDE_SYS_NOT_REF)
-- **ALWAYS** Switch brand/mode with `data-void-brand` / `data-void-mode` (VoidThemeProvider, ThemeScope or `<void-theme-switcher>`); never swap stylesheets. (ID: THEME_VIA_ATTRIBUTES)
-- **ALWAYS** Inline `@void-ds/tokens/theme-script` in `<head>` when the theme is persisted, so the first paint is already themed. (ID: THEME_SCRIPT)
-- **NEVER** Ship a brand or palette change that fails the contrast gate (`bun run build` in @void-ds/tokens, or `bunx @void-ds/tokens check --brand`). (ID: CONTRAST_GATE)
+- **MUST NOT** Write colour literals (hex, rgb(), oklch()) in app or component CSS; use `--void-sys-color-*` roles. (ID: NO_RAW_COLOR)
+- **MUST** Re-theme by overriding `--void-sys-*` tokens (or building a brand with `bunx @void-ds/tokens brand init`); never edit `--void-ref-*`. (ID: OVERRIDE_SYS_NOT_REF)
+- **MUST** Switch brand/mode with `data-void-brand` / `data-void-mode` (VoidThemeProvider, ThemeScope or `<void-theme-switcher>`); never swap stylesheets. (ID: THEME_VIA_ATTRIBUTES)
+- **MUST** Inline `@void-ds/tokens/theme-script` in `<head>` when the theme is persisted, so the first paint is already themed. (ID: THEME_SCRIPT)
+- **MUST NOT** Ship a brand or palette change that fails the contrast gate (`bun run build` in @void-ds/tokens, or `bunx @void-ds/tokens check --brand`). (ID: CONTRAST_GATE)
 
 Public theming surface: 52 global sys tokens plus 74 per-brand sys tokens. See `@void-ds/tokens/manifest`.
