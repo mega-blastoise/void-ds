@@ -5,9 +5,15 @@
 //   content/<section>/<page>.md         → /<section>/<page>/
 //
 // Frontmatter keys: title, description, order, status, eyebrow, layout.
+//
+// Knowledge pages come from @void-ds/knowledge (one source, SPEC-AGENTIC P1):
+//   packages/knowledge/patterns/*.md   → /patterns/<id>/
+//   packages/knowledge/decisions/*.md  → /decisions/<id>-<slug>/
+//   packages/knowledge/content/*.md    → /foundations/<id>/
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { knowledgeRoot, loadContent, loadDecisions, loadPatterns, parseFrontmatter as parseKnowledge, str, type Decision, type Pattern } from '@void-ds/knowledge';
 
 export interface Heading { id: string; text: string; level: 2 | 3 }
 export interface Page {
@@ -24,6 +30,8 @@ export interface Page {
   body: string;
   headings: Heading[];
   meta: Record<string, string>;
+  pattern?: Pattern;
+  decision?: Decision;
 }
 export interface Section { id: string; title: string; order: number; pages: Page[] }
 export interface Site { home: Page; sections: Section[]; pages: Page[] }
@@ -95,6 +103,34 @@ export function loadSite(root: string): Site {
       .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
     sections.push({ id: dir.name, title: meta.title ?? dir.name, order: Number(meta.order ?? 99), pages });
   }
+  addKnowledge(sections);
   sections.sort((a, b) => a.order - b.order);
   return { home, sections, pages: [home, ...sections.flatMap((s) => s.pages)] };
+}
+
+const sectionMeta = (dir: string) => parseKnowledge(readFileSync(join(knowledgeRoot, dir, '_section.md'), 'utf8')).meta;
+const firstSentence = (md: string) => (/## Context\s+([^\n]+)/.exec(md)?.[1] ?? '').replace(/`/g, '').split(/(?<=\.)\s/)[0] ?? '';
+
+function knowledgePage(slug: string, section: string, title: string, description: string, eyebrow: string, order: number, body: string, file: string): Page {
+  return { slug, url: `/${slug}/`, file, section, title, description, eyebrow, order, layout: 'page', body, headings: headingsOf(body), meta: {} };
+}
+
+function addKnowledge(sections: Section[]) {
+  const pm = sectionMeta('patterns');
+  sections.push({
+    id: 'patterns', title: str(pm.title, 'Patterns'), order: Number(str(pm.order, '99')),
+    pages: loadPatterns().map((p) => ({ ...knowledgePage(`patterns/${p.id}`, 'patterns', p.title, p.intent, 'Pattern', p.order, p.body, p.file), pattern: p })),
+  });
+  const dm = sectionMeta('decisions');
+  sections.push({
+    id: 'decisions', title: str(dm.title, 'Decisions'), order: Number(str(dm.order, '99')),
+    pages: loadDecisions().map((d) => ({
+      ...knowledgePage(`decisions/${d.slug}`, 'decisions', d.title, firstSentence(d.body), `Decision ${d.id} · ${d.status} · ${d.date}`, Number(d.id), d.body, d.file),
+      decision: d,
+    })),
+  });
+  const foundations = sections.find((s) => s.id === 'foundations');
+  for (const g of loadContent()) {
+    foundations?.pages.push(knowledgePage(`foundations/${g.id}`, 'foundations', g.title, g.description, 'Foundations', 50, g.body, g.file));
+  }
 }

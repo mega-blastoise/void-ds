@@ -46,6 +46,18 @@
     },
     "lint": {
       "outputs": []
+    },
+    "@void-ds/knowledge#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/docs/src/demos/**"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
     }
   }
 }

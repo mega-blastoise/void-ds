@@ -12,4 +12,15 @@ export const BadgeMeta = defineMeta({
   states: ['default'],
   a11y: { notes: ['Badges are text; if colour carries meaning, the label must too ("Banned", not just red).'] },
   do: ['Use dot badges in dense tables.', 'Keep labels to one or two words.'], dont: ["Don't uppercase badge text.", "Don't make badges interactive; use Button size xs."],
+  intent: {
+    purpose: 'Label an item with a short status, category or count.',
+    useWhen: ['Status next to a title (Draft, Live)', 'Category tags', 'Counts in lists'],
+    avoidWhen: [{ when: 'A message that needs a sentence', use: 'Alert' }, { when: 'Something clickable', use: 'Button' }],
+    alternatives: ['Alert', 'Button'],
+  },
+  content: {
+    label: 'One or two words, sentence case.',
+  },
+  examples: ['badge/Variants', 'badge/Tones', 'badge/SizesAndShapes'],
+  antiPatterns: [{ id: 'clickable-badge', description: 'Badges are not interactive; wrapping one in onClick hides an action.', rule: 'IMPORT_NOT_REIMPLEMENT' }],
 });

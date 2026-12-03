@@ -1,6 +1,6 @@
 # Void DS: agentic design system spec
 
-**Status:** v0.2, **Gate A approved 2026-11-30**. Phase A0 is in progress.
+**Status:** v0.2, **Gate A approved 2026-11-30**. A0 is built (see the "As built" notes); A1 is next.
 **Builds on:** `SPEC.md` (v0, phases 0–6 shipped). Where this document conflicts with `SPEC.md` §9 (agent layer), this document wins once it is approved.
 
 ---
@@ -208,6 +208,30 @@ Voice principles, capitalisation, button and menu labels, error, empty and confi
 ### 3.5 Decisions (new: `knowledge/decisions/NNNN-*.md`)
 
 Lightweight ADRs (context, decision, consequences) for choices agents tend to second-guess: why danger is crimson, why there are no CSS modules, why rose is the hover signature, why light DOM. Rules link to decisions, so `rationale` stays one line.
+
+
+### 3.6 As built (A0)
+
+- **`packages/knowledge`** (internal, private) holds:
+  - `src/types.ts`, `src/rules.ts` (rules v2), `src/frontmatter.ts`, `src/load.ts`, `src/validate.ts`, `src/inputs.ts`;
+  - `src/cli.ts` (`check`, `build`, `design`) and `src/generate-design.ts` (moved from `scripts/docs-design.ts`);
+  - `patterns/`, `content/`, `decisions/`, and `schemas/knowledge.schema.json`.
+- **Paths:** patterns, content and decisions live under `packages/knowledge/` instead of a top-level `knowledge/`, so turbo caches them with the package.
+- **Build:** `bun run --cwd packages/knowledge build` writes `dist/knowledge.json` (about 73 KB). It contains the rules, patterns, decisions and content (each with its Markdown body and source path), each component's v2 slice plus `tokens.reads` (the `--void-sys-*` tokens its stylesheet reads, extracted at build time instead of stored on the meta), and `gaps`.
+- **Metas v2:** `intent` and `examples` are **required** on `ComponentMeta`, so TypeScript forces every new component to declare them. All 39 metas are filled. `composition`, `content`, `antiPatterns` and `deprecated` are optional. `manifest.schema.json` gained the same fields.
+- **Rules v2:** 23 IDs (the 15 from v0 plus 8 new), with RFC 2119 levels.
+  - `checks` is an **array**, because several rules have both a Stylelint and an ESLint check.
+  - A check that's specified but not built carries `phase: 'A2'`.
+  - `ONE_PRIMARY_PER_VIEW` turned out to duplicate `PRIMARY_ONCE`. It's kept as **deprecated**, so the ID is never reused.
+  - `steering` ranks 0–9 pick the T0 rules.
+- **Patterns:** 12. Each pattern's `demo` is a live export in `apps/docs/src/demos/patterns.tsx`, and its body must show that demo.
+- **Gaps found by writing the patterns:** no `Table`, no `EmptyState`, no `Skeleton`, no shell/sidebar layout. They're recorded in pattern frontmatter and in `knowledge.json` `gaps`, and are candidates for new components (RFC).
+- **Content and decisions:** one content guide (`voice`) and six decisions (0001–0006).
+- **`check:manifest` v2:** `bun run check:manifest` now runs the v0 checks plus `knowledge check`, which validates cross-references between rules, decisions, patterns, components, `@void-ds/react` exports and docs demos. A test suite (`packages/knowledge/test`) mutates the graph to prove each class of error is caught.
+- **Docs site:** it now renders the knowledge from the same files, with no copies (P1):
+  - Patterns, Decisions, Content and voice, and a Rules page (a ```` ```rules ```` fence);
+  - pattern pages list linked components, rules and known gaps;
+  - component API sections show intent, "use something else" links, requirements and common mistakes.
 
 ---
 
@@ -483,7 +507,7 @@ Hard rules carry over from `SPEC.md`:
 
 | Phase | Deliverable | Exit criteria |
 |---|---|---|
-| **A0 Knowledge v2** | `@void-ds/knowledge`; metas v2 fields filled for all 39 components; rules v2 (15 migrated + 8 new); 12 patterns; content guide; 6 ADRs; generators moved | `check:manifest` v2 green; every rule has a `check` or `judgement`; every pattern has a docs demo |
+| **A0 Knowledge v2** ✅ | `@void-ds/knowledge`; metas v2 fields filled for all 39 components; rules v2 (15 migrated + 8 new); 12 patterns; content guide; 6 ADRs; generators moved | `check:manifest` v2 green; every rule has a `check` or `judgement`; every pattern has a docs demo |
 | **A1 Eval baseline** | `evals/` harness, 40 tasks, fixtures, scoring; baseline report for v0 (conditions: none, T0, DESIGN.md, current skills) | Reproducible run (`bun run eval --condition …`); baseline committed |
 | **A2 Enforcement** | `eslint-plugin-void`, `void-ds check` (pretty, json, sarif), hook, `<VoidAudit>` | Each eslint rule has bad/good fixture tests; zero false positives on `apps/docs` + stories |
 | **A3 Delivery** | `void-ds init`; T0 snippet (budget-checked); 6 skills; Google-conformant DESIGN.md (+ per brand); `llms.txt`, `llms-full.txt`, `.md` pages; Claude Code plugin | `init` idempotent on 3 fixture apps; budgets enforced in CI; the official design.md lint passes |

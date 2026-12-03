@@ -9,6 +9,9 @@ import type { ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
 import type { Page, Site } from './content';
 import { ThemeControls } from './islands';
+import { componentHref, ruleHref } from './xref';
+import { inline } from './inline';
+import { Alert, Code } from '@void-ds/react';
 
 export interface Assets { css: string[]; js: string; themeScript: string }
 
@@ -53,6 +56,29 @@ function Toc({ page }: { page: Page }) {
       </Nav>
     </aside>
   );
+}
+
+/** Pattern / decision facts under the page head, from @void-ds/knowledge. */
+function KnowledgeFacts({ page }: { page: Page }) {
+  const link = (name: string) => {
+    const href = componentHref(name);
+    return href ? <a key={name} href={href}><Code>{name}</Code></a> : <Code key={name}>{name}</Code>;
+  };
+  const rules = (ids: string[]) => ids.map((id) => <a key={id} href={ruleHref(id)}><Badge variant="outline" size="sm">{id}</Badge></a>);
+  if (page.pattern) {
+    const p = page.pattern;
+    return (
+      <div className="docs-facts">
+        <p className="docs-api__facts"><span className="docs-rule__label">Components</span>{p.components.map(link)}</p>
+        {p.rules.length > 0 && <p className="docs-api__facts"><span className="docs-rule__label">Rules</span>{rules(p.rules)}</p>}
+        {p.gaps.length > 0 && <Alert tone="warning" variant="outline" title="Known gaps in Void DS">{inline(p.gaps.join(' '))}</Alert>}
+      </div>
+    );
+  }
+  if (page.decision?.rules.length) {
+    return <div className="docs-facts"><p className="docs-api__facts"><span className="docs-rule__label">Rules</span>{rules(page.decision.rules)}</p></div>;
+  }
+  return null;
 }
 
 function PrevNext({ site, page }: { site: Site; page: Page }) {
@@ -146,6 +172,7 @@ export function DocPage({ site, page, assets, body }: { site: Site; page: Page; 
               {page.eyebrow && <Eyebrow>{page.eyebrow}</Eyebrow>}
               <Heading level={1}>{page.title}</Heading>
               {page.description && <Text size="lg" tone="muted">{page.description}</Text>}
+              <KnowledgeFacts page={page} />
             </header>
             <Prose className="docs-prose">{body}</Prose>
             <PrevNext site={site} page={page} />

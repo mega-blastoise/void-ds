@@ -459,8 +459,8 @@ The build merges the meta files with the token manifest into:
 | `AGENTS.md` | root | Repo map, commands, gates, and "never edit generated files". |
 
 **As built (Phase 6, 2026-11-30):**
-- `scripts/docs-design.ts` renders `DESIGN.md` (arcturus frontmatter, per brand × mode quick colours resolved to hex by the token colour evaluator, component reference, example prompts) and `README.agent.md` in every public package, and copies the consume skill to `@void-ds/react/agent/SKILL.md`. `--check` fails on drift.
-- `scripts/rules.ts` holds the stable rule IDs (e.g. `NO_RAW_COLOR`, `OVERRIDE_VIA_COMP_VAR`, `PORTAL_SCOPE`). DESIGN.md, the slices and the skills all quote them.
+- `packages/knowledge/src/generate-design.ts` (`bun run docs:design`; moved from `scripts/docs-design.ts` in A0) renders `DESIGN.md` (arcturus frontmatter, per brand × mode quick colours resolved to hex by the token colour evaluator, component reference, example prompts) and `README.agent.md` in every public package, and copies the consume skill to `@void-ds/react/agent/SKILL.md`. `--check` fails on drift.
+- `packages/knowledge/src/rules.ts` (rules v2, SPEC-AGENTIC §3.2; was `scripts/rules.ts`) holds the stable rule IDs (e.g. `NO_RAW_COLOR`, `OVERRIDE_VIA_COMP_VAR`, `PORTAL_SCOPE`). DESIGN.md, the slices and the skills all quote them.
 - `scripts/check-manifest.ts` checks that every component folder has a meta and a story, that meta props exist in the source, that every declared state appears in its story, and that every component is tested. Stories are one file per component folder.
 - Skills `void-ds-consume` and `void-ds-contribute`; agents `void-implementor` and `void-reviewer` (model `claude-opus-5-5`).
 
