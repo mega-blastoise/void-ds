@@ -75,6 +75,7 @@
       },
       "dependencies": {
         "@void-ds/lint": "workspace:*",
+        "@void-ds/mcp": "workspace:*",
         "cac": "7.1.1",
         "picocolors": "1.1.1",
       },
@@ -152,6 +153,32 @@
         "@void-ds/tsconfig": "workspace:*",
         "eslint": "10.16.0",
         "postcss": "8.5.34",
+        "typescript": "7.0.2",
+      },
+    },
+    "packages/mcp": {
+      "name": "@void-ds/mcp",
+      "version": "0.0.0",
+      "bin": {
+        "void-ds-mcp": "./dist/cli.js",
+      },
+      "dependencies": {
+        "@void-ds/lint": "workspace:*",
+        "cac": "7.1.1",
+        "picocolors": "1.1.1",
+        "zod": "4.6.7",
+      },
+      "devDependencies": {
+        "@types/bun": "1.4.5",
+        "@types/react": "19.3.3",
+        "@types/react-dom": "19.3.0",
+        "@void-ds/knowledge": "workspace:*",
+        "@void-ds/react": "workspace:*",
+        "@void-ds/tokens": "workspace:*",
+        "@void-ds/tsconfig": "workspace:*",
+        "oxc-parser": "0.161.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
         "typescript": "7.0.2",
       },
     },
@@ -854,6 +881,8 @@
 
     "@void-ds/lint": ["@void-ds/lint@workspace:packages/lint"],
 
+    "@void-ds/mcp": ["@void-ds/mcp@workspace:packages/mcp"],
+
     "@void-ds/react": ["@void-ds/react@workspace:packages/react"],
 
     "@void-ds/storybook": ["@void-ds/storybook@workspace:apps/storybook"],
@@ -1509,6 +1538,8 @@
     "yargs-parser": ["yargs-parser@20.2.9", "", {}, "sha512-y11nGElTIV+CT3Zv9t7VKl+Q3hTQoT9a1Qzezhhl6Rp21gJ/IVTW7Z3y9EWXhuUBC2Shnf+DX0antecpAwSP8w=="],
 
     "yocto-queue": ["yocto-queue@0.1.0", "", {}, "sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q=="],
+
+    "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "@arethetypeswrong/core/typescript": ["typescript@5.6.1-rc", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-E3b2+1zEFu84jB0YQi9BORDjz9+jGbwwy1Zi3G0LUNw7a7cePUrHMRNy8aPh53nXpkFGVHSxIZo5vKTfYaFiBQ=="],
 

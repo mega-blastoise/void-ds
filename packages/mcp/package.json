@@ -1,0 +1,50 @@
+{
+  "name": "@void-ds/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Void DS MCP server: components, patterns, tokens, rules, validation and contrast for coding agents. Local only (stdio, or loopback HTTP); knowledge bundled, works offline.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19",
+    "bun": ">=1.3.14"
+  },
+  "files": [
+    "dist",
+    "README.agent.md"
+  ],
+  "bin": {
+    "void-ds-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun build.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "@void-ds/lint": "workspace:*",
+    "cac": "7.1.1",
+    "picocolors": "1.1.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@void-ds/knowledge": "workspace:*",
+    "@void-ds/react": "workspace:*",
+    "@void-ds/tokens": "workspace:*",
+    "@void-ds/tsconfig": "workspace:*",
+    "oxc-parser": "0.161.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  }
+}

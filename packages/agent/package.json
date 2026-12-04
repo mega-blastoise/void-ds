@@ -2,7 +2,7 @@
   "name": "@void-ds/agent",
   "version": "0.0.0",
   "private": true,
-  "description": "The void-ds CLI for coding agents and CI: check (lint against Void DS rules, agent post-edit hook). init, preview and migrate follow.",
+  "description": "The void-ds CLI for coding agents and CI: check (lint against Void DS rules, agent post-edit hook) and mcp (the Void DS MCP server). init, preview and migrate follow.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@void-ds/lint": "workspace:*",
+    "@void-ds/mcp": "workspace:*",
     "cac": "7.1.1",
     "picocolors": "1.1.1"
   },
