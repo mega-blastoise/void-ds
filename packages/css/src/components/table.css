@@ -1,0 +1,99 @@
+/* @void-ds/css · table
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@property --_void-table-row-bg { syntax: "*"; inherits: false; }
+
+@layer void.components {
+
+  /* Table: a native <table> in a scroll wrapper. Catalyst/Radix Themes look:
+   * hairline rules between rows, quiet header, numbers right-aligned.
+   *   data-size     sm | md (default) | lg   row density
+   *   data-variant  plain (default) | surface (raised card with a ring)
+   *   data-striped  zebra rows
+   *   data-interactive  rows fill on hover (clickable rows)
+   * Row: data-state="selected" (or aria-selected="true"). Cell: data-align start|center|end.
+   * Header: aria-sort on <th>; .void-table__sort is the sort button inside it. */
+  .void-table-wrap {
+    --void-table-bg: transparent;
+    --void-table-ring: transparent;
+    --void-table-radius: 0;
+    overflow-x: auto;
+    background: var(--void-table-bg);
+    border-radius: var(--void-table-radius);
+    box-shadow: 0 0 0 1px var(--void-table-ring);
+  }
+  .void-table-wrap:where([data-variant="surface"]) {
+    --void-table-bg: var(--void-sys-color-surface-raised);
+    --void-table-ring: var(--void-sys-color-hairline);
+    --void-table-radius: var(--void-sys-radius-lg);
+    --void-table-cell-px: var(--void-sys-space-4);
+  }
+  .void-table {
+    --void-table-cell-px: var(--void-sys-space-3);
+    --void-table-cell-py: var(--void-sys-space-3);
+    --void-table-font-size: var(--void-sys-text-sm);
+    --void-table-fg: var(--void-sys-color-text);
+    --void-table-head-fg: var(--void-sys-color-text-muted);
+    --void-table-head-bg: transparent;
+    --void-table-rule: var(--void-sys-color-hairline);
+    --void-table-row-bg: transparent;
+    --void-table-row-bg-hover: var(--void-sys-color-fill-hover);
+    --void-table-row-bg-selected: var(--void-sys-color-surface-selected);
+    --void-table-stripe: color-mix(in oklab, var(--void-sys-color-fill-hover) 60%, transparent);
+    width: 100%;
+    border-collapse: collapse;
+    font: 400 var(--void-table-font-size)/1.25rem var(--void-sys-font-ui);
+    color: var(--void-table-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .void-table:where([data-size="sm"]) { --void-table-cell-py: var(--void-sys-space-2); --void-table-cell-px: var(--void-sys-space-2); }
+  .void-table:where([data-size="lg"]) { --void-table-cell-py: var(--void-sys-space-4); }
+  .void-table-wrap:where([data-variant="surface"]) > .void-table { --void-table-cell-px: var(--void-sys-space-4); }
+
+  .void-table__caption { caption-side: bottom; padding: var(--void-sys-space-3) var(--void-table-cell-px) 0; text-align: start; font-size: var(--void-sys-text-sm); color: var(--void-sys-color-text-muted); }
+  .void-table__head, .void-table__cell {
+    padding: var(--void-table-cell-py) var(--void-table-cell-px);
+    text-align: start;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--void-table-rule);
+  }
+  .void-table__head {
+    font-weight: 500;
+    color: var(--void-table-head-fg);
+    background: var(--void-table-head-bg);
+    white-space: nowrap;
+  }
+  .void-table__header .void-table__head { border-bottom-color: var(--void-sys-color-hairline-strong); }
+  .void-table__body > .void-table__row:last-child > .void-table__cell { border-bottom: 0; }
+  .void-table__footer .void-table__cell { font-weight: 500; color: var(--void-sys-color-text-strong); border-top: 1px solid var(--void-sys-color-hairline-strong); border-bottom: 0; }
+  :where(.void-table__head, .void-table__cell)[data-align="end"] { text-align: end; }
+  :where(.void-table__head, .void-table__cell)[data-align="center"] { text-align: center; }
+  .void-table__cell:where([data-emphasis]) { font-weight: 500; color: var(--void-sys-color-text-strong); }
+
+  .void-table__row { background: var(--_void-table-row-bg, var(--void-table-row-bg)); transition: background-color var(--void-sys-motion-duration-fast) var(--void-sys-motion-ease-standard); }
+  .void-table:where([data-striped]) > .void-table__body > .void-table__row:nth-child(even) { --void-table-row-bg: var(--void-table-stripe); }
+  .void-table:where([data-interactive]) > .void-table__body > .void-table__row:hover { --_void-table-row-bg: var(--void-table-row-bg-hover); }
+  .void-table__row:is([data-state="selected"], [aria-selected="true"]) { --void-table-row-bg: var(--void-table-row-bg-selected); }
+
+  /* Sortable header: the button fills the cell's text box; the icon shows direction. */
+  .void-table__sort {
+    all: unset;
+    display: inline-flex; align-items: center; gap: var(--void-sys-space-1);
+    margin: calc(-1 * var(--void-sys-space-1)) calc(-1 * var(--void-sys-space-2));
+    padding: var(--void-sys-space-1) var(--void-sys-space-2);
+    border-radius: var(--void-sys-radius-sm);
+    color: inherit; font: inherit; cursor: pointer;
+  }
+  .void-table__sort:hover { color: var(--void-sys-color-text-strong); background: var(--void-sys-color-fill-hover); }
+  .void-table__sort:focus-visible { outline: var(--void-sys-focus-width) solid var(--void-sys-color-focus); outline-offset: 0; }
+  .void-table__sort > .void-icon { width: 0.875rem; height: 0.875rem; color: var(--void-sys-color-text-subtle); }
+  .void-table__head[aria-sort="ascending"], .void-table__head[aria-sort="descending"] { color: var(--void-sys-color-text-strong); }
+  .void-table__head[aria-sort="ascending"] .void-table__sort > .void-icon,
+  .void-table__head[aria-sort="descending"] .void-table__sort > .void-icon { color: var(--void-sys-color-text-strong); }
+  .void-table__head[aria-sort="ascending"] .void-table__sort > .void-icon { transform: rotate(180deg); }
+  :where(.void-table__head)[data-align="end"] .void-table__sort { flex-direction: row-reverse; }
+
+  /* A full-width cell for "no rows" / loading. */
+  .void-table__empty { padding: var(--void-sys-space-8) var(--void-table-cell-px); text-align: center; color: var(--void-sys-color-text-muted); }
+}

@@ -10,7 +10,8 @@
   :where(.void-button, .void-link, .void-checkbox, .void-radio, .void-switch,
          .void-tabs__trigger, .void-accordion__trigger, .void-navlink,
          .void-segmented__item, .void-card[data-interactive],
-         .void-breadcrumb__link, .void-breadcrumb__ellipsis, .void-pagination__link):focus-visible {
+         .void-breadcrumb__link, .void-breadcrumb__ellipsis, .void-pagination__link,
+         .void-unstyled-button):focus-visible {
     outline: var(--void-sys-focus-width) solid var(--void-sys-color-focus);
     outline-offset: var(--void-sys-focus-offset);
   }

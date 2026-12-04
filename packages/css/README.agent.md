@@ -13,6 +13,7 @@
 | Accordion | `.void-accordion` | `data-variant` |
 | Alert | `.void-alert` | `data-tone`, `data-variant` |
 | AlertDialog | `.void-dialog-overlay` | `data-size` |
+| AppShell | `.void-app-shell` | `data-sidebar`, `data-height` |
 | Avatar | `.void-avatar` | `data-size`, `data-shape`, `data-tone` |
 | Badge | `.void-badge` | `data-variant`, `data-tone`, `data-size`, `data-shape` |
 | Breadcrumb | `.void-breadcrumb` | `data-separator`, `data-size`, `data-variant` |
@@ -24,6 +25,7 @@
 | Container | `.void-container` | `data-size` |
 | Dialog | `.void-dialog-overlay` | `data-size` |
 | DropdownMenu | `.void-menu` | `data-variant (item)`, `data-inset` |
+| EmptyState | `.void-empty-state` | `data-variant`, `data-size` |
 | Field | `.void-field` | `data-invalid / aria-invalid on the control` |
 | Grid | `.void-grid` | `data-cols / --void-grid-cols`, `data-gap` |
 | Heading | `.void-heading` | `data-size` |
@@ -40,12 +42,15 @@
 | Segmented | `.void-segmented` | `data-state="on" (item)` |
 | Select | `.void-input.void-select-trigger` | `data-placeholder`, `data-size`, `aria-invalid` |
 | Separator | `.void-separator` | `data-variant`, `data-orientation` |
+| Skeleton | `.void-skeleton` | `data-shape`, `--void-skeleton-width`, `--void-skeleton-height`, `data-wrap` |
 | Spinner | `.void-spinner` | `data-size` |
 | Stack | `.void-stack` | `data-direction`, `data-gap` |
 | Switch | `.void-switch` | `data-size`, `data-state` |
+| Table | `.void-table-wrap` | `data-size`, `data-variant (on the wrapper)`, `data-striped`, `data-interactive`, `data-state="selected"`, `data-align`, `aria-sort`, `data-emphasis` |
 | Tabs | `.void-tabs__list` | `data-variant (list)`, `data-orientation` |
 | Text | `.void-text` | `data-size`, `data-tone` |
 | ThemeSwitcher | `.void-segmented` | — |
 | Toast | `.void-toast-viewport` | `data-tone`, `data-variant` |
 | Tooltip | `.void-tooltip` | `data-side` |
+| UnstyledButton | `.void-unstyled-button` | `data-shape`, `data-block` |
 | VisuallyHidden | `.void-visually-hidden` | — |

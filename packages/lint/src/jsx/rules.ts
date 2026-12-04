@@ -139,7 +139,7 @@ export const noRawSpacing = rule('NO_RAW_SPACING', 'Disallow raw px/rem spacing;
 // ── components ───────────────────────────────────────────────────────────────
 
 const RAW: Record<string, string> = {
-  button: 'Button (or IconButton)', dialog: 'Dialog', select: 'Select', textarea: 'Textarea',
+  button: 'Button, IconButton, or UnstyledButton for a custom trigger', dialog: 'Dialog', table: 'Table', select: 'Select', textarea: 'Textarea',
   progress: 'Progress', label: 'Choice (around a checkbox, radio or switch) or Label',
 };
 const RAW_INPUT: Record<string, string> = {

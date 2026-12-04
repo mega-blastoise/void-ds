@@ -1,0 +1,51 @@
+/* @void-ds/css · empty-state
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* EmptyState: "nothing here yet" — icon, title, one sentence, one next step.
+   *   data-variant  plain (default) | dashed (a drop-zone-like outline) | surface (raised card)
+   *   data-size     sm (inside a table / panel) | md (default) | lg (a whole page) */
+  .void-empty-state {
+    --void-empty-state-gap: var(--void-sys-space-3);
+    --void-empty-state-py: var(--void-sys-space-10);
+    --void-empty-state-px: var(--void-sys-space-6);
+    --void-empty-state-bg: transparent;
+    --void-empty-state-border: transparent;
+    --void-empty-state-radius: var(--void-sys-radius-lg);
+    --void-empty-state-icon-size: 2.5rem;
+    --void-empty-state-icon-bg: var(--void-sys-color-fill-hover);
+    --void-empty-state-icon-fg: var(--void-sys-color-text-muted);
+    --void-empty-state-title-size: var(--void-sys-text-md);
+    --void-empty-state-max: 28rem;
+    display: flex; flex-direction: column; align-items: center;
+    gap: var(--void-empty-state-gap);
+    padding: var(--void-empty-state-py) var(--void-empty-state-px);
+    text-align: center;
+    background: var(--void-empty-state-bg);
+    border: 1px dashed var(--void-empty-state-border);
+    border-radius: var(--void-empty-state-radius);
+  }
+  .void-empty-state:where([data-variant="dashed"]) { --void-empty-state-border: var(--void-sys-color-border); }
+  .void-empty-state:where([data-variant="surface"]) {
+    --void-empty-state-bg: var(--void-sys-color-surface-raised);
+    border-style: solid;
+    --void-empty-state-border: var(--void-sys-color-hairline);
+  }
+  .void-empty-state:where([data-size="sm"]) { --void-empty-state-py: var(--void-sys-space-6); --void-empty-state-gap: var(--void-sys-space-2); --void-empty-state-icon-size: 2rem; --void-empty-state-title-size: var(--void-sys-text-sm); }
+  .void-empty-state:where([data-size="lg"]) { --void-empty-state-py: var(--void-sys-space-12); --void-empty-state-gap: var(--void-sys-space-4); --void-empty-state-icon-size: 3rem; --void-empty-state-title-size: var(--void-sys-text-lg); }
+
+  .void-empty-state__icon {
+    display: grid; place-items: center;
+    width: var(--void-empty-state-icon-size); height: var(--void-empty-state-icon-size);
+    margin-bottom: var(--void-sys-space-1);
+    color: var(--void-empty-state-icon-fg);
+    background: var(--void-empty-state-icon-bg);
+    border-radius: var(--void-sys-radius-full);
+  }
+  .void-empty-state__icon > .void-icon { width: 50%; height: 50%; }
+  .void-empty-state__title { margin: 0; font: 600 var(--void-empty-state-title-size)/1.4 var(--void-sys-font-ui); color: var(--void-sys-color-text-strong); }
+  .void-empty-state__description { max-width: var(--void-empty-state-max); margin: 0; font: 400 var(--void-sys-text-sm)/1.5 var(--void-sys-font-ui); color: var(--void-sys-color-text-muted); }
+  .void-empty-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--void-sys-space-2); margin-top: var(--void-sys-space-2); }
+}

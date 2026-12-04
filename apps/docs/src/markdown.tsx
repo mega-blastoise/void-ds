@@ -11,7 +11,7 @@
 //   ---                                            → <Separator>
 //   ## Heading                                     → anchored heading (ids match the TOC)
 
-import { Alert, Code, Pre, Separator } from '@void-ds/react';
+import { Alert, Code, Pre, Separator, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@void-ds/react';
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { Api } from './api';
 import { slugify } from './content';
@@ -77,7 +77,12 @@ export function renderMarkdown(body: string, ctx: RenderContext): ReactElement {
     blockquote: Blockquote,
     hr: () => <Separator />,
     code: ({ children }: P) => <Code>{children}</Code>,
-    table: ({ children }: P) => <div className="docs-table"><table>{children}</table></div>,
+    table: ({ children }: P) => <Table size="sm" className="docs-table">{children}</Table>,
+    thead: ({ children }: P) => <TableHeader>{children}</TableHeader>,
+    tbody: ({ children }: P) => <TableBody>{children}</TableBody>,
+    tr: ({ children }: P) => <TableRow>{children}</TableRow>,
+    th: ({ children }: P) => <TableHead>{children}</TableHead>,
+    td: ({ children }: P) => <TableCell>{children}</TableCell>,
     a: ({ href = '', children }: P) =>
       /^https?:/.test(href) ? <a href={href} rel="noreferrer" target="_blank">{children}</a> : <a href={href}>{children}</a>,
     pre: ({ language, children }: P) => {

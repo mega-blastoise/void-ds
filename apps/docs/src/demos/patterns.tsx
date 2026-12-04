@@ -1,6 +1,8 @@
 // Pattern recipes (SPEC-AGENTIC §3.3). Each export is the live demo AND the
 // recipe source served by the pattern page and, from A4, `void_pattern`.
 import {
+  AppShell as VoidAppShell, AppShellHeader, AppShellMain, AppShellSidebar, EmptyState as VoidEmptyState, EmptyStateActions, EmptyStateDescription,
+  EmptyStateIcon, EmptyStateTitle, Skeleton, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, UnstyledButton, VisuallyHidden,
   Alert, AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle,
   AlertDialogTrigger, AlertIcon, Avatar, Badge, Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, Button, ButtonGroup,
   Card, CardBody, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox, Choice, ChoiceDescription, ChoiceLabel, ChoiceText,
@@ -109,14 +111,12 @@ export function DestructiveConfirmation() {
 /** Nothing here yet: say why, and offer the one next step. */
 export function EmptyState() {
   return (
-    <Card variant="outline" style={{ maxWidth: 480 }}>
-      <Stack gap={3} style={{ alignItems: 'center', textAlign: 'center' }}>
-        <FolderIcon />
-        <Heading level={3} size={4}>No projects yet</Heading>
-        <Text size="sm" tone="muted">Projects group your pages, members and settings. Create one to get started.</Text>
-        <Button><PlusIcon />New project</Button>
-      </Stack>
-    </Card>
+    <VoidEmptyState variant="dashed">
+      <EmptyStateIcon><FolderIcon /></EmptyStateIcon>
+      <EmptyStateTitle>No projects yet</EmptyStateTitle>
+      <EmptyStateDescription>Projects group your pages, members and settings. Create one to get started.</EmptyStateDescription>
+      <EmptyStateActions><Button><PlusIcon />New project</Button></EmptyStateActions>
+    </VoidEmptyState>
   );
 }
 
@@ -128,9 +128,18 @@ export function LoadingStates() {
       <Stack direction="row" gap={3}>
         <Button loading={saving} onClick={() => { setSaving(true); setTimeout(() => setSaving(false), 1500); }}>Save changes</Button>
       </Stack>
-      <Card variant="subtle" size="sm">
-        <Text size="sm" tone="muted" asChild><span style={{ display: 'inline-flex', gap: 'var(--void-sys-space-2)', alignItems: 'center' }}><Spinner size="sm" aria-hidden="true" />Loading activity…</span></Text>
+      <Card size="sm" aria-busy="true">
+        <VisuallyHidden>Loading members</VisuallyHidden>
+        <Stack gap={3}>
+          {[0, 1].map((i) => (
+            <Stack key={i} direction="row" gap={3} style={{ alignItems: 'center' }}>
+              <Skeleton shape="circle" width="2rem" />
+              <Stack gap={1} style={{ flex: 1 }}><Skeleton width="45%" /><Skeleton width="30%" /></Stack>
+            </Stack>
+          ))}
+        </Stack>
       </Card>
+      <Text size="sm" tone="muted" asChild><span style={{ display: 'inline-flex', gap: 'var(--void-sys-space-2)', alignItems: 'center' }}><Spinner size="sm" aria-hidden="true" />Loading activity…</span></Text>
       <ProgressField label="Importing pages" value={64} hint="27 of 42 · about 10 seconds left" />
     </Stack>
   );
@@ -159,7 +168,7 @@ const rows = [
   { name: 'Fabrikam', owner: 'Alan T.', status: 'Review', tone: 'warning' },
 ] as const;
 
-/** Search, filter and view controls above the data; pagination below. (No Table component yet: see gaps.) */
+/** Search, filter and view controls above the data; pagination below. */
 export function TableToolbar() {
   return (
     <Card>
@@ -187,12 +196,12 @@ export function TableToolbar() {
             </Segmented>
           </Stack>
         </Stack>
-        <Prose size="sm">
-          <table>
-            <thead><tr><th>Project</th><th>Owner</th><th>Status</th></tr></thead>
-            <tbody>{rows.map((r) => <tr key={r.name}><td>{r.name}</td><td>{r.owner}</td><td><Badge tone={r.tone} variant="soft">{r.status}</Badge></td></tr>)}</tbody>
-          </table>
-        </Prose>
+        <Table aria-label="Projects">
+          <TableHeader><TableRow><TableHead>Project</TableHead><TableHead>Owner</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
+          <TableBody>{rows.map((r) => (
+            <TableRow key={r.name}><TableCell emphasis>{r.name}</TableCell><TableCell>{r.owner}</TableCell><TableCell><Badge tone={r.tone} variant="soft">{r.status}</Badge></TableCell></TableRow>
+          ))}</TableBody>
+        </Table>
         <Pagination justify="between" aria-label="Projects">
           <PaginationSummary>Showing <b>1</b> to <b>3</b> of <b>24</b></PaginationSummary>
           <ButtonGroup>
@@ -256,14 +265,14 @@ export function DashboardHeader() {
   );
 }
 
-/** Sidebar Nav + account menu; content to the right. */
+/** AppShell frame: sidebar Nav, account menu on an avatar trigger, header with the page action, main. */
 export function AppShell() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '14rem 1fr', border: '1px solid var(--void-sys-color-hairline)', borderRadius: 'var(--void-sys-radius-lg)', overflow: 'hidden', minHeight: 300 }}>
-      <Stack gap={4} style={{ padding: 'var(--void-sys-space-4)', borderRight: '1px solid var(--void-sys-color-hairline)', background: 'var(--void-sys-color-surface-1)' }}>
-        <DropdownMenu>
+    <VoidAppShell height="auto" style={{ minHeight: 300 }}>
+      <AppShellSidebar>
+        <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" tone="neutral"><Avatar size="xs" tone="accent" fallback="AL" />Ada Lovelace</Button>
+            <UnstyledButton block><Avatar size="xs" tone="accent" fallback="AL" /><Text size="sm">Ada Lovelace</Text></UnstyledButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
             <DropdownMenuItem><SettingsIcon />Settings</DropdownMenuItem>
@@ -277,12 +286,13 @@ export function AppShell() {
           <NavLink href="#recipe"><UsersIcon />Members</NavLink>
           <NavLink href="#recipe"><SettingsIcon />Settings</NavLink>
         </Nav>
-      </Stack>
-      <Stack gap={2} style={{ padding: 'var(--void-sys-space-6)' }}>
-        <Heading level={2} size={4}>Projects</Heading>
-        <Text size="sm" tone="muted">Page content goes here.</Text>
-      </Stack>
-    </div>
+      </AppShellSidebar>
+      <AppShellHeader>
+        <Heading level={2} size={5}>Projects</Heading>
+        <Button size="sm" style={{ marginInlineStart: 'auto' }}><PlusIcon />New project</Button>
+      </AppShellHeader>
+      <AppShellMain><Text size="sm" tone="muted">Page content goes here.</Text></AppShellMain>
+    </VoidAppShell>
   );
 }
 

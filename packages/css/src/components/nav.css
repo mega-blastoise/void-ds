@@ -23,11 +23,14 @@
     --void-nav-bg-active: transparent;
     --void-nav-icon: var(--void-sys-color-text-subtle);
     --void-nav-indicator: var(--void-sys-color-accent);
+    --void-nav-font-size: var(--void-sys-text-sm);
+    --void-nav-font-weight: 500;
+    --void-nav-min-height: var(--void-sys-size-control-md);
     position: relative;
     display: inline-flex; align-items: center; gap: var(--void-sys-space-3);
-    min-height: var(--void-sys-size-control-md);
+    min-height: var(--void-nav-min-height);
     padding: 0 var(--void-sys-space-2);
-    font: 500 var(--void-sys-text-sm)/1.25rem var(--void-sys-font-ui);
+    font: var(--void-nav-font-weight) var(--void-nav-font-size)/1.25rem var(--void-sys-font-ui);
     color: var(--_void-nav-fg, var(--void-nav-fg));
     background: var(--_void-nav-bg, var(--void-nav-bg, transparent));
     border-radius: var(--void-sys-radius-md);

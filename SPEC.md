@@ -402,10 +402,13 @@ The inventory is the union of what both repos already built (arcturus `void-comp
 
 | Tier | Components | Radix |
 |---|---|---|
-| T1 Foundations | Button (+ ButtonGroup), IconButton, Link, Badge, Card (header/body/footer/media slots), Separator, Stack, Grid, Container, Heading, Text, Prose, Code, Kbd, VisuallyHidden, Spinner | Slot, Separator, VisuallyHidden |
+| T1 Foundations | Button (+ ButtonGroup), IconButton, Link, Badge, Card (header/body/footer/media slots), Separator, Stack, Grid, Container, Heading, Text, Prose, Code, Kbd, VisuallyHidden, Spinner, UnstyledButton | Slot, Separator, VisuallyHidden |
 | T2 Forms | Label, Field (label + hint + error wiring), Input, Textarea, Select, Checkbox, RadioGroup, Switch | Label, Select, Checkbox, RadioGroup, Switch |
+| T2 Data | Table (sortable headers, selected rows, density), EmptyState | — (native `<table>`) |
 | T3 Overlays | Dialog, AlertDialog, Popover, Tooltip, DropdownMenu, Toast | same-named primitives |
-| T4 Navigation / feedback | Tabs, Accordion, Breadcrumb, Pagination, Nav + NavLink (horizontal / vertical), Progress (+ ProgressField), Alert/Callout, Avatar, ScrollArea, ThemeSwitcher | Tabs, Accordion, Progress, Avatar, ScrollArea, ToggleGroup |
+| T4 Navigation / feedback | Tabs, Accordion, Breadcrumb, Pagination, Nav + NavLink (horizontal / vertical), Progress (+ ProgressField), Alert/Callout, Avatar, ScrollArea, ThemeSwitcher, Skeleton, AppShell | Tabs, Accordion, Progress, Avatar, ScrollArea, ToggleGroup |
+
+Table, EmptyState, Skeleton, AppShell and UnstyledButton were added on 2026-12-04 to close the gaps the A0 patterns surfaced (SPEC-AGENTIC §3.3). They are CSS + React only: HTML users write the `void-*` classes directly; no custom elements yet.
 
 Out of scope for v1: domain components (DeckCard, MatchupMatrix, PostGrid, …). Those belong to apps that are *built on* Void DS.
 

@@ -53,9 +53,8 @@
 .docs-sidenav .void-navlink, .docs-toc .void-navlink {
   /* consumer override through Nav's public vars: quieter links for long lists */
   --void-nav-fg: var(--void-sys-color-text-muted);
-  min-height: 2rem;
-  /* stylelint-disable-next-line void/no-fork-component-css -- Nav has no weight variable yet (gap) */
-  font-weight: 400;
+  --void-nav-min-height: 2rem;
+  --void-nav-font-weight: 400;
 }
 .docs-sidenav .void-navlink { justify-content: space-between; }
 .docs-mobilenav { display: none; }
@@ -73,8 +72,7 @@
 .docs-pagehead .void-heading { margin: 0; }
 
 .docs-toc { position: sticky; top: 5.5rem; align-self: start; }
-/* stylelint-disable-next-line void/no-fork-component-css -- Nav has no size variable yet (gap) */
-.docs-toc .void-navlink { font-size: var(--void-sys-text-sm); }
+.docs-toc .void-navlink { --void-nav-font-size: var(--void-sys-text-sm); }
 
 /* ── Prose additions ────────────────────────────────────────────────────── */
 .docs-prose { max-width: none; }
@@ -84,8 +82,8 @@
   text-decoration: none; opacity: 0; transition: opacity var(--void-sys-motion-duration-fast, 120ms);
 }
 .docs-anchor:hover .docs-anchor__link, .docs-anchor__link:focus-visible { opacity: 1; }
-.docs-table { overflow-x: auto; }
-.docs-table td:first-child code { white-space: nowrap; }
+.docs-table .void-table__cell:first-child code { white-space: nowrap; }
+.docs-table .void-table__cell { vertical-align: top; }
 .docs-callout p { margin: 0; }
 .docs-callout p + p { margin-top: 0.5em; }
 

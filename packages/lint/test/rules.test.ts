@@ -19,8 +19,8 @@ const rulesIn = async (code: string, file = 'view.tsx') => (await checkSource(co
 /** [rule ID, bad snippet(s), good snippet(s)] — JSX bodies unless the snippet is a whole file. */
 const JSX_CASES: [string, string[], string[]][] = [
   ['IMPORT_NOT_REIMPLEMENT',
-    ['<button onClick={save}>Save</button>', '<input type="checkbox" />', '<div role="tablist" />', '<span className="void-badge">New</span>', '<label>Name</label>'],
-    ['<Button onClick={save}>Save</Button>', '<input type="hidden" name="id" />', '<details><summary>More</summary></details>', '<a href="/x">x</a>']],
+    ['<button onClick={save}>Save</button>', '<input type="checkbox" />', '<div role="tablist" />', '<span className="void-badge">New</span>', '<label>Name</label>', '<table><tbody /></table>'],
+    ['<Button onClick={save}>Save</Button>', '<input type="hidden" name="id" />', '<details><summary>More</summary></details>', '<a href="/x">x</a>', '<Table aria-label="x"><TableBody /></Table>']],
   ['NO_RAW_COLOR',
     ["<p style={{ color: '#55585f' }}>x</p>", "<p style={{ background: 'rgb(0 0 0)' }}>x</p>", '<p className="text-red-500">x</p>', "<p style={{ borderColor: dark ? 'white' : 'var(--void-sys-color-border)' }}>x</p>"],
     ["<p style={{ color: 'var(--void-sys-color-text-muted)' }}>x</p>", "<p style={{ transition: 'color 120ms' }}>x</p>", '<p className="text-sm">x</p>']],

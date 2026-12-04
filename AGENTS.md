@@ -30,7 +30,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | 5 Elements | ✅ `packages/elements` + `apps/storybook-elements`. |
 | A0 Knowledge v2 | ✅ `packages/knowledge`, metas v2 (intent/examples required), rules v2, 12 patterns, 6 decisions, voice guide. |
 | A2 Enforcement | ✅ `@void-ds/lint` (eslint-plugin-void, app Stylelint config, check engine on oxc), `@void-ds/agent` (`void-ds check`, `--hook`), `<VoidAudit />`. Rules v2 now 25 (`KNOWN_TOKENS`, `MANIFEST_PROPS`). |
-| A4 MCP | ✅ `@void-ds/mcp` (hand-rolled JSON-RPC 2.0, no SDK; stdio + loopback HTTP): 10 read-only tools, `void://` resources, 3 prompts, `--repo` contributor tools; `void-ds mcp` alias. Eval margin pending the micro-baseline. Next: gap components, A3 delivery; A1 harness without runs. |
+| A4 MCP | ✅ `@void-ds/mcp` (hand-rolled JSON-RPC 2.0, no SDK; stdio + loopback HTTP): 10 read-only tools, `void://` resources, 3 prompts, `--repo` contributor tools; `void-ds mcp` alias. Eval margin pending the micro-baseline. |
+| Gap components | ✅ Table, EmptyState, Skeleton, AppShell, UnstyledButton; Nav font/height vars. The four gap patterns use them and list no gaps. Next: A3 delivery; A1 harness without runs. |
 | 6 Agent layer + release | ✅ DESIGN.md (generated), skills/agents, check:manifest, release dry-run + workflow. Gate 2 (real publish) is the requester's. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.

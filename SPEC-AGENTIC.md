@@ -225,7 +225,7 @@ Lightweight ADRs (context, decision, consequences) for choices agents tend to se
   - `ONE_PRIMARY_PER_VIEW` turned out to duplicate `PRIMARY_ONCE`. It's kept as **deprecated**, so the ID is never reused.
   - `steering` ranks 0–9 pick the T0 rules.
 - **Patterns:** 12. Each pattern's `demo` is a live export in `apps/docs/src/demos/patterns.tsx`, and its body must show that demo.
-- **Gaps found by writing the patterns:** no `Table`, no `EmptyState`, no `Skeleton`, no shell/sidebar layout. They're recorded in pattern frontmatter and in `knowledge.json` `gaps`, and are candidates for new components (RFC).
+- **Gaps found by writing the patterns:** no `Table`, no `EmptyState`, no `Skeleton`, no shell/sidebar layout. The A2 check pass surfaced two more: no unstyled button for custom triggers, and no Nav font variables. All were closed on 2026-12-04 (Table, EmptyState, Skeleton/SkeletonText, AppShell, UnstyledButton, `--void-nav-font-size`/`-font-weight`/`-min-height`), and `knowledge.json` `gaps` is now empty. New gaps go in pattern frontmatter the same way.
 - **Content and decisions:** one content guide (`voice`) and six decisions (0001–0006).
 - **`check:manifest` v2:** `bun run check:manifest` now runs the v0 checks plus `knowledge check`, which validates cross-references between rules, decisions, patterns, components, `@void-ds/react` exports and docs demos. A test suite (`packages/knowledge/test`) mutates the graph to prove each class of error is caught.
 - **Docs site:** it now renders the knowledge from the same files, with no copies (P1):

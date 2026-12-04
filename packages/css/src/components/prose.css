@@ -31,7 +31,8 @@
   .void-prose :where(*) { margin-block: 0; }
   .void-prose > :where(* + *) { margin-block-start: var(--void-prose-flow); }
 
-  .void-prose :where(h1, h2, h3, h4) {
+  /* Bare headings (Markdown output) take prose sizes; a Heading component keeps its own. */
+  .void-prose :where(h1, h2, h3, h4):where(:not(.void-heading)) {
     font-family: var(--void-sys-font-display);
     font-weight: var(--void-sys-heading-weight, 700);
     line-height: var(--void-sys-leading-tight);
@@ -39,10 +40,10 @@
     color: var(--void-prose-heading-fg);
     text-wrap: balance;
   }
-  .void-prose :where(h1) { font-size: 2.25em; }
-  .void-prose :where(h2) { font-size: 1.5em; padding-bottom: 0.2em; border-bottom: var(--void-sys-heading-rule, none); }
-  .void-prose :where(h3) { font-size: 1.2em; }
-  .void-prose :where(h4) { font-size: 1em; }
+  .void-prose :where(h1:not(.void-heading)) { font-size: 2.25em; }
+  .void-prose :where(h2:not(.void-heading)) { font-size: 1.5em; padding-bottom: 0.2em; border-bottom: var(--void-sys-heading-rule, none); }
+  .void-prose :where(h3:not(.void-heading)) { font-size: 1.2em; }
+  .void-prose :where(h4:not(.void-heading)) { font-size: 1em; }
   .void-prose > :where(h2, h3, h4) { margin-block-start: calc(var(--void-prose-flow) * 2); }
   .void-prose > :where(h2, h3, h4) + :where(*) { margin-block-start: calc(var(--void-prose-flow) * 0.5); }
   .void-prose > :where(:first-child) { margin-block-start: 0; }

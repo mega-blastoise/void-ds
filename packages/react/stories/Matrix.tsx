@@ -5,6 +5,7 @@ const label = { font: '600 11px/1 var(--void-sys-font-ui)', letterSpacing: '0.06
 
 export function Matrix({ cols, rows }: { cols: string[]; rows: [string, ReactNode[]][] }) {
   return (
+    // eslint-disable-next-line void/import-not-reimplement -- story-only state matrix: layout grid, not data
     <table style={{ borderCollapse: 'collapse' }}>
       <thead>
         <tr><th />{cols.map((c) => <th key={c} style={{ ...label, padding: 'var(--void-sys-space-2) var(--void-sys-space-3)', textAlign: 'left' }}>{c}</th>)}</tr>
