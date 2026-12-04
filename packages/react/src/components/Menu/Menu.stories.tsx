@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { Avatar, Button, ChevronDownIcon, SearchIcon, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuHeader, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, Kbd, Popover, PopoverContent, PopoverDescription, PopoverFooter, PopoverHeader, PopoverTitle, PopoverTrigger, Toast, ToastAction, ToastProvider, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, Checkbox, Choice, ChoiceLabel, Stack } from '@void-ds/react';
+import { Avatar, Button, Checkbox, ChevronDownIcon, Choice, ChoiceLabel, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuHeader, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, Kbd, Popover, PopoverContent, PopoverDescription, PopoverFooter, PopoverHeader, PopoverTitle, PopoverTrigger, SearchIcon, Stack, Toast, ToastAction, ToastProvider, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, UnstyledButton } from '@void-ds/react';
 
 const meta = { title: 'T3 Overlays/DropdownMenu', component: DropdownMenuContent } satisfies Meta<typeof DropdownMenuContent>;
 export default meta;
@@ -30,8 +30,7 @@ export const AccountMenu: Story = {
   render: () => (
     <div style={{ height: 240 }}>
       <DropdownMenu defaultOpen modal={false}>
-        {/* eslint-disable-next-line void/import-not-reimplement -- avatar trigger: Void has no unstyled button yet (gap) */}
-        <DropdownMenuTrigger asChild><button style={{ all: 'unset' }} aria-label="Account"><Avatar size="sm" tone="accent" fallback="NG" /></button></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild><UnstyledButton shape="circle" aria-label="Account"><Avatar size="sm" tone="accent" fallback="NG" /></UnstyledButton></DropdownMenuTrigger>
         <DropdownMenuContent align="start"><DropdownMenuHeader><b>Nick G.</b><span>Professor · 1234567</span></DropdownMenuHeader><DropdownMenuSeparator /><DropdownMenuItem shortcut="⌘,">Settings</DropdownMenuItem><DropdownMenuItem>Sign out</DropdownMenuItem></DropdownMenuContent>
       </DropdownMenu>
     </div>

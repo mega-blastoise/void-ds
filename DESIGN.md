@@ -365,6 +365,18 @@ Body text in the brand body face with size and tone.
 - **Do:** Use muted for metadata.
 - **Don't:** Don't use subtle for body copy.
 
+#### UnstyledButton
+
+A button with no visual style of its own, for custom triggers (an avatar that opens a menu). Keeps focus ring, pointer, disabled state and type="button".
+
+- **React:** `<UnstyledButton>` · **Element:** — · **CSS:** `@void-ds/css/components/unstyled-button.css`
+- **Anatomy:** root `.void-unstyled-button`
+- **Props:** `shape` (default | circle) → `data-shape`; `block` → `data-block`
+- **States:** default, focus, disabled
+- **A11y:** Give it an accessible name: visible text, or aria-label when it only holds an avatar or image. It is a real <button>: Enter and Space work, and it is in the tab order.
+- **Do:** Use it as the asChild child of a trigger (DropdownMenuTrigger, PopoverTrigger) when the trigger is an avatar or a custom block.
+- **Don't:** Don't use it for ordinary actions: those are Button or IconButton. Don't put another interactive element inside it.
+
 #### VisuallyHidden
 
 Content for screen readers only (hidden titles, extra context for icon buttons).
@@ -400,6 +412,18 @@ Clickable label pairing a checkbox, radio or switch with a label and description
 - **Props:** `variant` (default | card) → `data-variant`
 - **States:** default, hover, checked, disabled
 - **A11y:** Renders <label>, so clicking the text toggles the control.
+
+#### EmptyState
+
+What to show when there is nothing to show: an icon, a title, one sentence and the next step.
+
+- **React:** `<EmptyState>` · **Element:** — · **CSS:** `@void-ds/css/components/empty-state.css`
+- **Anatomy:** root `.void-empty-state`, icon `.void-empty-state__icon`, title `.void-empty-state__title`, description `.void-empty-state__description`, actions `.void-empty-state__actions`
+- **Props:** `variant` (plain | dashed | surface) → `data-variant`; `size` (sm | md | lg) → `data-size`; `level` (2 | 3 | 4)
+- **States:** first-use, no-results, small, dashed
+- **A11y:** The title is a real heading; pick level to fit the page outline. The icon is decorative (aria-hidden).
+- **Do:** Say what will appear here and why it is useful, in one sentence. Offer one primary action that creates the first item. For empty search results, say what was searched for and offer to clear the filters.
+- **Don't:** Don't offer a create button on an empty search result. Don't blame the user ("You haven't…").
 
 #### Field
 
@@ -463,6 +487,19 @@ Immediate on/off setting. White thumb, alpha track, accent when on.
 - **A11y:** role="switch"; label it with Choice or Field.
 - **Do:** Apply the change immediately.
 - **Don't:** Don't use inside a form that needs a submit; use Checkbox.
+
+#### Table
+
+Tabular data in a native <table>: header, body, footer, caption, sortable headers, selected rows, density and striping. Scrolls horizontally when wider than its box.
+
+- **React:** `<Table>` · **Element:** — · **CSS:** `@void-ds/css/components/table.css`
+- **Anatomy:** wrapper `.void-table-wrap`, root `.void-table`, header `.void-table__header`, body `.void-table__body`, footer `.void-table__footer`, caption `.void-table__caption`, row `.void-table__row`, head `.void-table__head`, cell `.void-table__cell`, sort `.void-table__sort`, empty `.void-table__empty`
+- **Props:** `size` (sm | md | lg) → `data-size`; `variant` (plain | surface) → `data-variant (on the wrapper)`; `striped` → `data-striped`; `interactive` → `data-interactive`; `selected` → `data-state="selected"`; `align` (start | center | end) → `data-align`; `sort` (ascending | descending | none) → `aria-sort`; `onSort`; `emphasis` → `data-emphasis`
+- **States:** default, striped, selected, sorted, hover, empty, compact
+- **Keyboard:** Tab: Moves between sort buttons and controls inside cells. · Enter / Space: On a sort button: toggles the sort.
+- **A11y:** Header cells are <th scope="col">; give row headers scope="row". Name the table: a TableCaption, or aria-label / aria-labelledby on Table. aria-sort is set only on the sorted column. Clickable rows still need a real link or button inside the row for keyboard users.
+- **Do:** Right-align numbers (align="end") and keep them in tabular figures. Put search, filters and density controls above the table (table-toolbar pattern) and Pagination below.
+- **Don't:** Don't use a table for layout. Don't put a whole form in a table row; link to an edit page or open a Dialog.
 
 ### T3 · Overlays
 
@@ -571,6 +608,18 @@ Callout: tone wash, tone icon, medium title, body in the tone's deep colour, opt
 - **Do:** Use soft buttons in the same tone for actions.
 - **Don't:** Don't rely on colour alone; the title must say what happened.
 
+#### AppShell
+
+The page frame of an app: a sidebar, an optional header and the main region. Stacks the sidebar above main when narrow.
+
+- **React:** `<AppShell>` · **Element:** — · **CSS:** `@void-ds/css/components/app-shell.css`
+- **Anatomy:** root `.void-app-shell`, frame `.void-app-shell__frame`, sidebar `.void-app-shell__sidebar`, sidebarFooter `.void-app-shell__sidebar-footer`, header `.void-app-shell__header`, main `.void-app-shell__main`
+- **Props:** `sidebar` (start | end | none) → `data-sidebar`; `height` (screen | auto) → `data-height`
+- **States:** sidebar-start, sidebar-end, header, narrow
+- **A11y:** Landmarks: the sidebar is <aside>, the header <header>, main <main id="main">. Name the Nav inside the sidebar (aria-label). Add a skip link to #main as the first focusable element on the page.
+- **Do:** Render VoidThemeProvider, TooltipProvider and ToastProvider once, around the shell. Put the account menu at the top or bottom of the sidebar, triggered by UnstyledButton + Avatar or a ghost Button.
+- **Don't:** Don't nest AppShells. Don't put page-specific actions in the sidebar: they go in AppShellHeader or the page header.
+
 #### Avatar
 
 Image with initials fallback; tones, square shape, presence dot, overlapping groups.
@@ -652,6 +701,18 @@ Single-choice segmented control (ToggleGroup); the ThemeSwitcher look.
 - **Keyboard:** ← →: move · Space / Enter: select
 - **A11y:** Label the group with aria-label.
 - **Don't:** Don't use for navigation between pages; use Tabs or Nav.
+
+#### Skeleton
+
+A placeholder shaped like content that is loading: text lines, a block or a circle, or the real content hidden until it loads.
+
+- **React:** `<Skeleton>` · **Element:** — · **CSS:** `@void-ds/css/components/skeleton.css`
+- **Anatomy:** root `.void-skeleton`, text `.void-skeleton-text`
+- **Props:** `shape` (text | rect | circle) → `data-shape`; `width` → `--void-skeleton-width`; `height` → `--void-skeleton-height`; `loading` → `data-wrap`; `lines`
+- **States:** text, rect, circle, wrapping, loaded
+- **A11y:** Skeletons are aria-hidden. Put aria-busy="true" on the loading region and say what is loading (a visually hidden label, or the region's heading). The pulse stops under prefers-reduced-motion.
+- **Do:** Match the skeleton to the real layout so nothing jumps when content arrives. Use it for regions that load in under a few seconds.
+- **Don't:** Don't use it for actions in progress (use Button loading). Don't show it for tasks with a known end (use Progress).
 
 #### Tabs
 
@@ -868,6 +929,8 @@ Hex values are resolved from the built tokens (translucent roles composited over
 
 **AlertDialog:** "Use @void-ds/react `<AlertDialog>`; in plain HTML use `.void-dialog-overlay`. Name the action ("Delete deck"), not "OK"."
 
+**AppShell:** "Use `<AppShell>`; in plain HTML use `.void-app-shell`. Render VoidThemeProvider, TooltipProvider and ToastProvider once, around the shell."
+
 **Avatar:** "Use @void-ds/react `<Avatar>`; in plain HTML use `.void-avatar`. Show at most 3–4 avatars in a group, then an overflow chip."
 
 **Badge:** "Use `<Badge variant="soft">` (or `<void-badge variant="soft">`); in plain HTML use `.void-badge` with `data-variant="soft"`. Use dot badges in dense tables."
@@ -889,6 +952,8 @@ Hex values are resolved from the built tokens (translucent roles composited over
 **Dialog:** "Use @void-ds/react `<Dialog>`; in plain HTML use `.void-dialog-overlay`. Put the primary action last in DialogFooter."
 
 **DropdownMenu:** "Use @void-ds/react `<DropdownMenu variant="danger">`; in plain HTML use `.void-menu` with `data-variant="danger"`. Separate destructive items at the end."
+
+**EmptyState:** "Use `<EmptyState variant="dashed">`; in plain HTML use `.void-empty-state` with `data-variant="dashed"`. Say what will appear here and why it is useful, in one sentence."
 
 **Field:** "Use @void-ds/react `<Field>`; in plain HTML use `.void-field`. Put the description between label and control; it is read before typing."
 
@@ -922,11 +987,15 @@ Hex values are resolved from the built tokens (translucent roles composited over
 
 **Separator:** "Use @void-ds/react `<Separator variant="strong">` (or `<void-separator variant="strong">`); in plain HTML use `.void-separator` with `data-variant="strong"`. Prefer spacing over separators where possible."
 
+**Skeleton:** "Use `<Skeleton>`; in plain HTML use `.void-skeleton`. Match the skeleton to the real layout so nothing jumps when content arrives."
+
 **Spinner:** "Use `<Spinner>` (or `<void-spinner>`); in plain HTML use `.void-spinner`. Pair long waits with text ("Syncing set data…")."
 
 **Stack:** "Use `<Stack>`; in plain HTML use `.void-stack`. Use Stack for vertical rhythm instead of margins."
 
 **Switch:** "Use @void-ds/react `<Switch>` (or `<void-switch>`); in plain HTML use `.void-switch`. Apply the change immediately."
+
+**Table:** "Use `<Table variant="surface">`; in plain HTML use `.void-table-wrap` with `data-variant="surface"`. Right-align numbers (align="end") and keep them in tabular figures."
 
 **Tabs:** "Use @void-ds/react `<Tabs variant="pills">` (or `<void-tabs variant="pills">`); in plain HTML use `.void-tabs__list` with `data-variant="pills"`. Keep tab labels to one or two words."
 
@@ -937,5 +1006,7 @@ Hex values are resolved from the built tokens (translucent roles composited over
 **Toast:** "Use @void-ds/react `<Toast variant="inverted">`; in plain HTML use `.void-toast-viewport` with `data-variant="inverted"`. Use useToast() for results of user actions."
 
 **Tooltip:** "Use @void-ds/react `<Tooltip>`; in plain HTML use `.void-tooltip`. Use for icon-only buttons."
+
+**UnstyledButton:** "Use `<UnstyledButton>`; in plain HTML use `.void-unstyled-button`. Use it as the asChild child of a trigger (DropdownMenuTrigger, PopoverTrigger) when the trigger is an avatar or a custom block."
 
 **VisuallyHidden:** "Use @void-ds/react `<VisuallyHidden>`; in plain HTML use `.void-visually-hidden`. Hide a DialogTitle visually rather than omitting it."

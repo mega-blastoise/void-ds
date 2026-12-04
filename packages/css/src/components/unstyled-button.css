@@ -1,0 +1,25 @@
+/* @void-ds/css · unstyled-button
+ * Source of truth for this component's styles. Conventions: SPEC §5.2, §6. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+
+  /* UnstyledButton: a real <button> with no visual style of its own, for
+   * custom triggers (an avatar that opens a menu, a whole card row). It keeps
+   * what a raw button loses: the focus ring, the pointer, disabled state and
+   * inherited font/colour. */
+  .void-unstyled-button {
+    --void-unstyled-button-radius: var(--void-sys-radius-md);
+    appearance: none;
+    display: inline-flex; align-items: center; gap: var(--void-sys-space-2);
+    margin: 0; padding: 0;
+    font: inherit; color: inherit; text-align: inherit;
+    background: none; border: 0;
+    border-radius: var(--void-unstyled-button-radius);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .void-unstyled-button:where([data-shape="circle"]) { --void-unstyled-button-radius: var(--void-sys-radius-full); }
+  .void-unstyled-button:where([data-block]) { display: flex; width: 100%; }
+  .void-unstyled-button:where(:disabled, [data-disabled]) { cursor: not-allowed; opacity: 0.55; }
+}

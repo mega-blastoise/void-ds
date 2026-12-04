@@ -2,6 +2,7 @@
 /** Public component variables, by component (first segment after --void-). */
 export interface ComponentVar {
   alert: "--void-alert-bg" | "--void-alert-fg" | "--void-alert-icon" | "--void-alert-ring";
+  app: "--void-app-shell-bg" | "--void-app-shell-header-height" | "--void-app-shell-main-px" | "--void-app-shell-main-py" | "--void-app-shell-rule" | "--void-app-shell-sidebar-bg" | "--void-app-shell-sidebar-width";
   avatar: "--void-avatar-bg" | "--void-avatar-fg" | "--void-avatar-radius" | "--void-avatar-ring" | "--void-avatar-size";
   badge: "--void-badge-bg" | "--void-badge-fg" | "--void-badge-font-size" | "--void-badge-height" | "--void-badge-px" | "--void-badge-ring";
   breadcrumb: "--void-breadcrumb-fg" | "--void-breadcrumb-fg-current" | "--void-breadcrumb-fg-hover" | "--void-breadcrumb-gap" | "--void-breadcrumb-item-max" | "--void-breadcrumb-separator-fg" | "--void-breadcrumb-size";
@@ -11,23 +12,27 @@ export interface ComponentVar {
   container: "--void-container-gutter" | "--void-container-max";
   control: "--void-control-bg" | "--void-control-border" | "--void-control-border-hover" | "--void-control-checked-bg" | "--void-control-checked-border" | "--void-control-checked-fg" | "--void-control-shadow" | "--void-control-size";
   dialog: "--void-dialog-max-width" | "--void-dialog-padding" | "--void-dialog-radius";
+  empty: "--void-empty-state-bg" | "--void-empty-state-border" | "--void-empty-state-gap" | "--void-empty-state-icon-bg" | "--void-empty-state-icon-fg" | "--void-empty-state-icon-size" | "--void-empty-state-max" | "--void-empty-state-px" | "--void-empty-state-py" | "--void-empty-state-radius" | "--void-empty-state-title-size";
   grid: "--void-grid-cols" | "--void-grid-gap" | "--void-grid-min";
   heading: "--void-heading-fg" | "--void-heading-size";
   input: "--void-input-bg" | "--void-input-border" | "--void-input-border-focus" | "--void-input-border-hover" | "--void-input-fg" | "--void-input-font-size" | "--void-input-height" | "--void-input-px" | "--void-input-radius" | "--void-input-ring-focus" | "--void-input-shadow";
   item: "--void-item-bg-highlighted" | "--void-item-fg-highlighted" | "--void-item-icon";
   link: "--void-link-fg" | "--void-link-fg-hover";
-  nav: "--void-nav-bg" | "--void-nav-bg-active" | "--void-nav-bg-hover" | "--void-nav-fg" | "--void-nav-fg-active" | "--void-nav-fg-hover" | "--void-nav-icon" | "--void-nav-indicator";
+  nav: "--void-nav-bg" | "--void-nav-bg-active" | "--void-nav-bg-hover" | "--void-nav-fg" | "--void-nav-fg-active" | "--void-nav-fg-hover" | "--void-nav-font-size" | "--void-nav-font-weight" | "--void-nav-icon" | "--void-nav-indicator" | "--void-nav-min-height";
   overlay: "--void-overlay-bg" | "--void-overlay-padding" | "--void-overlay-radius" | "--void-overlay-ring";
   popover: "--void-popover-width";
   progress: "--void-progress-fill" | "--void-progress-height" | "--void-progress-track";
   prose: "--void-prose-fg" | "--void-prose-flow" | "--void-prose-heading-fg" | "--void-prose-leading" | "--void-prose-link" | "--void-prose-link-hover" | "--void-prose-measure" | "--void-prose-quote-rule" | "--void-prose-size";
   separator: "--void-separator-color";
+  skeleton: "--void-skeleton-bg" | "--void-skeleton-height" | "--void-skeleton-radius" | "--void-skeleton-width";
   spinner: "--void-spinner-size" | "--void-spinner-width";
   stack: "--void-stack-gap";
   switch: "--void-switch-height" | "--void-switch-inset" | "--void-switch-ring" | "--void-switch-thumb" | "--void-switch-track" | "--void-switch-track-checked" | "--void-switch-width";
   tab: "--void-tab-fg" | "--void-tab-fg-active" | "--void-tab-fg-hover" | "--void-tab-indicator";
+  table: "--void-table-bg" | "--void-table-cell-px" | "--void-table-cell-py" | "--void-table-fg" | "--void-table-font-size" | "--void-table-head-bg" | "--void-table-head-fg" | "--void-table-radius" | "--void-table-ring" | "--void-table-row-bg" | "--void-table-row-bg-hover" | "--void-table-row-bg-selected" | "--void-table-rule" | "--void-table-stripe";
   tabs: "--void-tabs-gap";
   text: "--void-text-fg" | "--void-text-size";
   toast: "--void-toast-viewport-gap" | "--void-toast-viewport-padding";
   tooltip: "--void-tooltip-bg" | "--void-tooltip-fg";
+  unstyled: "--void-unstyled-button-radius";
 }

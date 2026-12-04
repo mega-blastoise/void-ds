@@ -3,7 +3,7 @@
 // the component metas.
 
 import manifest from '@void-ds/react/manifest';
-import { Badge, Card, CardHeader, CardTitle, Code, Grid, Kbd, Stack } from '@void-ds/react';
+import { Badge, Card, CardHeader, CardTitle, Code, Grid, Kbd, Stack, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@void-ds/react';
 import { slugify } from './content';
 import { refHref, ruleHref } from './xref';
 import { inline } from './inline';
@@ -80,30 +80,26 @@ function One({ meta }: { meta: ComponentMeta }) {
       </p>
 
       {props.length > 0 && (
-        <div className="docs-table">
-          <table>
-            <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-            <tbody>
-              {props.map(([name, p]) => (
-                <tr key={name}>
-                  <td><Code>{name}</Code></td>
-                  <td className="docs-api__type">{p.values ? p.values.map((v) => <Code key={v}>{JSON.stringify(v)}</Code>) : <Code>{p.type ?? '—'}</Code>}</td>
-                  <td>{p.default !== undefined ? <Code>{String(p.default)}</Code> : '—'}</td>
-                  <td>{p.description}{p.attribute && <> Sets <Code>{p.attribute}</Code>.</>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table size="sm" className="docs-table" aria-label={`${meta.name} props`}>
+          <TableHeader><TableRow><TableHead>Prop</TableHead><TableHead>Type</TableHead><TableHead>Default</TableHead><TableHead>Description</TableHead></TableRow></TableHeader>
+          <TableBody>
+            {props.map(([name, p]) => (
+              <TableRow key={name}>
+                <TableCell><Code>{name}</Code></TableCell>
+                <TableCell className="docs-api__type">{p.values ? p.values.map((v) => <Code key={v}>{JSON.stringify(v)}</Code>) : <Code>{p.type ?? '—'}</Code>}</TableCell>
+                <TableCell>{p.default !== undefined ? <Code>{String(p.default)}</Code> : '—'}</TableCell>
+                <TableCell>{p.description}{p.attribute && <> Sets <Code>{p.attribute}</Code>.</>}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )}
 
       {keyboard.length > 0 && (
-        <div className="docs-table">
-          <table>
-            <thead><tr><th>Keys</th><th>Action</th></tr></thead>
-            <tbody>{keyboard.map(([k, v]) => <tr key={k}><td><Keys combo={k} /></td><td>{v}</td></tr>)}</tbody>
-          </table>
-        </div>
+        <Table size="sm" className="docs-table" aria-label={`${meta.name} keyboard`}>
+          <TableHeader><TableRow><TableHead>Keys</TableHead><TableHead>Action</TableHead></TableRow></TableHeader>
+          <TableBody>{keyboard.map(([k, v]) => <TableRow key={k}><TableCell><Keys combo={k} /></TableCell><TableCell>{v}</TableCell></TableRow>)}</TableBody>
+        </Table>
       )}
       {meta.a11y?.notes?.length ? <ul>{meta.a11y.notes.map((n) => <li key={n}>{n}</li>)}</ul> : null}
 

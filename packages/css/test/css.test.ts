@@ -20,7 +20,7 @@ describe('@void-ds/css bundle', () => {
   test('modern CSS survives verbatim (no light-dark() lowering, @property kept)', () => {
     expect(full).toContain('light-dark(');
     expect(full).not.toContain('buncss');
-    expect(full.match(/@property --_void-/g)?.length).toBe(18);
+    expect(full.match(/@property --_void-/g)?.length).toBe(19);
   });
 
   test('every rule outside @property / @keyframes / @media sits in a void.* layer', () => {

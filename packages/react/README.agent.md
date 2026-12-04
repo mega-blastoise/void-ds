@@ -14,6 +14,7 @@
 - `<Accordion>` — Expandable sections. Line (FAQ list with hairlines) or enclosed (raised items).
 - `<Alert>` — Callout: tone wash, tone icon, medium title, body in the tone's deep colour, optional actions.
 - `<AlertDialog>` — Interrupting confirmation (destructive or irreversible actions). No outside-click dismiss; explicit Cancel and Action.
+- `<AppShell>` — The page frame of an app: a sidebar, an optional header and the main region. Stacks the sidebar above main when narrow.
 - `<Avatar>` — Image with initials fallback; tones, square shape, presence dot, overlapping groups.
 - `<Badge>` — Short status or category label. Sentence case, medium weight.
 - `<Breadcrumb>` — Location trail. CSS-drawn chevron or slash separators, truncating items, collapsible middle, contained bar variant.
@@ -25,6 +26,7 @@
 - `<Container>` — Centred page column with a gutter.
 - `<Dialog>` — Modal surface for a focused task. Blurred scrim, overlay surface, xl shadow; optional tone icon and bar footer.
 - `<DropdownMenu>` — Actions in a menu. Neutral highlight, subtle icons, tracked shortcuts; checkbox/radio items, submenus, danger items.
+- `<EmptyState>` — What to show when there is nothing to show: an icon, a title, one sentence and the next step.
 - `<Field>` — Wires a label, description, hint and error to one control (ids, aria-describedby, aria-invalid, required, disabled).
 - `<Grid>` — CSS grid with a token gap and N or auto-fill columns.
 - `<Heading>` — Section heading in the brand display face; level and visual size are independent.
@@ -41,14 +43,17 @@
 - `<Segmented>` — Single-choice segmented control (ToggleGroup); the ThemeSwitcher look.
 - `<Select>` — Choose one option from a list. Input-styled trigger, overlay list with an accent check on the chosen item.
 - `<Separator>` — Hairline divider, horizontal or vertical; SeparatorLabel adds centred text.
+- `<Skeleton>` — A placeholder shaped like content that is loading: text lines, a block or a circle, or the real content hidden until it loads.
 - `<Spinner>` — Indeterminate activity indicator. Inherits currentColor.
 - `<Stack>` — Flex column (or row) with a token gap.
 - `<Switch>` — Immediate on/off setting. White thumb, alpha track, accent when on.
+- `<Table>` — Tabular data in a native <table>: header, body, footer, caption, sortable headers, selected rows, density and striping. Scrolls horizontally when wider than its box.
 - `<Tabs>` — Switch between views. Line (underline, 24px rhythm, counts), pills, or enclosed (segmented).
 - `<Text>` — Body text in the brand body face with size and tone.
 - `<ThemeSwitcher>` — Segmented control bound to VoidThemeProvider: light / dark / system, or brand. Writes data-void-brand / data-void-mode and persists the choice (same key as the theme-script).
 - `<Toast>` — Transient notification. Overlay card with a hairline ring; tone shows only in the icon; plain-button actions; inverted variant.
 - `<Tooltip>` — Inverted hint for an icon button or truncated text; optional keyboard shortcut.
+- `<UnstyledButton>` — A button with no visual style of its own, for custom triggers (an avatar that opens a menu). Keeps focus ring, pointer, disabled state and type="button".
 - `<VisuallyHidden>` — Content for screen readers only (hidden titles, extra context for icon buttons).
 
 Machine-readable: `@void-ds/react/manifest`. Skill: `@void-ds/react/agent/SKILL.md`.
