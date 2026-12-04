@@ -2,25 +2,53 @@
   "name": "@void-ds/lint",
   "version": "0.0.0",
   "private": true,
-  "description": "Void DS guardrails: Stylelint config and check-refs (every var(--void-*) resolves).",
+  "description": "Void DS guardrails: eslint-plugin-void, the app Stylelint config, and the check engine behind `void-ds check` and MCP void_validate.",
+  "license": "MIT",
   "type": "module",
-  "files": [
-    "stylelint.config.js",
-    "check-refs.ts"
-  ],
-  "devDependencies": {
-    "@void-ds/tsconfig": "workspace:*",
-    "@void-ds/tokens": "workspace:*"
+  "engines": {
+    "node": ">=20.19",
+    "bun": ">=1.3.14"
   },
+  "files": [
+    "dist",
+    "stylelint.config.js",
+    "README.agent.md"
+  ],
   "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./eslint": {
+      "types": "./dist/types/eslint.d.ts",
+      "default": "./dist/eslint.js"
+    },
+    "./stylelint-app": {
+      "types": "./dist/types/stylelint-app.d.ts",
+      "default": "./dist/stylelint-app.js"
+    },
     "./stylelint": "./stylelint.config.js",
-    "./check-refs": "./check-refs.ts",
     "./package.json": "./package.json"
   },
-  "bin": {
-    "void-check-refs": "./check-refs.ts"
+  "scripts": {
+    "build": "bun build.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
   },
-  "peerDependencies": {
-    "stylelint": "^18"
+  "dependencies": {
+    "oxc-parser": "0.161.0",
+    "postcss-value-parser": "4.2.0",
+    "stylelint": "18.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@void-ds/css": "workspace:*",
+    "@void-ds/knowledge": "workspace:*",
+    "@void-ds/react": "workspace:*",
+    "@void-ds/tokens": "workspace:*",
+    "@void-ds/tsconfig": "workspace:*",
+    "eslint": "10.16.0",
+    "postcss": "8.5.34",
+    "typescript": "7.0.2"
   }
 }

@@ -703,6 +703,8 @@ Segmented control bound to VoidThemeProvider: light / dark / system, or brand. W
 - **SHOULD** Write button and menu-item labels verb-first in sentence case, naming the object when it is ambiguous ("Delete project", not "OK"). (ID: LABEL_VERB_FIRST)
 - **SHOULD** Write error messages that say what happened and how to fix it, next to the thing that failed. (ID: ERROR_SAYS_FIX)
 - **MUST** Render `ToastProvider` and `TooltipProvider` (and `VoidThemeProvider` if used) once near the app root, above every consumer. (ID: PROVIDERS_AT_ROOT)
+- **MUST** Reference only `--void-*` tokens and component variables that exist; never invent a name. (ID: KNOWN_TOKENS)
+- **MUST** Pass only the prop values the component manifest lists (`variant`, `tone`, `size`, `gap`…). (ID: MANIFEST_PROPS)
 
 ## Agent Prompt Guide
 

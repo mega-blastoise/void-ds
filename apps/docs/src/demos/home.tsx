@@ -1,4 +1,4 @@
-import { Badge, Button, Card, CardBody, CardDescription, CardFooter, CardHeader, CardTitle, Progress, Stack, Switch, Text, ThemeScope } from '@void-ds/react';
+import { Badge, Button, Card, CardBody, CardDescription, CardFooter, CardHeader, CardTitle, Choice, ChoiceLabel, Progress, Stack, Switch, Text, ThemeScope } from '@void-ds/react';
 
 const brands = [
   { id: 'signal', mode: 'light', label: 'Signal', note: 'Product UI' },
@@ -23,7 +23,7 @@ export function Brands() {
               <Stack gap={3}>
                 <Text size="sm" tone="muted">Same components, same markup. Only sys tokens change.</Text>
                 <Progress aria-label={`${b.label} progress`} value={64} />
-                <label className="docs-row"><Switch defaultChecked aria-label={`${b.label} switch`} /><Text size="sm" asChild><span>Notifications</span></Text></label>
+                <Choice><Switch defaultChecked /><ChoiceLabel>Notifications</ChoiceLabel></Choice>
               </Stack>
             </CardBody>
             <CardFooter>

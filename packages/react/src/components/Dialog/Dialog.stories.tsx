@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertIcon, Button, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeading, DialogIcon, DialogTitle, DialogTrigger, Field, Input, Label } from '@void-ds/react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertIcon, Button, Dialog, DialogClose, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeading, DialogIcon, DialogTitle, DialogTrigger, Field, Input, Label } from '@void-ds/react';
 
 const meta = { title: 'T3 Overlays/Dialog', component: DialogContent, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof DialogContent>;
 export default meta;
@@ -32,7 +32,7 @@ export const KeyboardFlow: Story = {
   render: () => (
     <Dialog>
       <DialogTrigger asChild><Button>Open dialog</Button></DialogTrigger>
-      <DialogContent><DialogHeader><DialogHeading><DialogTitle>Keyboard</DialogTitle><DialogDescription>Esc to close.</DialogDescription></DialogHeading></DialogHeader><DialogFooter><Button>OK</Button></DialogFooter></DialogContent>
+      <DialogContent><DialogHeader><DialogHeading><DialogTitle>Keyboard</DialogTitle><DialogDescription>Esc to close.</DialogDescription></DialogHeading></DialogHeader><DialogFooter><DialogClose asChild><Button>Close</Button></DialogClose></DialogFooter></DialogContent>
     </Dialog>
   ),
   play: async ({ canvasElement }) => {

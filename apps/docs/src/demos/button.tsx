@@ -1,3 +1,4 @@
+/* eslint-disable void/one-primary-per-view -- specimen rows: one solid button per size or tone */
 import { ArrowRightIcon, Button, ButtonGroup, DownloadIcon, IconButton, MoreIcon, PencilIcon, PlusIcon, TrashIcon } from '@void-ds/react';
 
 export function Variants() {

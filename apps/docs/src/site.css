@@ -15,7 +15,7 @@
 }
 
 .docs-skip { position: absolute; left: -999px; top: 0.5rem; z-index: 100; }
-.docs-skip:focus { left: 0.5rem; padding: 0.5rem 0.75rem; background: var(--void-sys-color-surface-overlay); border-radius: var(--void-sys-radius-md); }
+.docs-skip:focus { left: 0.5rem; padding: var(--void-sys-space-2) var(--void-sys-space-3); background: var(--void-sys-color-surface-overlay); border-radius: var(--void-sys-radius-md); }
 
 /* ── Header ─────────────────────────────────────────────────────────────── */
 .docs-header {
@@ -27,7 +27,7 @@
 .docs-header__inner { display: flex; align-items: center; gap: var(--void-sys-space-6); height: 3.75rem; }
 .docs-header__nav { flex: 1; }
 .docs-wordmark {
-  display: inline-flex; align-items: center; gap: 0.6rem;
+  display: inline-flex; align-items: center; gap: var(--void-sys-space-2);
   font: 700 1.05rem/1 var(--void-sys-font-display); letter-spacing: -0.01em;
   color: var(--void-sys-color-text-strong); text-decoration: none;
 }
@@ -54,6 +54,7 @@
   /* consumer override through Nav's public vars: quieter links for long lists */
   --void-nav-fg: var(--void-sys-color-text-muted);
   min-height: 2rem;
+  /* stylelint-disable-next-line void/no-fork-component-css -- Nav has no weight variable yet (gap) */
   font-weight: 400;
 }
 .docs-sidenav .void-navlink { justify-content: space-between; }
@@ -72,6 +73,7 @@
 .docs-pagehead .void-heading { margin: 0; }
 
 .docs-toc { position: sticky; top: 5.5rem; align-self: start; }
+/* stylelint-disable-next-line void/no-fork-component-css -- Nav has no size variable yet (gap) */
 .docs-toc .void-navlink { font-size: var(--void-sys-text-sm); }
 
 /* ── Prose additions ────────────────────────────────────────────────────── */
@@ -112,16 +114,16 @@
 .docs-api > * + * { margin-top: var(--void-sys-space-4); }
 .docs-api__facts, .docs-api__anatomy { display: flex; flex-wrap: wrap; gap: var(--void-sys-space-2); align-items: center; }
 .docs-api__anatomy > span:first-child { font: 600 var(--void-sys-text-sm) var(--void-sys-font-ui); color: var(--void-sys-color-text-muted); margin-inline-end: var(--void-sys-space-1); }
-.docs-api__type { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-.docs-keys { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; }
+.docs-api__type { display: flex; flex-wrap: wrap; gap: var(--void-sys-space-1); }
+.docs-keys { display: inline-flex; flex-wrap: wrap; gap: var(--void-sys-space-1); align-items: center; }
 .docs-keys__or { font-size: 0.85em; color: var(--void-sys-color-text-muted); }
-.docs-dodont ul { margin: 0; padding-inline-start: 1.1rem; font-size: var(--void-sys-text-sm); }
+.docs-dodont ul { margin: 0; padding-inline-start: var(--void-sys-space-5); font-size: var(--void-sys-text-sm); }
 
 /* ── Prev / next ────────────────────────────────────────────────────────── */
 .docs-prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: var(--void-sys-space-4); margin-top: var(--void-sys-space-12); }
 .docs-prevnext a { display: flex; flex-direction: column; gap: var(--void-sys-space-1); text-decoration: none; color: var(--void-sys-color-text-strong); }
 .docs-prevnext a[data-align="end"] { align-items: flex-end; text-align: end; }
-.docs-prevnext .void-card__description { display: inline-flex; align-items: center; gap: 0.3rem; }
+.docs-prevnext .void-card__description { display: inline-flex; align-items: center; gap: var(--void-sys-space-1); }
 .docs-prevnext .void-icon { width: 0.9rem; height: 0.9rem; }
 
 /* ── Home ───────────────────────────────────────────────────────────────── */

@@ -5,7 +5,7 @@ eyebrow: Get started
 order: 6
 ---
 
-Rules come in four levels: **MUST**, **MUST NOT**, **SHOULD** and **SHOULD NOT**. A check marked with a phase (for example `A2`) is specified but not built yet. **Judgement** rules are for human and agent reviewers.
+Rules come in four levels: **MUST**, **MUST NOT**, **SHOULD** and **SHOULD NOT**. MUST rules fail [`void-ds check`](/get-started/checking/) as errors; SHOULD rules are warnings. **Judgement** rules are for human and agent reviewers.
 
 ## App rules
 

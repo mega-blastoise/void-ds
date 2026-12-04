@@ -35,7 +35,6 @@
     "@void-ds/tokens": "workspace:*"
   },
   "devDependencies": {
-    "@void-ds/lint": "workspace:*",
     "@void-ds/tsconfig": "workspace:*",
     "stylelint": "18.1.0"
   }

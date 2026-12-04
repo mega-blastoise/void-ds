@@ -7,5 +7,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 /** Default scroll area; the scrollbar thumb darkens on hover. */
 export const ScrollAreas: Story = {
-  render: () => <ScrollArea type="always" style={{ height: 144, maxWidth: 420 }}><div style={{ padding: 12 }}>{Array.from({ length: 12 }, (_, i) => <Text key={i} size="sm">{i + 1}. Gardevoir ex · Kirlia · Ralts · Scream Tail</Text>)}</div></ScrollArea>,
+  render: () => <ScrollArea type="always" style={{ height: 144, maxWidth: 420 }}><div style={{ padding: 'var(--void-sys-space-3)' }}>{Array.from({ length: 12 }, (_, i) => <Text key={i} size="sm">{i + 1}. Gardevoir ex · Kirlia · Ralts · Scream Tail</Text>)}</div></ScrollArea>,
 };
