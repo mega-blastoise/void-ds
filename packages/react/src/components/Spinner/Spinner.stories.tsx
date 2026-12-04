@@ -11,7 +11,7 @@ export const Default: Story = {
     <Row gap={24}>
       {(['sm', 'md', 'lg', 'xl'] as const).map((s) => <Spinner key={s} size={s} />)}
       <span style={{ color: 'var(--void-sys-color-accent)' }}><Spinner size="xl" label="Loading decks" /></span>
-      <Text size="sm" tone="muted" asChild><span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><Spinner size="sm" aria-hidden="true" />Syncing set data…</span></Text>
+      <Text size="sm" tone="muted" asChild><span style={{ display: 'inline-flex', gap: 'var(--void-sys-space-2)', alignItems: 'center' }}><Spinner size="sm" aria-hidden="true" />Syncing set data…</span></Text>
     </Row>
   ),
 };

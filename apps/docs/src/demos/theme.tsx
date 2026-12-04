@@ -11,7 +11,7 @@ export function Switchers() {
   const box = useRef<HTMLDivElement>(null);
   return (
     <VoidThemeProvider storageKey={null} defaultMode="light" target={() => box.current}>
-      <div ref={box} style={{ padding: 16, borderRadius: 12, background: 'var(--void-sys-color-surface-1)', color: 'var(--void-sys-color-text)' }}>
+      <div ref={box} style={{ padding: 'var(--void-sys-space-4)', borderRadius: 12, background: 'var(--void-sys-color-surface-1)', color: 'var(--void-sys-color-text)' }}>
         <Stack gap={4}>
           <div className="docs-row"><ThemeSwitcher control="brand" /><ThemeSwitcher control="mode" /></div>
           <div className="docs-row"><Current /><Button size="sm">Primary</Button><Button size="sm" variant="secondary">Secondary</Button></div>
@@ -25,7 +25,7 @@ export function Scopes() {
   return (
     <Grid cols={3} gap={3}>
       {(['signal', 'neon', 'editorial'] as const).map((brand) => (
-        <ThemeScope key={brand} brand={brand} mode="dark" style={{ background: 'var(--void-sys-color-surface-0)', padding: 12, borderRadius: 12 }}>
+        <ThemeScope key={brand} brand={brand} mode="dark" style={{ background: 'var(--void-sys-color-surface-0)', padding: 'var(--void-sys-space-3)', borderRadius: 12 }}>
           <Card size="sm">
             <CardHeader><div><CardTitle>{brand}</CardTitle><CardDescription>dark scope</CardDescription></div></CardHeader>
             <Button size="sm">Action</Button>

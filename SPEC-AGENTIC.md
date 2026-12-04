@@ -346,6 +346,41 @@ The plugin ships a `PostToolUse` hook for Claude Code (and the equivalent for ot
 
 These are stripped in production.
 
+### 5.5 As built (A2)
+
+- **One engine, no ESLint dependency at runtime.** TypeScript 7 has no JS API, and `@typescript-eslint/parser` needs `typescript <6.1`, so ESLint can't parse TSX in this repo without a second TypeScript. Instead:
+  - the JSX rules are written in ESLint's `create(context)` format against plain ESTree + JSX nodes;
+  - `void-ds check` and (from A4) `void_validate` run them on **oxc-parser** (native TS/TSX parsing, no `typescript` dependency);
+  - the same rule objects ship as `eslint-plugin-void` (`@void-ds/lint/eslint`) for apps that run ESLint with any parser. A test runs both and asserts identical findings.
+- **`@void-ds/lint`** (public at Gate 2):
+  - 14 JSX rules: `import-not-reimplement`, `load-css-once`, `no-raw-color`, `known-tokens`, `manifest-props`, `tone-not-color`, `token-role-match`, `field-wiring`, `no-raw-spacing`, `one-primary-per-view`, `icon-button-label`, `dialog-has-title`, `no-private-vars`, `label-verb-first`;
+  - `@void-ds/lint/stylelint-app` for consumer CSS: built-in colour and `!important` rules plus six plugins (`no-raw-spacing`, `no-ref-override`, `no-private-vars`, `known-tokens`, `token-role-match`, `no-fork-component-css`);
+  - the internal config for Void's own CSS stays at `@void-ds/lint/stylelint`, and `check-refs.ts` stays the internal gate.
+- **Self-contained data.** The build snapshots tokens, public CSS variables, React exports, manifest enums and rules v2 into `.generated/data.json` and bundles it, so the published package never reads the monorepo.
+- **Two new rules:** `KNOWN_TOKENS` (invented `--void-*` names, with "did you mean") and `MANIFEST_PROPS` (prop values outside the manifest, such as `variant="primary"`). Both fail silently at runtime, which is why they are MUST.
+- **Project-wide rules** (`LOAD_CSS_ONCE` across files, `PROVIDERS_AT_ROOT`) run only in `void-ds check`, which parses every file for facts but reports only on targets. Their knowledge checks say `gate: void-ds check`.
+- **`@void-ds/agent`** (public at Gate 2) ships the `void-ds` bin (cac for commands, picocolors for human output; hook, JSON and SARIF output stay uncoloured) with `check`:
+  - `--changed` reports only lines changed since git HEAD (untracked files: every line);
+  - `--format pretty|json|sarif`, `--fix` (safe autofixes only), `--assume-void`, `--source`;
+  - `--hook` reads a Claude Code `PostToolUse` or Codex `apply_patch` payload, checks only the edited file's changed lines, prints at most 20 findings and exits 2.
+  - `init` (A3) will write the hook config.
+- **Autofix:** spacing that lands exactly on the 4px scale becomes `var(--void-sys-space-N)`, in style objects (including multi-value strings) and in CSS (via Stylelint edit info). Nothing else autofixes: every other fix needs a decision.
+- **Suppression:** `eslint-disable[-next-line] void/<rule> -- reason` works in both runners; CSS uses `stylelint-disable`.
+- **`<VoidAudit />` and `auditDocument()`** are in `@void-ds/react` as a dev utility (`src/lib/audit.tsx`), not a component. They check:
+  - inline-style colour literals;
+  - more than one solid button per landmark;
+  - unnamed buttons;
+  - unnamed dialogs.
+  - Not built: missing providers and portal theme drift, which the DOM can't show reliably; `PROVIDERS_AT_ROOT` is caught statically instead. In production builds (NODE_ENV) it does nothing.
+- **Exit criterion met.** 118 lint tests (bad and good fixtures for every rule, ESLint parity, autofix, project rules, knowledge contract), 7 CLI tests and 6 audit tests pass. `bun run check:void` keeps `apps/docs` and every story clean, and is part of `bun run check`. Getting there:
+  - **Real violations fixed in the repo:** 20 raw spacings (autofixed), a raw `<label>` → `Choice`, an "OK" label, off-scale docs spacing.
+  - **Rule false positives fixed:** text content isn't style; `InputGroup` isn't a control; `Select` is labelled through `SelectTrigger`; `<details>` isn't an accordion re-implementation; `em` and hairline values aren't spacing; layout properties aren't forking; a spread may carry `variant`.
+  - **Suppressed with a reason:** specimen rows, an avatar trigger, two Nav typography overrides.
+- **Gaps surfaced:**
+  - no unstyled button for custom triggers (avatar menus);
+  - `Nav` has no font-size/weight variables.
+- **Dependency graph:** `css`, `react` and `elements` dropped their unused `@void-ds/lint` devDependency (they call `../lint` by path), which would otherwise be a cycle now that `lint` builds from their output.
+
 ---
 
 ## 6. MCP server (`void-ds mcp`)

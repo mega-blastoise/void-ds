@@ -26,7 +26,7 @@ export const PopoverOpen: Story = {
 export const TooltipOpen: Story = {
   render: () => (
     <TooltipProvider>
-      <div style={{ padding: 48 }}>
+      <div style={{ padding: 'var(--void-sys-space-12)' }}>
         <Tooltip defaultOpen><TooltipTrigger asChild><Button variant="secondary" iconOnly aria-label="Search"><SearchIcon /></Button></TooltipTrigger><TooltipContent>Search cards <Kbd>⌘</Kbd><Kbd>K</Kbd></TooltipContent></Tooltip>
       </div>
     </TooltipProvider>

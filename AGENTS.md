@@ -28,7 +28,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | 3 React T1–T2 | ✅ `packages/react` (T1–T2) + `apps/storybook`. Chromatic is wired; it runs when the `CHROMATIC_PROJECT_TOKEN` secret exists. |
 | 4 React T3–T4 | ✅ Overlays, navigation, feedback, VoidThemeProvider, portal theming. |
 | 5 Elements | ✅ `packages/elements` + `apps/storybook-elements`. |
-| A0 Knowledge v2 | ✅ `packages/knowledge`, metas v2 (intent/examples required), rules v2 (23), 12 patterns, 6 decisions, voice guide. Next: A1 eval baseline, then Gate B. |
+| A0 Knowledge v2 | ✅ `packages/knowledge`, metas v2 (intent/examples required), rules v2, 12 patterns, 6 decisions, voice guide. |
+| A2 Enforcement | ✅ `@void-ds/lint` (eslint-plugin-void, app Stylelint config, check engine on oxc), `@void-ds/agent` (`void-ds check`, `--hook`), `<VoidAudit />`. Rules v2 now 25 (`KNOWN_TOKENS`, `MANIFEST_PROPS`). Next: A4 MCP, gap components, A3 delivery; A1 harness without runs. |
 | 6 Agent layer + release | ✅ DESIGN.md (generated), skills/agents, check:manifest, release dry-run + workflow. Gate 2 (real publish) is the requester's. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
@@ -81,6 +82,8 @@ bun run build                  # turbo: tokens → css → react/elements → st
 bun run typecheck | test | check
 bun run stickersheet:states    # regenerate stickersheet/force-states.css
 bun run check:manifest         # meta + story per component, every state has a story
+bun run check:void             # void-ds check on apps/docs and every story (part of `bun run check`)
+node packages/agent/dist/cli.js check <path> [--fix]   # lint any app code against the rules
 bun run docs:design            # regenerate DESIGN.md / README.agent.md (CI runs --check)
 bun run docs:dev               # docs site at http://localhost:4321 (rebuilds on change)
 bun run release:dry-run        # pack + validate every public package
@@ -89,4 +92,4 @@ bun run changeset              # record a release note for a public package
 
 ## Layout
 
-See SPEC §4.1. `packages/{tokens,css,react,elements}` are public (kept `"private": true` until the Gate 2 publish). `packages/{build,lint,tsconfig}` are internal. `apps/storybook*` arrive in Phase 3; `apps/docs` is the docs site (SPEC §10.4). Agents and skills (`.claude/agents`, `.claude/skills`) arrive in Phase 6 (SPEC §9.3).
+See SPEC §4.1. `packages/{tokens,css,react,elements,lint,agent}` are public (kept `"private": true` until the Gate 2 publish). `packages/{build,knowledge,tsconfig}` are internal. `packages/lint/check-refs.ts` and `@void-ds/lint/stylelint` are internal gates for Void's own CSS. `apps/storybook*` arrive in Phase 3; `apps/docs` is the docs site (SPEC §10.4). Agents and skills (`.claude/agents`, `.claude/skills`) arrive in Phase 6 (SPEC §9.3).

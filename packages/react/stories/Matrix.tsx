@@ -7,13 +7,13 @@ export function Matrix({ cols, rows }: { cols: string[]; rows: [string, ReactNod
   return (
     <table style={{ borderCollapse: 'collapse' }}>
       <thead>
-        <tr><th />{cols.map((c) => <th key={c} style={{ ...label, padding: '8px 12px', textAlign: 'left' }}>{c}</th>)}</tr>
+        <tr><th />{cols.map((c) => <th key={c} style={{ ...label, padding: 'var(--void-sys-space-2) var(--void-sys-space-3)', textAlign: 'left' }}>{c}</th>)}</tr>
       </thead>
       <tbody>
         {rows.map(([name, cells]) => (
           <tr key={name} style={{ borderTop: '1px dashed var(--void-sys-color-border-subtle)' }}>
-            <th style={{ ...label, padding: '12px', textAlign: 'left', whiteSpace: 'nowrap' }}>{name}</th>
-            {cells.map((c, i) => <td key={i} style={{ padding: 12 }}>{c}</td>)}
+            <th style={{ ...label, padding: 'var(--void-sys-space-3)', textAlign: 'left', whiteSpace: 'nowrap' }}>{name}</th>
+            {cells.map((c, i) => <td key={i} style={{ padding: 'var(--void-sys-space-3)' }}>{c}</td>)}
           </tr>
         ))}
       </tbody>
@@ -27,7 +27,7 @@ export function Row({ children, gap = 12 }: { children: ReactNode; gap?: number 
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section style={{ display: 'grid', gap: 12, marginBottom: 32 }}>
+    <section style={{ display: 'grid', gap: 'var(--void-sys-space-3)', marginBottom: 'var(--void-sys-space-8)' }}>
       <span style={label}>{title}</span>
       {children}
     </section>

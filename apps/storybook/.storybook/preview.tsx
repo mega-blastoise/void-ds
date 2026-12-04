@@ -17,7 +17,7 @@ const withTheme: Decorator = (Story, ctx) => {
     <ThemeScope
       brand={brand}
       mode={mode}
-      style={{ background: 'var(--void-sys-color-surface-0)', color: 'var(--void-sys-color-text)', padding: '1.5rem', minHeight: '100vh', boxSizing: 'border-box' }}
+      style={{ background: 'var(--void-sys-color-surface-0)', color: 'var(--void-sys-color-text)', padding: 'var(--void-sys-space-6)', minHeight: '100vh', boxSizing: 'border-box' }}
     >
       <Story />
     </ThemeScope>

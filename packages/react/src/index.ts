@@ -33,3 +33,5 @@ export type { ComponentMeta, PropMeta } from './lib/meta';
 export { ThemeScope, useScopeAttrs, type BrandId, type Mode, type ThemeScopeProps } from './lib/theme-scope';
 export type { AnyVoidCSSVars, Tone, VoidCSSVars } from './lib/types';
 export type { ComponentVar } from './generated/css-vars';
+export { VoidAudit, auditDocument } from './lib/audit';
+export type { AuditFinding, VoidAuditProps } from './lib/audit';

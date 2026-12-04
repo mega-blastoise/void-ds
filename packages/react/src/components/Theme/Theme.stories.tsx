@@ -9,7 +9,7 @@ type Story = StoryObj<typeof meta>;
 export const ThemeSwitching: Story = {
   render: () => (
     <ThemeScope>
-      <div id="theme-target" style={{ padding: 16, background: 'var(--void-sys-color-surface-0)', borderRadius: 8 }}>
+      <div id="theme-target" style={{ padding: 'var(--void-sys-space-4)', background: 'var(--void-sys-color-surface-0)', borderRadius: 8 }}>
         <VoidThemeProvider storageKey={null} defaultMode="dark" target={() => document.getElementById('theme-target')}>
           <Section title="Mode · brand"><Row><ThemeSwitcher /><ThemeSwitcher control="brand" /></Row></Section>
           <Text>Switch to see this panel re-theme.</Text>

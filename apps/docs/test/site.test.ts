@@ -20,7 +20,7 @@ describe('docs', () => {
     const html = readFileSync(new URL('../dist/components/button/index.html', import.meta.url), 'utf8');
     expect(html).toContain('class="void-prose docs-prose"');
     expect(html).toContain('data-island="demo"');
-  });
+  }, 60_000); // a full site build; slow when turbo runs every suite in parallel
 
   test('every demo is used', () => {
     const used = new Set([...fences('demo'), ...site.pages.map((p) => p.meta.hero).filter(Boolean)]);

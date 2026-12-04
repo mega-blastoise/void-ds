@@ -129,7 +129,7 @@ export function LoadingStates() {
         <Button loading={saving} onClick={() => { setSaving(true); setTimeout(() => setSaving(false), 1500); }}>Save changes</Button>
       </Stack>
       <Card variant="subtle" size="sm">
-        <Text size="sm" tone="muted" asChild><span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><Spinner size="sm" aria-hidden="true" />Loading activity…</span></Text>
+        <Text size="sm" tone="muted" asChild><span style={{ display: 'inline-flex', gap: 'var(--void-sys-space-2)', alignItems: 'center' }}><Spinner size="sm" aria-hidden="true" />Loading activity…</span></Text>
       </Card>
       <ProgressField label="Importing pages" value={64} hint="27 of 42 · about 10 seconds left" />
     </Stack>

@@ -30,6 +30,7 @@ export const AccountMenu: Story = {
   render: () => (
     <div style={{ height: 240 }}>
       <DropdownMenu defaultOpen modal={false}>
+        {/* eslint-disable-next-line void/import-not-reimplement -- avatar trigger: Void has no unstyled button yet (gap) */}
         <DropdownMenuTrigger asChild><button style={{ all: 'unset' }} aria-label="Account"><Avatar size="sm" tone="accent" fallback="NG" /></button></DropdownMenuTrigger>
         <DropdownMenuContent align="start"><DropdownMenuHeader><b>Nick G.</b><span>Professor · 1234567</span></DropdownMenuHeader><DropdownMenuSeparator /><DropdownMenuItem shortcut="⌘,">Settings</DropdownMenuItem><DropdownMenuItem>Sign out</DropdownMenuItem></DropdownMenuContent>
       </DropdownMenu>

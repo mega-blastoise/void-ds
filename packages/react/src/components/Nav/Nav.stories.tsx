@@ -11,7 +11,7 @@ export const Navs: Story = {
     <Row gap={64}>
       <Nav aria-label="Primary"><NavLink href="#">Decks</NavLink><NavLink href="#" {...forced.hover}>Cards</NavLink><NavLink href="#" active>Meta</NavLink><NavLink href="#" {...forced.focus}>Events</NavLink></Nav>
       <Section title="Sidebar">
-        <Nav orientation="vertical" aria-label="Sidebar" style={{ width: 240, paddingInlineStart: 12 }}>
+        <Nav orientation="vertical" aria-label="Sidebar" style={{ width: 240, paddingInlineStart: 'var(--void-sys-space-3)' }}>
           <NavHeading>Library</NavHeading>
           <NavLink href="#" active><FolderIcon />Decks<NavLinkCount>24</NavLinkCount></NavLink>
           <NavLink href="#" {...forced.hover}><SearchIcon />Card search</NavLink>
