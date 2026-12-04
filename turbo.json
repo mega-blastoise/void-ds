@@ -58,6 +58,23 @@
       "outputs": [
         "dist/**"
       ]
+    },
+    "@void-ds/mcp#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.ts",
+        "$TURBO_ROOT$/apps/docs/src/demos/**",
+        "$TURBO_ROOT$/apps/docs/content/**",
+        "$TURBO_ROOT$/DESIGN.md",
+        "$TURBO_ROOT$/packages/react/src/generated/css-vars.ts"
+      ],
+      "outputs": [
+        "dist/**",
+        ".generated/**"
+      ]
     }
   }
 }

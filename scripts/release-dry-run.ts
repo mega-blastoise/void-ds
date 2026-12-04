@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const PUBLIC = ['tokens', 'css', 'react', 'elements', 'lint', 'agent'];
+const PUBLIC = ['tokens', 'css', 'react', 'elements', 'lint', 'mcp', 'agent'];
 const ATTW_SKIP: Record<string, string[]> = {
   tokens: ['./css', './css/all', './css/brands/signal', './iife', './json', './manifest', './theme-script'],
   css: ['.', './reset.css', './base.css', './components/button.css', './src/index.css'],

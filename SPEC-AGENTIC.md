@@ -433,6 +433,33 @@ These tools add impact analysis and gates for changing the system itself:
 
 These close the loop for the `void-implementor` and `void-reviewer` agents. We also enable Storybook's own MCP (manifest flag; React only) for `docs-show` and `test-run`, and don't re-implement those.
 
+### 6.4 As built (A4)
+
+- **Package:** `@void-ds/mcp`, with a hand-rolled protocol layer in `src/rpc/` (no MCP SDK), in the style of evergreen-terrace's `mcp-core` and competitive-tcg-data's MCP handler: `jsonrpc.ts` (JSON-RPC 2.0 messages and error codes), `mcp.ts` (`McpServer`: `registerTool` / `registerResource` / `registerPrompt` and a stateless `dispatch(message)` for initialize, ping, tools, resources and prompts; tool input schemas are zod, advertised with `z.toJSONSchema`; bad arguments come back as `isError` results so the model can retry) and `stdio.ts` (newline-delimited, concurrent). Protocol versions 2025-11-25 back to 2024-11-05. Runtime dependencies: zod, `@void-ds/lint`, cac, picocolors. `createVoidMcpServer({ repo?, missLog? })` and the `void-ds-mcp` bin (cac). `void-ds mcp` in `@void-ds/agent` calls the same `main()`.
+- **Knowledge snapshot:** `scripts/gen-data.ts` writes `.generated/data.json` (≈ 400 KB), which Bun.build inlines into `dist/`. It contains:
+  - the manifest plus knowledge v2 per component, with its CSS variables and example sources;
+  - rules (deprecated ones dropped), patterns, decisions, content and gaps;
+  - global and sys tokens, sys colours resolved per brand × mode, and the contrast-gate pairs;
+  - the docs pages and `DESIGN.md`.
+  Recipes are sliced from the docs demos with oxc: the exported function, the file-level helpers it uses, and only the imports it needs. The `html` variant is the demo rendered with `renderToStaticMarkup`.
+- **Tools:** all of §6.1 except `void_preview`, which is A5.
+  - Answers are Markdown (cheaper in tokens than JSON), except `void_validate`, which returns JSON.
+  - Each answer is capped at 14,000 characters (≈ 4k tokens) and ends with a `cursor` when there is more.
+  - `void_search` is a weighted keyword index (intent fields first, plus a phrase boost) with a one-line "why" per hit. It appends misses to `$VOID_DS_MCP_LOG` when that is set.
+  - `void_choose_token` encodes TOKEN_ROLE_MATCH: it works out the use (text, on-solid, background, border, solid, hover or focus), the tone and the implied surface, then checks contrast.
+  - `void_contrast` composites in 8-bit sRGB over the brand's `surface-0`, the same as the tokens gate. A test checks it against `contrast.json`.
+  - `void_validate` runs `@void-ds/lint` with `assumeVoid` (snippets often have no imports). HTML is checked through its `<style>` blocks and `style=""` attributes.
+  - `void_migrate` reports that there are no breaking releases yet; `data.migrations` is the place to add them.
+- **Resources:** §6.2, plus `void://docs/{path}`. `void://catalog` lists components and patterns now; the `@void-ds/prev` fragments join it in A6.
+- **Prompts:** `build-screen`, `review-diff` and `new-brand`.
+- **Contributor mode** (`--repo`):
+  - `void_impact` follows the shared `--void-tone-*` slots, so a tone token change reaches every component that takes a tone.
+  - `void_gate` runs the contrast, refs, manifest, design, docs or void gate.
+  - `void_story_states` applies the same test as `check:manifest`.
+- **HTTP:** stateless Streamable HTTP on `node:http` at `/mcp`: POST one JSON-RPC message, get `application/json` back (202 for notifications); GET and DELETE are 405 since the server never pushes and keeps no session. Bodies are capped at 4 MiB and an unsupported `MCP-Protocol-Version` is a 400. Only loopback addresses can be bound, and `Host`/`Origin` are validated against DNS rebinding.
+- **Tests:** 30 tests through a minimal JSON-RPC test client (`test/client.ts`) over in-process `dispatch`, real stdio (the CLI) and real HTTP. They cover every tool, the budget, resources, prompts, contributor mode, protocol errors (invalid request, batches, unknown method/tool/resource/prompt, bad arguments as `isError`), version negotiation and HTTP safety (Host, Origin, path, method, body, protocol-version header).
+- **Exit criteria:** the client tests and the budget are met. The eval margin (T0+MCP vs T0) waits for the micro-baseline, which needs your OK before any agent sessions run.
+
 ---
 
 ## 7. L3–L4: Verification and generative UI
@@ -546,7 +573,7 @@ Hard rules carry over from `SPEC.md`:
 | **A1 Eval baseline** | `evals/` harness, 40 tasks, fixtures, scoring; baseline report for v0 (conditions: none, T0, DESIGN.md, current skills) | Reproducible run (`bun run eval --condition …`); baseline committed |
 | **A2 Enforcement** | `eslint-plugin-void`, `void-ds check` (pretty, json, sarif), hook, `<VoidAudit>` | Each eslint rule has bad/good fixture tests; zero false positives on `apps/docs` + stories |
 | **A3 Delivery** | `void-ds init`; T0 snippet (budget-checked); 6 skills; Google-conformant DESIGN.md (+ per brand); `llms.txt`, `llms-full.txt`, `.md` pages; Claude Code plugin | `init` idempotent on 3 fixture apps; budgets enforced in CI; the official design.md lint passes |
-| **A4 MCP** | `@void-ds/mcp` (stdio; localhost HTTP), all tools in §6.1, resources, prompts; contributor mode | MCP SDK client tests per tool; responses within budget; eval shows T0+MCP beats T0 by ≥ the agreed margin |
+| **A4 MCP** | `@void-ds/mcp` (stdio; localhost HTTP), all tools in §6.1, resources, prompts; contributor mode | MCP client tests per tool (wire-level JSON-RPC); responses within budget; eval shows T0+MCP beats T0 by ≥ the agreed margin |
 | **A5 Verification** | `void_preview` (headless render + axe + screenshot + MCP Apps resource), skill loop, Storybook MCP enabled | Eval first-pass clean improves vs A4; theme-robustness metric tracked |
 | **A6 Generative UI** | `@void-ds/prev`: fragment pack, layout map, frame theme, shell; prev compositions in `void_preview`; upstream proposals filed for bundt | Every fragment renders axe-clean in all 6 brand × mode themes; a `compose_frame` from an intent produces a Void-styled frame with no inline colours; prev's own tests still pass against the pack |
 | **A7 Learning loop** | Agent log + `report`; drift scout, migrator, curator agents; release eval gate | One full cycle: gap → curator PR → merged → eval improvement |
