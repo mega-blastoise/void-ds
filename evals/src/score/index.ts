@@ -9,8 +9,9 @@ import { ENTRY, type Task } from '../tasks';
 import { applyReference, type Workspace } from '../workspace';
 import { changesOf } from './changes';
 import { composeFiles, jaccard } from './compose';
+import { themeRender, type ThemeRender } from './themes';
 
-/** Rules whose hits are values that only look right in one brand × mode (the static half of theme robustness; the render diff lands in A5). */
+/** Rules whose hits are values that only look right in one brand × mode (the lint half of theme robustness; the render half is themes.ts). */
 export const THEME_RULES = new Set(['NO_RAW_COLOR', 'USE_TONE_NOT_COLOR', 'NO_RAW_SPACING', 'KNOWN_TOKENS', 'TOKEN_ROLE_MATCH', 'NO_PRIVATE_VARS', 'OVERRIDE_SYS_NOT_REF', 'THEME_VIA_ATTRIBUTES']);
 /** Layout and type primitives: left out of the Jaccard, since how a page is stacked isn't what the reference prescribes. */
 export const LAYOUT = new Set(['Stack', 'Grid', 'Container', 'Text', 'Heading', 'Eyebrow', 'Code', 'Kbd', 'VisuallyHidden', '.void-stack', '.void-grid', '.void-container', '.void-text', '.void-heading', '.void-eyebrow', '.void-code', '.void-kbd', '.void-visually-hidden']);
@@ -27,10 +28,15 @@ export interface Score {
   check: { errors: number; warnings: number; perKloc: number; byRule: Record<string, number> };
   reimplementation: { hits: number; examples: string[] };
   a11y: { rendered: boolean; error?: string; violations: number; ids: string[]; consoleErrors: number };
+  /** Static half: lint hits on rules for values that only look right in one theme. */
   theme: { hits: number };
+  /** Render half (A5): every brand × mode in real Chrome. null when no Chrome is installed or rendering was turned off. */
+  themeRender: ThemeRender | null;
   composition: { used: string[]; reference: string[]; jaccard: number; missing: string[]; extra: string[]; propsChecked: number; propsInvalid: string[] };
-  /** No build/type/render failure, no check errors, no re-implementation, no axe violations. */
+  /** No build/type/render failure, no check errors, no re-implementation, no axe violations (happy-dom). Unchanged since A1, so baselines compare. */
   firstPassClean: boolean;
+  /** firstPassClean, plus clean in every brand × mode in Chrome: no untokened colours, no axe (contrast included), no runtime errors. null without Chrome. */
+  strictClean: boolean | null;
 }
 
 /** HTML has no lint runner of its own: its <style> blocks go through the app Stylelint config. */
@@ -91,7 +97,9 @@ function collectRefFiles(root: string, rel: string): string[] {
   });
 }
 
-export async function scoreWorkspace(ws: Workspace): Promise<Score> {
+export interface ScoreOptions { /** Render in Chrome for the theme metric (default true; skipped when no Chrome). */ browser?: boolean }
+
+export async function scoreWorkspace(ws: Workspace, opts: ScoreOptions = {}): Promise<Score> {
   const { dir, task } = ws;
   const changes = changesOf(dir);
   const abs = changes.files.map((f) => join(dir, f));
@@ -113,7 +121,9 @@ export async function scoreWorkspace(ws: Workspace): Promise<Score> {
   const tc = task.variant === 'react' ? typecheck(dir) : null;
   const a11y = render(dir, task.variant);
   const theme = diagnostics.filter((d) => THEME_RULES.has(d.rule)).length;
+  const rendered = opts.browser === false || !changes.files.length || !b.ok ? null : await themeRender(dir, task.variant);
 
+  const clean = changes.files.length > 0 && b.ok && (tc?.ok ?? true) && a11y.rendered && !a11y.error && errors === 0 && reimpl.length === 0 && a11y.violations === 0;
   return {
     files: changes.files,
     addedLines: changes.added,
@@ -123,6 +133,7 @@ export async function scoreWorkspace(ws: Workspace): Promise<Score> {
     reimplementation: { hits: reimpl.length, examples: reimpl.slice(0, 5) },
     a11y,
     theme: { hits: theme },
+    themeRender: rendered,
     composition: {
       used: comp.names, reference,
       jaccard: Math.round(jaccard(comp.names.filter((n) => !LAYOUT.has(n)), reference.filter((n) => !LAYOUT.has(n))) * 1000) / 1000,
@@ -130,12 +141,13 @@ export async function scoreWorkspace(ws: Workspace): Promise<Score> {
       extra: comp.names.filter((n) => !reference.includes(n)),
       propsChecked: comp.props.checked, propsInvalid: comp.props.invalid,
     },
-    firstPassClean: changes.files.length > 0 && b.ok && (tc?.ok ?? true) && a11y.rendered && !a11y.error && errors === 0 && reimpl.length === 0 && a11y.violations === 0,
+    firstPassClean: clean,
+    strictClean: rendered ? clean && rendered.themes > 0 && !rendered.untokened && !rendered.axe && !rendered.errors.length : null,
   };
 }
 
 /** Score the reference solution in a fresh workspace (the harness self-test and the metric ceiling). */
-export async function scoreReference(ws: Workspace): Promise<Score> {
+export async function scoreReference(ws: Workspace, opts: ScoreOptions = {}): Promise<Score> {
   applyReference(ws);
-  return scoreWorkspace(ws);
+  return scoreWorkspace(ws, opts);
 }

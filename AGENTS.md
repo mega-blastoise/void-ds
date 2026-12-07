@@ -33,7 +33,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | A4 MCP | ✅ `@void-ds/mcp` (hand-rolled JSON-RPC 2.0, no SDK; stdio + loopback HTTP): 10 read-only tools, `void://` resources, 3 prompts, `--repo` contributor tools; `void-ds mcp` alias. Eval margin pending the micro-baseline. |
 | Gap components | ✅ Table, EmptyState, Skeleton, AppShell, UnstyledButton; Nav font/height vars. The four gap patterns use them and list no gaps. |
 | A3 Delivery | ✅ `void-ds init` (Claude Code, Codex, Cursor; `--check`, `--hooks`), 6 skills in `packages/agent/skills` + Claude Code plugin, T0 steering block, Google-spec DESIGN.md (+ per brand, linted), docs `llms.txt` / `.md` pages; budgets in `bun run check`. |
-| A1 Eval harness | ✅ Harness built: `evals/` (`bun run eval`), 40 tasks with references, 6 conditions, Claude Code + Codex adapters, deterministic scoring, `selftest`. **No live runs yet:** the v0 baseline needs the requester's OK (`--live` spends tokens). Next: A5. |
+| A1 Eval harness | ✅ Harness built: `evals/` (`bun run eval`), 40 tasks with references, 6 conditions, Claude Code + Codex adapters, deterministic scoring, `selftest`. **No live runs yet:** the v0 baseline needs the requester's OK (`--live` spends tokens). |
+| A5 Verification | ✅ `void_preview` (headless local Chrome, hand-rolled CDP, axe + untokened colours + screenshot per brand × mode, `ui://void-ds/preview` MCP App), verify loop in `void-ds-build` + steering, Storybook MCP (`/mcp` on `storybook dev`), eval render metric + strict clean. Fixed: page-background guidance, NavLinkCount contrast (gate now 24 pairs). Cursor eval adapter deferred. Next: A6. |
 | 6 Agent layer + release | ✅ DESIGN.md (generated), skills/agents, check:manifest, release dry-run + workflow. Gate 2 (real publish) is the requester's. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
@@ -74,7 +75,7 @@ Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pag
 **Colors:**
 - Never introduce a new hue in a component.
 - Derived roles (`hairline`, `fill-hover`, `surface-raised`/`overlay`/`selected`, `field`) are mixed from brand roles per brand.
-- Any palette change must keep the contrast gate green. `bun run build` fails otherwise. It checks 23 pairs × brand × mode, and `palette.html` shows the same table live.
+- Any palette change must keep the contrast gate green. `bun run build` fails otherwise. It checks 24 pairs × brand × mode, and `palette.html` shows the same table live.
 
 **Brands never fork components.** A brand changes only sys tokens, plus the personality tokens in SPEC §5.5.1.
 
@@ -91,7 +92,8 @@ node packages/agent/dist/cli.js check <path> [--fix]   # lint any app code again
 node packages/mcp/dist/cli.js --repo .                 # MCP server in contributor mode (stdio)
 node packages/agent/dist/cli.js init --dry-run         # what void-ds init would write in an app
 bun run eval --condition t0 --agent claude             # eval dry run (prints commands); --live runs agents, needs the requester's OK
-bun run eval selftest                                  # every eval reference scores clean
+bun run eval selftest                                  # every eval reference scores clean (strict, in Chrome)
+bun run --cwd apps/storybook dev                       # Storybook at :6006, its MCP server at :6006/mcp
 bun run docs:design            # regenerate DESIGN.md / README.agent.md (CI runs --check)
 bun run docs:dev               # docs site at http://localhost:4321 (rebuilds on change)
 bun run release:dry-run        # pack + validate every public package

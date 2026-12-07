@@ -38,11 +38,16 @@ args = ["-y", "@void-ds/mcp"]
 | `void_rules` | Rules with rationale, fix and examples. |
 | `void_validate` | The same engine as `void-ds check`, for TSX, CSS or HTML. |
 | `void_contrast` | The WCAG ratio between two roles or colours, composited like the contrast gate. |
+| `void_preview` | Renders TSX or HTML with the real packages in headless Chrome. Returns axe violations (contrast included), colours no token explains, the sys roles in use, validate findings and a screenshot, for your theme plus one contrasting brand × mode. |
 | `void_migrate` | Upgrade steps between versions. |
 
-Rendering previews (`void_preview`) arrives with the verification phase.
+### Previews
 
-Resources mirror the tools for hosts that prefer them: `void://overview`, `void://rules`, `void://components/{name}`, `void://patterns/{id}`, `void://tokens/{brand}/{mode}`, `void://docs/{path}`, `void://design.md` and `void://catalog`. Three prompts are included: `build-screen`, `review-diff` and `new-brand`.
+`void_preview` needs Chrome, Chromium or Edge on the machine; set `VOID_DS_CHROME` to its executable if it isn't in the usual place. Nothing is downloaded. The page is served from a loopback address, and the browser blocks every request to another origin, so previewed code can't reach the network. Only `react` and `@void-ds/react` imports resolve in TSX; pass a component (exported) or a bare JSX snippet.
+
+In hosts that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview), the result also opens as an interactive view (`ui://void-ds/preview`) with the screenshot and findings. Other hosts get the same findings as text plus the PNG.
+
+Resources mirror the tools for hosts that prefer them: `void://overview`, `void://rules`, `void://components/{name}`, `void://patterns/{id}`, `void://tokens/{brand}/{mode}`, `void://docs/{path}`, `void://design.md` and `void://catalog`, plus the preview view `ui://void-ds/preview`. Three prompts are included: `build-screen`, `review-diff` and `new-brand`.
 
 ## Contributor mode
 

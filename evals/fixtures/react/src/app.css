@@ -1,0 +1,5 @@
+/* App shell styles: Void DS colours text and components, but the page background is the app's. */
+body {
+  margin: 0;
+  background: var(--void-sys-color-surface-0);
+}

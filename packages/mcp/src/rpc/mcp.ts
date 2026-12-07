@@ -16,17 +16,25 @@ import { ErrorCode, failure, idOf, parseRequest, RpcError, success, type JsonRpc
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'] as const;
 
 export type TextContent = { type: 'text'; text: string };
-export interface ToolResult { content: TextContent[]; isError?: boolean; structuredContent?: Record<string, unknown> }
+export type ImageContent = { type: 'image'; data: string; mimeType: string };
+export interface ToolResult { content: (TextContent | ImageContent)[]; isError?: boolean; structuredContent?: Record<string, unknown> }
 export interface ToolAnnotations { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean; openWorldHint?: boolean }
 export interface ResourceItem { uri: string; name: string; title?: string; description?: string; mimeType?: string }
-export interface ResourceContents { contents: { uri: string; mimeType?: string; text: string }[] }
+export interface ResourceContents { contents: { uri: string; mimeType?: string; text: string; _meta?: Record<string, unknown> }[] }
 export interface PromptResult { description?: string; messages: { role: 'user' | 'assistant'; content: TextContent }[] }
 
 type Obj = z.ZodObject;
 type Args<S extends Obj | undefined> = S extends Obj ? z.output<S> : Record<string, never>;
 type MaybePromise<T> = T | Promise<T>;
 
-export interface ToolConfig<S extends Obj | undefined> { title?: string; description: string; inputSchema?: S; annotations?: ToolAnnotations }
+export interface ToolConfig<S extends Obj | undefined> {
+  title?: string;
+  description: string;
+  inputSchema?: S;
+  annotations?: ToolAnnotations;
+  /** Advertised as the tool's `_meta`, e.g. MCP Apps' `{ ui: { resourceUri } }`. */
+  _meta?: Record<string, unknown>;
+}
 export interface ResourceMeta { title?: string; description?: string; mimeType?: string }
 export interface PromptConfig<S extends Obj | undefined> { title?: string; description?: string; argsSchema?: S }
 

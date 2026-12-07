@@ -9,6 +9,7 @@ import { applyCondition, conditionById, CONDITIONS, MCP_COMMAND, unsupported } f
 import { renderReport, rows } from '../src/report';
 import type { RunRecord } from '../src/run';
 import { cells } from '../src/run';
+import { findChrome } from '@void-ds/mcp/preview';
 import { scoreReference, scoreWorkspace } from '../src/score';
 import { loadTasks, promptOf, selectTasks, type Task } from '../src/tasks';
 import { createWorkspace, removeWorkspace, sealBase, type Workspace } from '../src/workspace';
@@ -49,10 +50,10 @@ describe('scoring', () => {
       sealBase(ws);
       if ((await scoreWorkspace(ws)).firstPassClean) failures.push(`${t.id}: untouched scored clean`);
       const s = await scoreReference(ws);
-      if (!s.firstPassClean || s.composition.jaccard !== 1 || s.check.warnings || s.a11y.consoleErrors) failures.push(`${t.id}: ${JSON.stringify({ clean: s.firstPassClean, j: s.composition.jaccard, check: s.check.byRule, axe: s.a11y.ids, err: s.a11y.error, tc: s.typecheck?.first })}`);
+      if (!s.firstPassClean || s.strictClean === false || s.composition.jaccard !== 1 || s.check.warnings || s.a11y.consoleErrors) failures.push(`${t.id}: ${JSON.stringify({ clean: s.firstPassClean, j: s.composition.jaccard, check: s.check.byRule, axe: s.a11y.ids, err: s.a11y.error, tc: s.typecheck?.first, render: s.themeRender })}`);
     }
     expect(failures).toEqual([]);
-  }, 180_000);
+  }, 400_000);
 
   test('a hand-rolled React solution is caught: re-implementation, raw colour, a11y, bad props', async () => {
     const ws = fresh(byId('sign-in'));
@@ -78,7 +79,14 @@ export default function App() {
     expect(s.typecheck?.ok).toBe(false); // variant="primary" isn't in the union
     expect(s.composition.jaccard).toBeLessThan(0.2);
     expect(s.check.perKloc).toBeGreaterThan(0);
-  }, 30_000);
+    if (findChrome()) {
+      // Render half: the hard-coded blue is untokened in every theme; the input has no label.
+      expect(s.themeRender!.themes).toBe(6);
+      expect(s.themeRender!.examples.join()).toContain('rgb(37, 99, 235)');
+      expect(s.themeRender!.axeIds).toContain('label');
+      expect(s.strictClean).toBe(false);
+    } else expect(s.themeRender).toBeNull();
+  }, 60_000);
 
   test('code that does not build or crashes on render is not clean', async () => {
     const ws = fresh(byId('empty-projects'));
@@ -221,5 +229,9 @@ describe('matrix and report', () => {
     expect(row).toMatchObject({ agent: 'claude', condition: 't0', runs: 2, firstPassClean: 0.5, turns: 5, wallS: 45, tokens: 1500 });
     expect(row!.costUsd).toBeCloseTo(0.3);
     expect(renderReport(records, 'Test')).toContain('| claude | t0 | 2 | 50% |');
+    // A1-era records (no themeRender) still aggregate; the render columns show a dash.
+    const old = records.map((r) => ({ ...r, score: { ...r.score, themeRender: undefined as never, strictClean: undefined as never } }));
+    expect(rows(old)[0]!.themeRender).toBeUndefined();
+    expect(renderReport(old, 'Old')).toContain('| — |');
   }, 30_000);
 });

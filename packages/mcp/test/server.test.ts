@@ -27,9 +27,9 @@ const call = async (name: string, args: Record<string, unknown> = {}) => {
 beforeAll(async () => { client = await connect(); });
 
 describe('consumer tools', () => {
-  test('lists the §6.1 tools (void_preview lands in A5) and no contributor tools', async () => {
+  test('lists the §6.1 tools and no contributor tools', async () => {
     const names = (await client.listTools()).tools.map((t) => t.name).sort();
-    expect(names).toEqual(['void_choose_token', 'void_component', 'void_contrast', 'void_migrate', 'void_overview', 'void_pattern', 'void_rules', 'void_search', 'void_tokens', 'void_validate']);
+    expect(names).toEqual(['void_choose_token', 'void_component', 'void_contrast', 'void_migrate', 'void_overview', 'void_pattern', 'void_preview', 'void_rules', 'void_search', 'void_tokens', 'void_validate']);
   });
 
   test('every tool is annotated read-only', async () => {
@@ -300,7 +300,7 @@ describe('protocol (JSON-RPC 2.0 + MCP lifecycle)', () => {
     expect(out).toHaveLength(3);
     const byId = (id: unknown) => out.find((r) => r.id === id);
     expect(byId(1).result.serverInfo.name).toBe('void-ds');
-    expect(byId(2).result.tools).toHaveLength(10);
+    expect(byId(2).result.tools).toHaveLength(11);
     expect(byId(null).error.code).toBe(-32700);
   });
 });

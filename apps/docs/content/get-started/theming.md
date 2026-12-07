@@ -15,6 +15,16 @@ A theme is two data attributes. Put them on `<html>`, or on any element to theme
 
 Leave `data-void-mode` off and the mode follows the operating system. Every colour role is a `light-dark()` pair, so there's a single stylesheet for both modes.
 
+## Paint the page
+
+Void DS sets text colour and fonts on a themed element, and every surface component (Card, Dialog, Menu) paints its own background. The page background is yours. Set it once, in unlayered CSS:
+
+```css
+body { background: var(--void-sys-color-surface-0); }
+```
+
+Without it, text that sits directly on the page keeps the browser's white canvas behind it, and in dark mode light text on white fails contrast. A `ThemeScope` region with a different mode from the page needs the same treatment: give it `background: var(--void-sys-color-surface-0)`.
+
 ## In React
 
 `VoidThemeProvider` owns the choice, persists it to `localStorage` and writes the attributes. `ThemeSwitcher` is a ready-made control. The switcher in this site's header is exactly that; the one below is scoped to its own box:

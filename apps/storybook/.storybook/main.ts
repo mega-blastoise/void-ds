@@ -8,7 +8,12 @@ const dist = (p: string) => fileURLToPath(new URL(`../../../packages/${p}`, impo
 // aliases (SPEC §10.3, fixes A6). Run `bun run build` at the root first.
 const config: StorybookConfig = {
   stories: ['../../../packages/react/src/**/*.stories.tsx', '../../../packages/react/docs/**/*.mdx'],
-  addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
+  // addon-mcp serves Storybook's MCP server at http://localhost:6006/mcp while
+  // `storybook dev` runs (SPEC-AGENTIC A5): stories-preview, docs-list/-show
+  // from the components manifest. It's a contributor tool for this repo; app
+  // agents use @void-ds/mcp.
+  addons: ['@storybook/addon-a11y', '@storybook/addon-docs', '@storybook/addon-mcp'],
+  features: { componentsManifest: true },
   framework: { name: '@storybook/react-vite', options: {} },
   core: { disableTelemetry: true },
   // Bun's isolated installs don't hoist workspace packages to the root, so stories

@@ -11,6 +11,7 @@ import { BRANDS, closest, component, DATA, DEFAULT_BRAND, MODES, pattern, rule, 
 import { paginate } from './page';
 import { search, type Kind } from './search';
 import { registerContributorTools } from './contributor';
+import { registerPreview } from './preview-tool';
 
 export interface VoidMcpOptions {
   /** Contributor mode (§6.3): absolute path of a void-ds monorepo checkout. Adds void_impact, void_gate, void_story_states. */
@@ -305,6 +306,8 @@ export function createVoidMcpServer(options: VoidMcpOptions = {}): McpServer {
     return reply(out.join('\n'));
   });
 
+  registerPreview(server, validate);
+
   server.registerTool('void_migrate', {
     title: 'Migration steps',
     description: 'Ordered steps, codemod commands and renamed APIs between two Void DS versions.',
@@ -353,14 +356,16 @@ export function createVoidMcpServer(options: VoidMcpOptions = {}): McpServer {
   const user = (text: string) => ({ messages: [{ role: 'user' as const, content: { type: 'text' as const, text } }] });
   server.registerPrompt('build-screen', {
     title: 'Build a screen with Void DS',
-    description: 'Description → pattern → components → validate',
+    description: 'Description → pattern → components → validate → preview',
     argsSchema: z.object({ description: z.string().describe('What the screen is for and what it shows') }),
   }, async ({ description }) => user([
     `Build this screen with Void DS: ${description}`, '',
     '1. Call void_overview (once) and void_search with the screen\'s purpose; prefer a matching pattern (void_pattern) as the starting recipe.',
     '2. For every component you use, read void_component (props, composition, avoidWhen). Do not invent props or values.',
     '3. Colours and spacing come from roles and tokens only (void_choose_token, void_tokens); status uses `tone`.',
-    '4. Run void_validate on every file you write and fix every error before you finish. Report any Void DS gap you had to work around.',
+    '4. Run void_validate on every file you write and fix every error.',
+    '5. Run void_preview on the screen (it checks your brand × mode plus a contrasting one): fix every axe violation, untokened colour and runtime error, then preview again until it is clean.',
+    '6. Report any Void DS gap you had to work around.',
   ].join('\n')));
   server.registerPrompt('review-diff', {
     title: 'Review a diff against Void DS',

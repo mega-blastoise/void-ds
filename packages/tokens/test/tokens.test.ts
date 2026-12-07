@@ -95,7 +95,7 @@ describe('cli', () => {
     const cli = new URL('../cli.ts', import.meta.url).pathname;
     await $`bun ${cli} brand init acme --from editorial --out ${dir}/acme.tokens.json`.quiet();
     const out = await $`bun ${cli} build --brand ${dir}/acme.tokens.json`.quiet();
-    expect(out.stdout.toString()).toContain('contrast acme: light 23/23 · dark 23/23');
+    expect(out.stdout.toString()).toContain('contrast acme: light 24/24 · dark 24/24');
     const css = await Bun.file(`${dir}/acme.css`).text();
     expect(css).toContain('[data-void-brand="acme"]');
     expect(css).toContain('--void-sys-color-accent: light-dark(');
