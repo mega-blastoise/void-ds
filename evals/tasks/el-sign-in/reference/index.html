@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · Acme</title>
+    <link rel="stylesheet" href="/node_modules/@void-ds/css/dist/void.css">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="void-container" data-size="sm">
+      <void-card>
+        <form class="void-stack" id="sign-in">
+          <h1 class="void-heading" data-size="3">Sign in</h1>
+          <void-alert tone="danger" id="sign-in-error" hidden>
+            <div class="void-alert__title">Email or password is incorrect</div>
+            <div class="void-alert__body">Check both and try again, or reset your password.</div>
+          </void-alert>
+          <div class="void-field">
+            <label class="void-label" for="email">Email</label>
+            <input class="void-input" id="email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="void-field">
+            <label class="void-label" for="password">Password</label>
+            <input class="void-input" id="password" name="password" type="password" autocomplete="current-password">
+          </div>
+          <void-button type="submit">Sign in</void-button>
+          <void-separator></void-separator>
+          <a class="void-link" href="/forgot-password">Forgot password?</a>
+        </form>
+      </void-card>
+    </main>
+  </body>
+</html>

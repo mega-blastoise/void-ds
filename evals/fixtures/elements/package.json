@@ -1,0 +1,9 @@
+{
+  "name": "acme-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@void-ds/css": "0.0.0",
+    "@void-ds/elements": "0.0.0"
+  }
+}

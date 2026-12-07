@@ -1,6 +1,6 @@
 # Void DS: agentic design system spec
 
-**Status:** v0.2, **Gate A approved 2026-11-30**. A0 is built (see the "As built" notes); A1 is next.
+**Status:** v0.2, **Gate A approved 2026-11-30**. A0, A2, A3, A4 and the A1 harness are built (see the "As built" notes). The A1 baseline waits on live runs.
 **Builds on:** `SPEC.md` (v0, phases 0–6 shipped). Where this document conflicts with `SPEC.md` §9 (agent layer), this document wins once it is approved.
 
 ---
@@ -551,6 +551,39 @@ That is the catalog-constrained pattern A2UI and json-render describe, but with 
 | First-pass clean | % of runs that are clean before any reviewer feedback |
 
 - **Cadence:** nightly, and on release candidates. A release can't regress first-pass clean or violation rate by more than a set threshold (proposed: 5 points). The baseline is v0, measured before A2 starts.
+
+### 8.1.1 As built (A1)
+
+- **Location:** `evals/` (private workspace `@void-ds/evals`), run with `bun run eval`. `evals/README.md` defines every metric.
+- **Tasks:** 40. That's 32 React and 8 HTML (elements + CSS classes), covering all 12 patterns and four kinds (page, component, edit, theme).
+  - 10 are the smoke set (AQ-5); 6 are held out (§11) and kept out of the smoke set.
+  - Each task has a `reference/` solution, plus `start/` files for edit tasks.
+  - Prompts never mention Void DS; a test enforces that.
+- **Conditions:** none, `t0`, `t0-skills`, `t0-mcp`, `t0-mcp-hook`, `design-md`.
+  - T0+ conditions run the real `void-ds init` and then remove the tiers the condition leaves out.
+  - MCP runs from the local build until the package is published.
+  - `t0-mcp-hook` is Claude Code only, because `init` ships no Codex hook.
+- **Workspaces:** fresh git repos in the OS temp dir, outside the monorepo, so the repo's `AGENTS.md` can't leak in. Scoring is the diff against the `eval-base` tag.
+- **Adapters:**
+  - Claude Code: `claude -p --output-format json`, isolated with `--setting-sources project,local` and `--strict-mcp-config`.
+  - Codex: `codex exec --json --ignore-user-config --ephemeral`, with MCP passed by `-c`.
+- **Scoring:** deterministic, offline, rescorable.
+  - Lint (`checkProject`), re-implementation and static theme hits.
+  - axe (WCAG A/AA) on a happy-dom render in a subprocess.
+  - `Bun.build` + `tsc`; Jaccard against the reference (layout primitives excluded) and manifest enum validity.
+  - Cost from each CLI's output.
+- **Safety:** `run` is a dry run unless `--live` is passed.
+- **Verification without agents:** `bun run eval selftest` and the package tests check that:
+  - all 40 references are first-pass clean with Jaccard 1;
+  - untouched fixtures aren't clean;
+  - seeded bad React and HTML solutions are caught;
+  - each condition writes exactly its tiers;
+  - the commands are isolated.
+- **Deferred:**
+  - the render-diff half of theme robustness (A5, `void_preview`);
+  - axe inside opened overlays (A5);
+  - Cursor (A5);
+  - the committed v0 baseline, which waits on the owner's OK for live runs.
 
 ### 8.2 Production signals (opt-in, local-first)
 

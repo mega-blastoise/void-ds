@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Billing · Acme</title>
+    <link rel="stylesheet" href="/node_modules/@void-ds/css/dist/void.css">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="void-container" data-size="md">
+      <div class="void-stack">
+        <void-alert tone="danger">
+          <div class="void-alert__title">Your last payment failed</div>
+          <div class="void-alert__body">Update your card to keep your plan. <void-button size="sm" variant="secondary">Update card</void-button></div>
+        </void-alert>
+        <void-alert tone="info">
+          <div class="void-alert__title">Your December invoice is ready</div>
+          <div class="void-alert__body"><a class="void-link" href="/billing/invoices">View invoice</a></div>
+        </void-alert>
+      </div>
+    </main>
+  </body>
+</html>
