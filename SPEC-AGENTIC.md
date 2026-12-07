@@ -1,6 +1,6 @@
 # Void DS: agentic design system spec
 
-**Status:** v0.2, **Gate A approved 2026-11-30**. A0–A6 are built (see the "As built" notes). The A1 baseline and the A4/A5 eval margins wait on live runs.
+**Status:** v0.2, **Gate A approved 2026-11-30**. A0–A7 are built (see the "As built" notes); A7's exit cycle needs live eval runs. The A1 baseline and the A4/A5 eval margins wait on live runs.
 **Builds on:** `SPEC.md` (v0, phases 0–6 shipped). Where this document conflicts with `SPEC.md` §9 (agent layer), this document wins once it is approved.
 
 ---
@@ -681,6 +681,25 @@ Hard rules carry over from `SPEC.md`:
 - agents never change `--void-ref-*`;
 - agents never bypass the contrast gate;
 - agents never merge.
+
+### 8.4 As built (A7)
+
+All tooling, no live runs: the exit criterion ("gap → curator PR → merged → eval improvement") needs a baseline and a post-change eval run, which spend tokens and wait on the owner's OK.
+
+- **Agent log** (`@void-ds/mcp`, `src/agent-log.ts`): opt-in with `--log [path]` (default `.void-ds/agent-log.jsonl`), `$VOID_DS_AGENT_LOG`, or `void-ds init --log` (adds `--log` to every MCP config it writes, git-ignores `.void-ds/`, and keeps it on later runs). One line per tool call, recorded by an observer on the JSON-RPC server (`McpServer.onToolCall`):
+  - `void_search`: query, top hit, and `gap` = `miss` (no hits) or `weak` (top score < 3, or the top hit matches under half the query's terms: "rich text editor" → `Text` is weak). Search hits now carry `coverage`.
+  - `void_component` / `void_pattern`: the name and whether it exists. `void_choose_token`: intent and the role chosen.
+  - `void_validate`: rule-hit counts and the `@void-ds/react` names imported. `void_preview`: clean, axe ids, untokened count, imports or prev fragments.
+  - Never the code. Replaces A4's search-miss log (`missLog` / `$VOID_DS_MCP_LOG` still work).
+- **`void-ds report [logs…]`**: knowledge gaps grouped by stemmed words, ranked by sessions; rules by sessions hit, with **promotion candidates** (hit in ≥3 sessions and not in T0 steering) and **quiet** steering rules (none hit across ≥10 validated sessions); **confusing APIs** (fetched in ≥2 sessions that imported Void code, dropped in ≥50%); unknown names; preview outcomes. Markdown or JSON.
+- **Migrations:** `packages/knowledge/src/migrations.ts` (`MIGRATIONS`, empty until the first breaking release; `renamed` keys are `Export` or `Component.prop`), validated by `check:manifest` against the current exports and props, shipped in `knowledge.json` and the MCP snapshot.
+  - `void_migrate` now orders versions numerically (it compared strings: `"0.10.0" < "0.9.0"`).
+  - **`void-ds migrate [paths] [--apply]`**: steps plus an oxc-based codemod over code that imports `@void-ds/react`. It handles unaliased imports and their references, aliases, `import * as`, props keyed by the old or new component name, and leaves same-named app components alone. Spreads and computed access go under "Not done automatically". Dry run by default.
+- **`void-ds drift [dir]`**: versions vs the newest this CLI knows (or `--latest`), mixed versions, breaking releases to cross, `init --check` drift, and `void-ds check` findings by rule. Markdown or JSON; exit 1 when drifted.
+- **`bun run eval curate <labels> [--agent-report r.json]`**: a ranked curator brief from eval failures (rules, missing components, re-implementation, axe, invalid props, failing patterns) and the agent report (gaps, confusing APIs, promotions, unknown names), each with the file to edit. Held-out runs are dropped first and never printed.
+- **`bun run eval gate <baseline> <candidate>`**: compares every agent × condition both sets ran. A rate may not drop more than 5 points; a count may not rise more than 20% plus 0.5. Render metrics are skipped when either side ran without Chrome. Nothing in common fails. In `release.yml` it runs with `--allow-missing` until `evals/results/baseline` exists.
+- **Agents** (`.claude/agents/`): `void-migrator` (migrate → PR with an uncertainty section), `void-drift-scout` (read-only, one issue per repo), `void-curator` (brief → draft knowledge branch; never touches `evals/tasks`); `void-reviewer` and `void-implementor` upgraded (check:void, release dry-run, contributor-mode MCP and `void_preview`). Triggers (release, schedule, weekly) are left to the owner: no workflow starts an agent.
+- **Docs:** "Keeping agents on track" (`/get-started/learning-loop/`), the MCP page's agent-log section, the migrate skill.
 
 ---
 

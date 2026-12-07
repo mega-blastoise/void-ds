@@ -3,6 +3,7 @@
 //   void-ds init                     detect the agents (default: Claude Code + Codex) and write everything
 //   void-ds init --agent cursor      only these agents (repeatable: claude, codex, cursor)
 //   void-ds init --hooks             also install the post-edit `void-ds check --hook` (Claude Code)
+//   void-ds init --log               turn on the agent log (MCP --log, .void-ds/ git-ignored)
 //   void-ds init --check             report drift (exit 1) without writing; run after upgrading
 //   void-ds init --dry-run           show what would change, write nothing
 //
@@ -15,7 +16,7 @@ import pc from 'picocolors';
 
 export type Agent = 'claude' | 'codex' | 'cursor';
 export const AGENTS: Agent[] = ['claude', 'codex', 'cursor'];
-export interface InitFlags { agent?: string | string[]; hooks?: boolean; check?: boolean; dryRun?: boolean; cwd?: string }
+export interface InitFlags { agent?: string | string[]; hooks?: boolean; log?: boolean; check?: boolean; dryRun?: boolean; cwd?: string }
 
 /** The @void-ds/agent package root: steering.md, skills/ and plugin/ ship next to dist/. */
 const PKG = new URL('..', import.meta.url).pathname;
@@ -72,13 +73,20 @@ export function plan(flags: InitFlags = {}): Plan {
   for (const a of requested) if (!AGENTS.includes(a as Agent)) throw new Error(`--agent ${a}: expected ${AGENTS.join(', ')}`);
   const agents = requested.length ? (requested as Agent[]) : detectAgents(root);
   const runner = existsSync(join(root, 'bun.lock')) || existsSync(join(root, 'bun.lockb')) ? 'bunx' : 'npx';
-  const mcp = { command: runner, args: runner === 'npx' ? ['-y', '@void-ds/mcp'] : ['@void-ds/mcp'] };
+  // The agent log (§8.2) is opt-in: --log adds it, and an existing config that has it keeps it.
+  const logOn = !!flags.log || ['.mcp.json', '.cursor/mcp.json', '.codex/config.toml'].some((f) => /["']--log["']/.test(read(join(root, f)) ?? ''));
+  const mcp = { command: runner, args: [...(runner === 'npx' ? ['-y', '@void-ds/mcp'] : ['@void-ds/mcp']), ...(logOn ? ['--log'] : [])] };
   const steering = readFileSync(join(PKG, 'steering.md'), 'utf8');
   const files = new Map<string, string>();
   const notes: string[] = [];
   const put = (rel: string, content: string) => files.set(rel, content);
   const cur = (rel: string) => files.get(rel) ?? read(join(root, rel));
 
+  if (logOn) {
+    const ignore = cur('.gitignore') ?? '';
+    if (!/^\/?\.void-ds\/?\s*$/m.test(ignore)) put('.gitignore', `${ignore.replace(/\n*$/, ignore ? '\n' : '')}.void-ds/\n`);
+    notes.push('Agent log on: the MCP server appends to .void-ds/agent-log.jsonl (tool calls, no code; git-ignored). Summarise it with `void-ds report`.');
+  }
   if (!Object.keys(deps).some((d) => d.startsWith('@void-ds/'))) notes.push(`No @void-ds/* dependency in package.json yet: ${runner === 'bunx' ? 'bun add' : 'npm i'} @void-ds/react @void-ds/css (or @void-ds/elements).`);
 
   // T0 steering: AGENTS.md is shared by Codex, Claude Code (via CLAUDE.md) and most other agents.
@@ -131,6 +139,7 @@ export function plan(flags: InitFlags = {}): Plan {
 function whyOf(rel: string): string {
   if (rel === 'AGENTS.md' || rel.endsWith('void.mdc')) return 'steering block';
   if (rel === 'CLAUDE.md') return 'import AGENTS.md';
+  if (rel === '.gitignore') return 'keep the agent log out of git';
   if (rel.endsWith('mcp.json') || rel.endsWith('config.toml')) return 'register the MCP server';
   if (rel.endsWith('settings.json')) return 'post-edit hook';
   return 'skill';

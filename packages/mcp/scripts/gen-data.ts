@@ -259,9 +259,10 @@ const out = {
   pairs,
   docs,
   design,
-  migrations: [] as {
+  migrations: (knowledge.migrations ?? []) as {
     from: string;
     to: string;
+    summary: string;
     steps: string[];
     codemods: string[];
     renamed: Record<string, string>;

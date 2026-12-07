@@ -1,7 +1,8 @@
 // The Void DS MCP server (SPEC-AGENTIC §6). Read-only: no tool writes files;
 // code comes back as text for the agent to apply. Every answer is capped at
 // about 4k tokens with a cursor for the rest (P2).
-import { appendFileSync } from 'node:fs';
+import { AgentLog, FIELDS } from './agent-log';
+import { migrationsBetween } from './semver';
 import { McpServer, ResourceTemplate } from './rpc/mcp';
 import { checkCss, checkSource } from '@void-ds/lint';
 import * as z from 'zod';
@@ -16,7 +17,13 @@ import { registerPreview } from './preview-tool';
 export interface VoidMcpOptions {
   /** Contributor mode (§6.3): absolute path of a void-ds monorepo checkout. Adds void_impact, void_gate, void_story_states. */
   repo?: string;
-  /** Append void_search misses as JSONL here (§8.2, opt-in, local only). Default: $VOID_DS_MCP_LOG. */
+  /**
+   * The agent log (§8.2, opt-in, local only): append one JSON line per tool call
+   * to this file. Default: $VOID_DS_AGENT_LOG (or the older $VOID_DS_MCP_LOG).
+   * Never records code; see agent-log.ts.
+   */
+  log?: string;
+  /** @deprecated since A7: use `log` (it records misses and much more). */
   missLog?: string;
 }
 
@@ -159,13 +166,17 @@ async function validate(code: string, lang: string): Promise<Violation[]> {
 
 // ── server ──────────────────────────────────────────────────────────────────
 export function createVoidMcpServer(options: VoidMcpOptions = {}): McpServer {
-  const missLog = options.missLog ?? process.env.VOID_DS_MCP_LOG;
+  const logPath = options.log ?? options.missLog ?? process.env['VOID_DS_AGENT_LOG'] ?? process.env['VOID_DS_MCP_LOG'];
   const server = new McpServer(
     { name: 'void-ds', title: 'Void DS', version: VERSION },
     {
       instructions: 'Void DS design system knowledge. Call void_overview once, then void_search → void_component / void_pattern to build with real components and tokens, and void_validate before finishing. All answers are read-only.',
     },
   );
+  if (logPath) {
+    const log = new AgentLog(logPath);
+    server.onToolCall = (name, args, result, ms) => log.record(name, !result.isError, ms, FIELDS[name]?.(args, result) ?? {});
+  }
 
   server.registerTool('void_overview', {
     title: 'Void DS overview',
@@ -185,7 +196,6 @@ export function createVoidMcpServer(options: VoidMcpOptions = {}): McpServer {
   }, async ({ query, kind, limit }) => {
     const hits = search(query, kind as Kind | undefined, limit ?? 8);
     if (!hits.length) {
-      if (missLog) try { appendFileSync(missLog, JSON.stringify({ ts: new Date().toISOString(), tool: 'void_search', query, kind: kind ?? null }) + '\n'); } catch { /* logging never fails a call */ }
       return reply(`No match for "${query}"${kind ? ` in ${kind}s` : ''}. Try simpler words, another kind, or void_overview. If Void DS has nothing for this, say so rather than inventing a component.`);
     }
     const next = (k: string) => k === 'component' ? 'void_component' : k === 'pattern' ? 'void_pattern' : k === 'rule' ? 'void_rules' : k === 'token' ? 'void_tokens' : 'void://docs';
@@ -315,9 +325,10 @@ export function createVoidMcpServer(options: VoidMcpOptions = {}): McpServer {
     annotations: ro,
   }, async ({ from, to }) => {
     const target = to ?? VERSION;
-    const steps = DATA.migrations.filter((m) => m.from >= from && m.to <= target);
+    let steps: typeof DATA.migrations;
+    try { steps = migrationsBetween(DATA.migrations, from, target); } catch (e) { return fail(`void_migrate: ${(e as Error).message}. Pass versions like "0.1.0".`); }
     if (!steps.length) return reply(`No breaking changes between ${from} and ${target}: update the @void-ds/* packages together to the same version. (Void DS ${VERSION} has not shipped a breaking release yet.)`);
-    return reply(steps.map((m) => [`## ${m.from} → ${m.to}`, ...m.steps.map((s, i) => `${i + 1}. ${s}`), ...m.codemods.map((c) => `- \`${c}\``), ...Object.entries(m.renamed).map(([a, b]) => `- \`${a}\` → \`${b}\``)].join('\n')).join('\n\n'));
+    return reply(steps.map((m) => [`## ${m.from} → ${m.to}`, ...(m.summary ? [m.summary] : []), ...m.steps.map((s, i) => `${i + 1}. ${s}`), ...m.codemods.map((c) => `- \`${c}\``), ...Object.entries(m.renamed).map(([a, b]) => `- \`${a}\` → \`${b}\``)].join('\n')).join('\n\n'));
   });
 
   // ── resources ─────────────────────────────────────────────────────────────

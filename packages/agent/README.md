@@ -8,6 +8,11 @@ void-ds check --changed           # only lines changed since git HEAD
 void-ds check --format json|sarif # for agents / GitHub code scanning
 void-ds check --fix               # apply safe autofixes
 void-ds check --hook              # post-edit hook (reads the hook payload on stdin)
+void-ds init [--log]              # agent setup: steering, MCP, skills (--log: turn on the agent log)
+void-ds report                    # summarise .void-ds/agent-log.jsonl: knowledge gaps, rules broken, confusing APIs
+void-ds drift                     # versions, breaking releases, agent setup and violations (exit 1 if drifted)
+void-ds migrate [--apply]         # upgrade steps + codemod for renamed components and props
+void-ds mcp [--log]               # the Void DS MCP server
 ```
 
 Exit codes: `0` clean or warnings only, `1` errors, `2` hook findings (fed back to the agent).

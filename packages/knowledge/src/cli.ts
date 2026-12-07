@@ -5,6 +5,7 @@
 //   bun src/cli.ts design [--check] render DESIGN.md + README.agent.md slices (moved from scripts/docs-design.ts)
 //
 // Needs `bun run build` first (reads packages/react/dist and imports @void-ds/react).
+import { MIGRATIONS, validateMigrations } from './migrations';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadContent, loadDecisions, loadPatterns } from './load';
@@ -37,7 +38,8 @@ async function gather() {
 
 async function check(): Promise<Awaited<ReturnType<typeof gather>>> {
   const g = await gather();
-  const errors = validateKnowledge(g.inputs);
+  const props = new Map(g.inputs.components.map((c) => [c.name, new Set(Object.keys((c as { props?: Record<string, unknown> }).props ?? {}))]));
+  const errors = [...validateKnowledge(g.inputs), ...validateMigrations(MIGRATIONS, g.inputs.exports, props)];
   if (errors.length) {
     console.error(`✗ knowledge (${errors.length})\n  ${errors.join('\n  ')}`);
     process.exit(1);
@@ -61,6 +63,7 @@ async function build() {
     generatedFrom: ['packages/knowledge', 'packages/react/src/components/*/*.meta.ts'],
     rules: k.rules, patterns: k.patterns.map(strip), decisions: k.decisions.map(strip), content: k.content.map(strip),
     components,
+    migrations: MIGRATIONS,
     gaps: k.patterns.flatMap((p) => p.gaps.map((g) => ({ pattern: p.id, gap: g }))),
   };
   await mkdir(join(pkg, 'dist/schemas'), { recursive: true });

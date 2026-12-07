@@ -35,7 +35,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | A3 Delivery | ✅ `void-ds init` (Claude Code, Codex, Cursor; `--check`, `--hooks`), 6 skills in `packages/agent/skills` + Claude Code plugin, T0 steering block, Google-spec DESIGN.md (+ per brand, linted), docs `llms.txt` / `.md` pages; budgets in `bun run check`. |
 | A1 Eval harness | ✅ Harness built: `evals/` (`bun run eval`), 40 tasks with references, 6 conditions, Claude Code + Codex adapters, deterministic scoring, `selftest`. **No live runs yet:** the v0 baseline needs the requester's OK (`--live` spends tokens). |
 | A5 Verification | ✅ `void_preview` (headless local Chrome, hand-rolled CDP, axe + untokened colours + screenshot per brand × mode, `ui://void-ds/preview` MCP App), verify loop in `void-ds-build` + steering, Storybook MCP (`/mcp` on `storybook dev`), eval render metric + strict clean. Fixed: page-background guidance, NavLinkCount contrast (gate now 24 pairs). Cursor eval adapter deferred. |
-| A6 Generative UI | ✅ `@void-ds/prev`: 10 fragments for `@bundt/prev` 0.3 (Zod-defaulted props, parsed data, Void shell states), `VoidFrame` layout map + `frame.css`, frame theme (`voidFragments({ brand, mode, css })`, `renderVoidFrame`), `fragments.json` in `void://catalog`, `void_preview({ prev })`. Upstream proposals in `packages/prev/UPSTREAM.md`. Next: A7. |
+| A6 Generative UI | ✅ `@void-ds/prev`: 10 fragments for `@bundt/prev` 0.3 (Zod-defaulted props, parsed data, Void shell states), `VoidFrame` layout map + `frame.css`, frame theme (`voidFragments({ brand, mode, css })`, `renderVoidFrame`), `fragments.json` in `void://catalog`, `void_preview({ prev })`. Upstream proposals in `packages/prev/UPSTREAM.md`. |
+| A7 Learning loop | ✅ Tooling: opt-in agent log (`void-ds mcp --log`, `init --log`), `void-ds report` (gaps, rules to promote, confusing APIs), migrations in knowledge + `void-ds migrate` codemod, `void-ds drift`, `eval curate` (held-out excluded), `eval gate` (in `release.yml`, `--allow-missing` until a baseline), agents `void-migrator` / `void-drift-scout` / `void-curator`. **Exit cycle needs live eval runs (owner's OK).** |
 | 6 Agent layer + release | ✅ DESIGN.md (generated), skills/agents, check:manifest, release dry-run + workflow. Gate 2 (real publish) is the requester's. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
@@ -94,6 +95,9 @@ node packages/mcp/dist/cli.js --repo .                 # MCP server in contribut
 node packages/agent/dist/cli.js init --dry-run         # what void-ds init would write in an app
 bun run eval --condition t0 --agent claude             # eval dry run (prints commands); --live runs agents, needs the requester's OK
 bun run eval selftest                                  # every eval reference scores clean (strict, in Chrome)
+bun run eval gate baseline release                     # release gate: fail on any eval regression
+bun run eval curate <labels> --agent-report r.json     # curator brief (held-out excluded)
+node packages/agent/dist/cli.js report|drift|migrate   # the learning loop in a consumer app
 bun run --cwd apps/storybook dev                       # Storybook at :6006, its MCP server at :6006/mcp
 bun run docs:design            # regenerate DESIGN.md / README.agent.md (CI runs --check)
 bun run docs:dev               # docs site at http://localhost:4321 (rebuilds on change)

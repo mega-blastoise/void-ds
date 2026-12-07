@@ -124,6 +124,7 @@ export interface Data {
   migrations: {
     from: string;
     to: string;
+    summary?: string;
     steps: string[];
     codemods: string[];
     renamed: Record<string, string>;

@@ -21,6 +21,12 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run build && bun run check && bun run test
       - run: bun run release:dry-run
+      # Release eval gate (SPEC-AGENTIC A7): the candidate run set must not
+      # regress against the baseline. Runs are recorded locally with the
+      # owner's OK (`bun run eval --live --label release`) and committed under
+      # evals/results/. Until a baseline exists --allow-missing lets releases
+      # through with a notice; remove it once evals/results/baseline is in.
+      - run: bun run eval gate baseline release --allow-missing
       - uses: changesets/action@v1
         with:
           version: bun run version-packages

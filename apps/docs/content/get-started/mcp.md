@@ -57,6 +57,8 @@ Inside the Void DS repo, `void-ds-mcp --repo` adds tools for changing the system
 - `void_gate` runs a repo gate (contrast, refs, manifest, design, docs or void) and returns its failures.
 - `void_story_states` lists the declared states that no story shows.
 
-## Search misses
+## Agent log
 
-Set `VOID_DS_MCP_LOG=/path/to/misses.jsonl` to record searches that found nothing. Nothing is sent anywhere; the file is for you, and for proposing what Void DS should add next.
+Start the server with `--log` (or run `void-ds init --log`, which adds it to your MCP config) and it appends one line per tool call to `.void-ds/agent-log.jsonl`: search queries and whether they found a good answer, the components looked up, the rules `void_validate` reported, and preview outcomes. It never records your code, only names and counts. Nothing is sent anywhere. `void-ds report` turns it into a list of what to fix; see [Keeping agents on track](/get-started/learning-loop/).
+
+`VOID_DS_AGENT_LOG=/path/to/log.jsonl` does the same without the flag. The older `VOID_DS_MCP_LOG` still works.
