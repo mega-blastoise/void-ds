@@ -250,6 +250,7 @@ const out = {
   components,
   rules: (knowledge.rules as any[]).filter((r) => !r.deprecated),
   patterns,
+  fragments: (JSON.parse(await Bun.file(join(root, "../prev/dist/fragments.json")).text()) as { fragments: unknown[] }).fragments,
   decisions: knowledge.decisions,
   content: knowledge.content,
   gaps: knowledge.gaps,

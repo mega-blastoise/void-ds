@@ -1,7 +1,9 @@
 // The browser runtime void_preview pages load (bundled at build time into
-// dist/preview/runtime.js): React, ReactDOM and @void-ds/react, plus the
+// dist/preview/runtime.js): React, ReactDOM, @void-ds/react and the
+// @void-ds/prev fragment pack (prev compositions), plus the
 // @void-ds/elements custom elements for HTML previews. Agent code imports
 // these through tiny shim modules (see build.ts) mapped by an import map.
+import * as VoidPrev from '@void-ds/prev';
 import * as Void from '@void-ds/react';
 import '@void-ds/elements';
 import * as React from 'react';
@@ -15,4 +17,5 @@ import * as JSXRuntime from 'react/jsx-runtime';
   'react-dom': ReactDOM,
   'react-dom/client': ReactDOMClient,
   '@void-ds/react': Void,
+  '@void-ds/prev': VoidPrev,
 };

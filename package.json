@@ -29,7 +29,7 @@
     "docs:dev": "bun run --cwd apps/docs dev",
     "release:dry-run": "bun scripts/release-dry-run.ts",
     "knowledge": "bun packages/knowledge/src/cli.ts",
-    "check:void": "node packages/agent/dist/cli.js check apps/docs/src && node packages/agent/dist/cli.js check --assume-void apps/storybook/.storybook/preview.tsx packages/react/stories packages/react/src/components/*/*.stories.tsx",
+    "check:void": "node packages/agent/dist/cli.js check apps/docs/src && node packages/agent/dist/cli.js check packages/prev/src/fragments && node packages/agent/dist/cli.js check --assume-void apps/storybook/.storybook/preview.tsx packages/react/stories packages/react/src/components/*/*.stories.tsx",
     "eval": "bun evals/src/cli.ts"
   },
   "devDependencies": {

@@ -98,6 +98,8 @@ export interface Data {
   components: Component[];
   rules: Rule[];
   patterns: Pattern[];
+  /** @void-ds/prev fragment catalog (packages/prev/dist/fragments.json). */
+  fragments: PrevFragment[];
   decisions: {
     id: string;
     slug: string;
@@ -126,6 +128,19 @@ export interface Data {
     codemods: string[];
     renamed: Record<string, string>;
   }[];
+}
+
+export interface PrevFragment {
+  id: string;
+  name: string;
+  description: string;
+  tags: string[];
+  pattern: string | null;
+  props: Record<string, unknown>;
+  data: Record<string, { source: string; required: boolean; schema: Record<string, unknown> }>;
+  interactions: Record<string, Record<string, unknown>>;
+  layoutHints: Record<string, unknown> | null;
+  example: { props?: Record<string, unknown>; data: Record<string, unknown> };
 }
 
 export const DATA = raw as unknown as Data;

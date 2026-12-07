@@ -1,6 +1,6 @@
 # Void DS: agentic design system spec
 
-**Status:** v0.2, **Gate A approved 2026-11-30**. A0–A5 are built (see the "As built" notes). The A1 baseline and the A4/A5 eval margins wait on live runs.
+**Status:** v0.2, **Gate A approved 2026-11-30**. A0–A6 are built (see the "As built" notes). The A1 baseline and the A4/A5 eval margins wait on live runs.
 **Builds on:** `SPEC.md` (v0, phases 0–6 shipped). Where this document conflicts with `SPEC.md` §9 (agent layer), this document wins once it is approved.
 
 ---
@@ -464,7 +464,7 @@ These close the loop for the `void-implementor` and `void-reviewer` agents. We a
   - `void_contrast` composites in 8-bit sRGB over the brand's `surface-0`, the same as the tokens gate. A test checks it against `contrast.json`.
   - `void_validate` runs `@void-ds/lint` with `assumeVoid` (snippets often have no imports). HTML is checked through its `<style>` blocks and `style=""` attributes.
   - `void_migrate` reports that there are no breaking releases yet; `data.migrations` is the place to add them.
-- **Resources:** §6.2, plus `void://docs/{path}`. `void://catalog` lists components and patterns now; the `@void-ds/prev` fragments join it in A6.
+- **Resources:** §6.2, plus `void://docs/{path}`. `void://catalog` lists components, patterns and (from A6) the `@void-ds/prev` fragments.
 - **Prompts:** `build-screen`, `review-diff` and `new-brand`.
 - **Contributor mode** (`--repo`):
   - `void_impact` follows the shared `--void-tone-*` slots, so a tone token change reaches every component that takes a tone.
@@ -536,7 +536,6 @@ Checking a second brand and mode catches hard-coded values that happen to look r
 
 **Not done:**
 - **Cursor eval adapter.** The CLI isn't installed here, and its docs URL currently redirects to another vendor's CLI, so the flags couldn't be verified.
-- **`@bundt/prev` compositions in `void_preview`.** That's A6.
 - **Axe inside opened overlays.**
 - **The exit metric** ("first-pass clean improves vs A4") needs live eval runs.
 
@@ -574,6 +573,27 @@ That is the catalog-constrained pattern A2UI and json-render describe, but with 
 
   Until those land, `@void-ds/prev` wraps fragments and overrides the CSS from outside.
 - A2UI and json-render adapters are **deferred**. If needed later, both can be generated from the same catalog (`catalog.json` from metas v2), with prev as the reference runtime.
+
+#### 7.2.1 As built (A6)
+
+Built against the published `@bundt/prev@0.3.0` (not `^0.1`: 0.2 added the `./server` building blocks this relies on). Package: `packages/prev`.
+
+- **No runtime import of prev.** Both prev entry points import `bun:sqlite`, so they fail under Node. `defineFragment` is an identity function, so `voidFragment()` builds prev-shaped definitions structurally and `@bundt/prev` is an optional, types-only peer. The pack therefore loads under Node (the MCP server) and in the browser (the preview runtime).
+- **Fragment pack (10):** `void-data-table`, `void-stat-group`, `void-detail-card`, `void-record-form`, `void-list`, `void-activity-feed`, `void-alert-banner`, `void-empty-state`, `void-tabs-panel`, `void-article`.
+  - `voidFragment()` parses props with the fragment's Zod schema (every field defaulted: prev passes `{}` for intent compositions and never validates props) and each data key with its own schema. Missing data → `FragmentEmpty` naming the key; bad data or props → `FragmentError` naming the field.
+  - Interactions are prev click attributes (`data-prev-interaction` / `data-prev-payload`): prev frames aren't hydrated.
+  - Descriptions = the fragment's summary + its pattern's `intent` (snapshotted from `packages/knowledge/patterns` at build).
+  - Fragment source passes `void-ds check` (added to `bun run check:void`): Void components only, plus inline flex for the text column of list rows (as the pattern demos do).
+- **Layout map:** `VoidFrame` keeps prev's DOM contract (`#prev-workspace`, `data-prev-fragment`) and places cells with `--void-frame-area` / `--void-frame-cols` read by `frame.css` (sys space tokens, content-height rows, one column under a 48rem container). `previewFrame()` mirrors prev's layout solver for previews; real frames use prev's positions.
+- **Frame theme:** `voidFragments({ brand, mode, css })` wraps each fragment in a `ThemeScope` and hoists Void CSS (React 19 `<style precedence>`), which works inside prev's stock `createPrevServer`. `renderVoidFrame()` (in `@void-ds/prev/server`) renders a whole Void frame document with the theme on `<html>` for servers assembled from `@bundt/prev/server`.
+- **Shell:** `FragmentSkeleton`, `FragmentEmpty`, `FragmentError`, `FrameLoading`. The chat panel is deferred (prev 0.2 removed `ChatConfig` from its exports).
+- **Catalog:** `dist/fragments.json` (JSON Schemas via `z.toJSONSchema`, plus an example per fragment), served in `void://catalog` → `fragments`.
+- **`void_preview`:** takes `prev` (a composition with literal data) instead of `code`; the preview runtime bundles the pack as `@void-ds/prev`.
+- **Exit criteria:**
+  - Every fragment renders axe-clean with no untokened colours in all 6 brand × mode themes (MCP preview test, real Chrome). ✅
+  - `compose_frame` from an intent, through prev's own MCP handler, picks Void fragments, binds data, and `renderVoidFrame` produces a frame with no inline colours. ✅
+  - "prev's own tests still pass against the pack": interpreted as prev's real registry, composition engine, intent resolver, MCP handler and stock `renderFrame` all accepting and rendering the pack (integration tests). prev's internal unit suite wasn't run: it tests prev's own fixtures, not packs.
+- **Upstream proposals** (`packages/prev/UPSTREAM.md`, for the bundt maintainer): the four above, plus lazy `bun:sqlite` imports, Zod 4 internals in the intent resolver (verified: sources whose params are all optional never bind), form values in interaction payloads, and re-exposing the chat config.
 
 ---
 

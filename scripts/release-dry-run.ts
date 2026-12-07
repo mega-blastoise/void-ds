@@ -10,13 +10,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const PUBLIC = ['tokens', 'css', 'react', 'elements', 'lint', 'mcp', 'agent'];
+const PUBLIC = ['tokens', 'css', 'react', 'elements', 'lint', 'mcp', 'agent', 'prev'];
 const ATTW_SKIP: Record<string, string[]> = {
   tokens: ['./css', './css/all', './css/brands/signal', './iife', './json', './manifest', './theme-script'],
   css: ['.', './reset.css', './base.css', './components/button.css', './src/index.css'],
   react: ['./manifest', './manifest.schema.json', './agent/SKILL.md'],
   elements: ['./manifest'],
   lint: ['./stylelint'],
+  prev: ['./frame.css', './fragments.json'],
 };
 let failed = 0;
 for (const name of PUBLIC) {

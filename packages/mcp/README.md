@@ -21,9 +21,10 @@ import { renderPage, pageFor, THEMES, SYS_COLOR_ROLES } from '@void-ds/mcp/previ
 
 ```
 
+- **prev frames:** `void_preview` also takes `prev`, a [`@void-ds/prev`](../prev) composition with literal data, and renders it as a Void frame.
 - **Previews need Chrome** (or Chromium/Edge) on the machine; `VOID_DS_CHROME` points at it. Nothing is downloaded, and previewed code gets no network.
 - **Read-only:** no tool writes files. `void_gate` (contributor mode only) runs the repo's gates, which may rebuild `dist/`.
-- **Offline:** the knowledge, and the React + Void runtime previews load, are bundled at build time from tokens, the component manifest, `@void-ds/knowledge`, the docs and `DESIGN.md`.
+- **Offline:** the knowledge, and the React + Void (+ `@void-ds/prev`) runtime previews load, are bundled at build time from tokens, the component manifest, `@void-ds/knowledge`, the docs and `DESIGN.md`.
 - **Budget:** each answer is capped at about 4k tokens, with a `cursor` for more.
 - **Local only:** `--http` binds loopback addresses only and checks `Host` and `Origin` headers.
 
