@@ -1,0 +1,32 @@
+{
+  "name": "@void-ds/evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Void DS agent eval harness (SPEC-AGENTIC §8.1, phase A1): tasks with reference solutions, fixture apps, delivery conditions, Claude Code and Codex adapters, and deterministic scoring.",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "21.0.4",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@void-ds/agent": "workspace:*",
+    "@void-ds/css": "workspace:*",
+    "@void-ds/elements": "workspace:*",
+    "@void-ds/knowledge": "workspace:*",
+    "@void-ds/lint": "workspace:*",
+    "@void-ds/mcp": "workspace:*",
+    "@void-ds/react": "workspace:*",
+    "@void-ds/tokens": "workspace:*",
+    "@void-ds/tsconfig": "workspace:*",
+    "axe-core": "4.14.1",
+    "happy-dom": "21.0.4",
+    "oxc-parser": "0.161.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  }
+}

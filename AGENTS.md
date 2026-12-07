@@ -32,7 +32,8 @@ There are three first-party brands, **Signal** (the default), **Neon** and **Edi
 | A2 Enforcement | ✅ `@void-ds/lint` (eslint-plugin-void, app Stylelint config, check engine on oxc), `@void-ds/agent` (`void-ds check`, `--hook`), `<VoidAudit />`. Rules v2 now 25 (`KNOWN_TOKENS`, `MANIFEST_PROPS`). |
 | A4 MCP | ✅ `@void-ds/mcp` (hand-rolled JSON-RPC 2.0, no SDK; stdio + loopback HTTP): 10 read-only tools, `void://` resources, 3 prompts, `--repo` contributor tools; `void-ds mcp` alias. Eval margin pending the micro-baseline. |
 | Gap components | ✅ Table, EmptyState, Skeleton, AppShell, UnstyledButton; Nav font/height vars. The four gap patterns use them and list no gaps. |
-| A3 Delivery | ✅ `void-ds init` (Claude Code, Codex, Cursor; `--check`, `--hooks`), 6 skills in `packages/agent/skills` + Claude Code plugin, T0 steering block, Google-spec DESIGN.md (+ per brand, linted), docs `llms.txt` / `.md` pages; budgets in `bun run check`. Next: A1 harness without runs, then A5. |
+| A3 Delivery | ✅ `void-ds init` (Claude Code, Codex, Cursor; `--check`, `--hooks`), 6 skills in `packages/agent/skills` + Claude Code plugin, T0 steering block, Google-spec DESIGN.md (+ per brand, linted), docs `llms.txt` / `.md` pages; budgets in `bun run check`. |
+| A1 Eval harness | ✅ Harness built: `evals/` (`bun run eval`), 40 tasks with references, 6 conditions, Claude Code + Codex adapters, deterministic scoring, `selftest`. **No live runs yet:** the v0 baseline needs the requester's OK (`--live` spends tokens). Next: A5. |
 | 6 Agent layer + release | ✅ DESIGN.md (generated), skills/agents, check:manifest, release dry-run + workflow. Gate 2 (real publish) is the requester's. |
 
 Component CSS lives in `packages/css/src/components/*.css`. The stickersheet pages load `packages/css/dist/void.css`, so run `bun run build` before opening them.
@@ -89,6 +90,8 @@ bun run check:void             # void-ds check on apps/docs and every story (par
 node packages/agent/dist/cli.js check <path> [--fix]   # lint any app code against the rules
 node packages/mcp/dist/cli.js --repo .                 # MCP server in contributor mode (stdio)
 node packages/agent/dist/cli.js init --dry-run         # what void-ds init would write in an app
+bun run eval --condition t0 --agent claude             # eval dry run (prints commands); --live runs agents, needs the requester's OK
+bun run eval selftest                                  # every eval reference scores clean
 bun run docs:design            # regenerate DESIGN.md / README.agent.md (CI runs --check)
 bun run docs:dev               # docs site at http://localhost:4321 (rebuilds on change)
 bun run release:dry-run        # pack + validate every public package

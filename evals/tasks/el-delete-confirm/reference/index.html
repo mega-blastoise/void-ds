@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project settings · Acme</title>
+    <link rel="stylesheet" href="/node_modules/@void-ds/css/dist/void.css">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="void-container" data-size="sm">
+      <void-button variant="soft" tone="danger" id="delete">Delete project</void-button>
+      <dialog class="void-dialog" id="confirm" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+        <div class="void-dialog__header">
+          <div class="void-dialog__heading">
+            <h2 class="void-dialog__title" id="confirm-title">Delete “Northwind”?</h2>
+            <p class="void-dialog__description" id="confirm-description">Its pages and history are removed for everyone. This can’t be undone.</p>
+          </div>
+        </div>
+        <form method="dialog" class="void-dialog__footer" data-variant="bar">
+          <void-button variant="secondary" type="submit" value="cancel">Keep project</void-button>
+          <void-button variant="danger" type="submit" value="delete">Delete project</void-button>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>

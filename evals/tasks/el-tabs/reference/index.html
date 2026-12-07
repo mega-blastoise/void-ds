@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Northwind · Acme</title>
+    <link rel="stylesheet" href="/node_modules/@void-ds/css/dist/void.css">
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="void-container" data-size="md">
+      <h1 class="void-heading" data-size="3">Northwind</h1>
+      <void-tabs value="overview">
+        <void-tab value="overview">Overview</void-tab>
+        <void-tab value="activity">Activity</void-tab>
+        <void-tab value="settings">Settings</void-tab>
+        <void-tab-panel value="overview"><p class="void-text" data-size="sm">42 pages, last published today.</p></void-tab-panel>
+        <void-tab-panel value="activity"><p class="void-text" data-size="sm">Ada published “Pricing” 2 minutes ago.</p></void-tab-panel>
+        <void-tab-panel value="settings"><p class="void-text" data-size="sm">Visibility, domains and integrations.</p></void-tab-panel>
+      </void-tabs>
+    </main>
+  </body>
+</html>
