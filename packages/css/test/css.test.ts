@@ -40,6 +40,13 @@ describe('@void-ds/css bundle', () => {
     for (const prelude of top) expect(prelude).toMatch(/^(@layer void\.|@property --_void-)/);
   });
 
+  test('base paints the outermost themed element and every mode scope, at zero specificity', () => {
+    expect(full).toContain(':where([data-void-brand]):not(:where([data-void-brand], [data-void-mode]) *)');
+    expect(full).toMatch(/:where\(\[data-void-mode\]\)\s*\{\s*background-color: var\(--void-sys-color-surface-0\)/);
+    // The toast viewport carries data-void-mode but is a transparent region over the page.
+    expect(full).toMatch(/\.void-toast-viewport \{\s*background: none;/);
+  });
+
   test('granular component files carry the shared rules first', async () => {
     for (const n of names) {
       const css = await dist(`components/${n}.css`).text();

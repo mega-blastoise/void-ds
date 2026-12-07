@@ -15,15 +15,18 @@ A theme is two data attributes. Put them on `<html>`, or on any element to theme
 
 Leave `data-void-mode` off and the mode follows the operating system. Every colour role is a `light-dark()` pair, so there's a single stylesheet for both modes.
 
-## Paint the page
+## The page background
 
-Void DS sets text colour and fonts on a themed element, and every surface component (Card, Dialog, Menu) paints its own background. The page background is yours. Set it once, in unlayered CSS:
+`@void-ds/css` paints the page for you. The outermost themed element (usually `<html>`) gets `background-color: var(--void-sys-color-surface-0)`, which fills the whole window, along with the theme's text colour and font. So does every element that sets `data-void-mode`, such as a `ThemeScope` with a `mode`: a dark region inside a light page brings its own surface, and its text keeps its contrast. A brand-only `ThemeScope` stays transparent and shows whatever surface it sits on.
+
+These rules have zero specificity and sit in the `void.base` layer, so any background you set wins:
 
 ```css
-body { background: var(--void-sys-color-surface-0); }
+body { background: url(/hero.jpg) center / cover; }  /* yours wins */
+html { background: none; }                           /* opt out */
 ```
 
-Without it, text that sits directly on the page keeps the browser's white canvas behind it, and in dark mode light text on white fails contrast. A `ThemeScope` region with a different mode from the page needs the same treatment: give it `background: var(--void-sys-color-surface-0)`.
+If you opt out, paint something behind your text yourself: in dark mode, light text on the browser's white canvas fails contrast.
 
 ## In React
 
