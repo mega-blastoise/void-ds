@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { componentNames } from '../src/api';
 import { loadSite } from '../src/content';
 import { demos } from '../src/demos';
-import { build } from '../build';
+import { build, rebase } from '../build';
 
 const site = loadSite(new URL('../content', import.meta.url).pathname);
 const fences = (lang: string) =>
@@ -53,5 +53,17 @@ describe('agent projections (SPEC-AGENTIC §4.4)', () => {
     expect(button).toContain('```tsx');
     expect(button).toContain('| `variant` |');
     expect(dist('/llms-full.txt')).toContain('# Button');
+  });
+});
+
+describe('hosting under a sub-path (GitHub Pages)', () => {
+  test('rebase prefixes root-absolute href/src only', () => {
+    const html = '<a href="/components/">x</a><script src="/assets/c.js"></script><a href="https://x.dev/">y</a><a href="#top">z</a><img src="//cdn/x.png">';
+    expect(rebase(html, '/void-ds/')).toBe('<a href="/void-ds/components/">x</a><script src="/void-ds/assets/c.js"></script><a href="https://x.dev/">y</a><a href="#top">z</a><img src="//cdn/x.png">');
+    expect(rebase(html, '/')).toBe(html);
+  });
+  test('JSON Schemas are published so their $id URLs resolve', () => {
+    for (const f of ['void.manifest.schema.json', 'knowledge.schema.json'])
+      expect(JSON.parse(readFileSync(new URL(`../dist/schemas/${f}`, import.meta.url), 'utf8')).$id).toBe(`https://mega-blastoise.github.io/void-ds/schemas/${f}`);
   });
 });

@@ -8,7 +8,7 @@ import {
 } from '../data';
 
 const { createPlugin, utils: { report, ruleMessages } } = stylelint;
-const DOCS = 'https://void-ds.dev/get-started/rules/#rule-';
+const DOCS = 'https://mega-blastoise.github.io/void-ds/get-started/rules/#rule-';
 
 function plugin(name: string, id: string, check: (decl: import('postcss').Declaration, emit: (message: string, fix?: () => void, word?: string) => void) => void, fixable = false) {
   const ruleName = `void/${name}`;

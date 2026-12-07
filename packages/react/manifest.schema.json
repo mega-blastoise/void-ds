@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://void-ds.dev/schemas/void.manifest.schema.json",
+  "$id": "https://mega-blastoise.github.io/void-ds/schemas/void.manifest.schema.json",
   "title": "Void DS component manifest",
   "type": "object",
   "required": [

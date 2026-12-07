@@ -29,4 +29,4 @@ import { renderPage, pageFor, THEMES, SYS_COLOR_ROLES } from '@void-ds/mcp/previ
 - **Budget:** each answer is capped at about 4k tokens, with a `cursor` for more.
 - **Local only:** `--http` binds loopback addresses only and checks `Host` and `Origin` headers.
 
-Tools, resources and prompts: see the [MCP server docs](https://void-ds.dev/get-started/mcp/) and SPEC-AGENTIC §6.
+Tools, resources and prompts: see the [MCP server docs](https://mega-blastoise.github.io/void-ds/get-started/mcp/) and SPEC-AGENTIC §6.

@@ -4,6 +4,15 @@
   "private": true,
   "description": "Void DS design tokens (W3C DTCG) built with Style Dictionary: layered CSS variables for every brand × mode, typed JS, JSON, an agent manifest and a pre-paint theme script.",
   "license": "MIT",
+  "homepage": "https://mega-blastoise.github.io/void-ds/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mega-blastoise/void-ds.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/mega-blastoise/void-ds/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=20.19",
@@ -18,7 +27,8 @@
     "src/brands",
     "src/global",
     "src/theme-script.js",
-    "README.agent.md"
+    "README.agent.md",
+    "LICENSE"
   ],
   "exports": {
     ".": {

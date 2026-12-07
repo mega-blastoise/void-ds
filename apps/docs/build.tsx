@@ -21,6 +21,18 @@ import { indexSite } from './src/xref';
 const here = (p: string) => new URL(p, import.meta.url).pathname;
 const OUT = here('dist');
 
+// Where the site is served. Pages are written with root-absolute links; for a
+// sub-path host (GitHub Pages: /void-ds/) set DOCS_BASE and every root-absolute
+// href/src is prefixed at write time. DOCS_ORIGIN makes llms.txt links absolute.
+const BASE = (process.env.DOCS_BASE ?? '/').replace(/\/?$/, '/');
+const ORIGIN = (process.env.DOCS_ORIGIN ?? '').replace(/\/$/, '');
+
+/** Prefix root-absolute href/src attributes with the base path. */
+export function rebase(html: string, base = BASE): string {
+  if (base === '/') return html;
+  return html.replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${base}`);
+}
+
 async function bundleClient(): Promise<string> {
   const r = await Bun.build({
     entrypoints: [here('src/client.tsx')],
@@ -81,13 +93,16 @@ export async function build(): Promise<{ pages: number; ms: number }> {
   const broken = checkLinks(site, html);
   if (broken.length) throw new Error(`broken links:\n  ${broken.join('\n  ')}`);
 
-  for (const [url, doc] of html) await Bun.write(join(OUT, url, 'index.html'), doc);
+  for (const [url, doc] of html) await Bun.write(join(OUT, url, 'index.html'), rebase(doc));
   // Markdown projections for agents (SPEC-AGENTIC §4.4)
   for (const page of site.pages) await Bun.write(join(OUT, mdPath(page.url)), pageMarkdown(page));
-  await Bun.write(join(OUT, 'llms.txt'), llmsTxt(site));
+  await Bun.write(join(OUT, 'llms.txt'), llmsTxt(site, ORIGIN ? ORIGIN + BASE.slice(0, -1) : BASE.slice(0, -1)));
+  // JSON Schemas, so their $id URLs resolve.
+  await cp(Bun.resolveSync('@void-ds/react/manifest.schema.json', here('.')), join(OUT, 'schemas/void.manifest.schema.json'));
+  await cp(here('../../packages/knowledge/schemas/knowledge.schema.json'), join(OUT, 'schemas/knowledge.schema.json'));
   await Bun.write(join(OUT, 'llms-full.txt'), llmsFullTxt(site));
   const notFound: Page = { ...site.home, url: '/404/', slug: '404', section: null, layout: 'page', title: 'Page not found', description: 'That page isn’t in the catalogue.', body: '[Back to the introduction](/)\n', headings: [], meta: {} };
-  await Bun.write(join(OUT, '404.html'), renderPage(site, notFound, assets));
+  await Bun.write(join(OUT, '404.html'), rebase(renderPage(site, notFound, assets)));
   return { pages: html.size, ms: Math.round(performance.now() - t0) };
 }
 

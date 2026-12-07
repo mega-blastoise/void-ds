@@ -13,7 +13,7 @@ import {
   stringsIn, styleOwner, valuesOf, voidNames, walk,
 } from './ast';
 
-const DOCS = 'https://void-ds.dev/get-started/rules/#rule-';
+const DOCS = 'https://mega-blastoise.github.io/void-ds/get-started/rules/#rule-';
 function rule(id: string, description: string, create: VoidRule['create'], fixable = false): VoidRule {
   if (!RULES[id]) throw new Error(`unknown rules v2 id ${id}`);
   return {

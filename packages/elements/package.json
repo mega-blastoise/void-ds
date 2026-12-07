@@ -2,13 +2,14 @@
   "name": "@void-ds/elements",
   "version": "0.0.0",
   "private": true,
-  "description": "Void DS light-DOM custom elements: <void-button>, <void-tabs>, <void-switch>\u2026 styled by @void-ds/css, no framework.",
+  "description": "Void DS light-DOM custom elements: <void-button>, <void-tabs>, <void-switch>… styled by @void-ds/css, no framework.",
   "type": "module",
   "files": [
     "dist",
     "custom-elements.json",
     "README.md",
-    "README.agent.md"
+    "README.agent.md",
+    "LICENSE"
   ],
   "devDependencies": {
     "@happy-dom/global-registrator": "21.0.4",
@@ -28,6 +29,15 @@
     "typescript": "7.0.2"
   },
   "license": "MIT",
+  "homepage": "https://mega-blastoise.github.io/void-ds/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mega-blastoise/void-ds.git",
+    "directory": "packages/elements"
+  },
+  "bugs": {
+    "url": "https://github.com/mega-blastoise/void-ds/issues"
+  },
   "engines": {
     "node": ">=20.19",
     "bun": ">=1.3.14"
