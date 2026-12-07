@@ -26,7 +26,7 @@ describe('void_preview: wiring (no browser)', () => {
     const { tools } = await client.request('tools/list') as { tools: { name: string; _meta?: { ui?: { resourceUri?: string } }; inputSchema: { properties: Record<string, unknown> } }[] };
     const tool = tools.find((t) => t.name === 'void_preview')!;
     expect(tool._meta?.ui?.resourceUri).toBe(PREVIEW_APP_URI);
-    expect(Object.keys(tool.inputSchema.properties)).toEqual(['code', 'lang', 'brand', 'mode', 'compare', 'viewport', 'screenshot']);
+    expect(Object.keys(tool.inputSchema.properties)).toEqual(['code', 'prev', 'lang', 'brand', 'mode', 'compare', 'viewport', 'screenshot']);
     const r = await client.readResource({ uri: PREVIEW_APP_URI }) as unknown as { contents: { mimeType: string; text: string }[] };
     expect(r.contents[0]!.mimeType).toBe(MCP_APP_MIME);
     expect(r.contents[0]!.text).toBe(PREVIEW_APP_HTML);
@@ -142,6 +142,37 @@ export default function Plain() {
     expect(s.errors).toEqual([]);
     for (const t of s.themes) expect(t.axe, `${t.brand} ${t.mode}`).toEqual([]);
     expect(s.clean).toBe(true);
+  });
+
+  test('every @void-ds/prev fragment renders axe-clean with no untokened colours in all 6 themes (A6 exit)', async () => {
+    const { DATA } = await import('../src/data');
+    expect(DATA.fragments).toHaveLength(10);
+    // One fragment per frame, so each is checked on its own surface in every theme.
+    for (const f of DATA.fragments) {
+      const r = await preview({ prev: { fragments: [{ fragmentId: f.id, props: f.example.props, data: f.example.data }] }, compare: 'all', screenshot: false });
+      expect(r.isError, `${f.id}: ${r.content[0]!.text}`).toBeFalsy();
+      const s = r.structuredContent!;
+      expect(s.errors, f.id).toEqual([]);
+      expect(s.themes).toHaveLength(6);
+      for (const t of s.themes) {
+        expect(t.axe, `${f.id} ${t.brand} ${t.mode}`).toEqual([]);
+        expect(t.untokened, `${f.id} ${t.brand} ${t.mode}`).toEqual([]);
+      }
+    }
+  });
+
+  test('a prev composition renders as one Void frame; unknown fragments and code+prev are refused', async () => {
+    const { DATA } = await import('../src/data');
+    const ex = (id: string) => DATA.fragments.find((f) => f.id === id)!.example;
+    const r = await preview({ prev: { layout: 'dashboard', fragments: ['void-stat-group', 'void-data-table', 'void-activity-feed'].map((id) => ({ fragmentId: id, props: ex(id).props, data: ex(id).data })) }, compare: 'none' });
+    expect(r.isError, r.content[0]!.text).toBeFalsy();
+    expect(r.structuredContent!.clean).toBe(true);
+    expect(r.content.some((c) => c.type === 'image')).toBe(true);
+    const bad = await preview({ prev: { fragments: [{ fragmentId: 'void-nope' }] } });
+    expect(bad.isError).toBe(true);
+    expect(bad.content[0]!.text).toContain('void-data-table');
+    const both = await preview({ code: '<Badge>x</Badge>', prev: { fragments: [{ fragmentId: 'void-list' }] } });
+    expect(both.content[0]!.text).toContain('exactly one');
   });
 
   test('HTML with custom elements renders through @void-ds/elements', async () => {

@@ -6,7 +6,7 @@
 // ui://void-ds/preview: a self-contained page that shows the screenshot and
 // findings from the same result. Nothing here writes files.
 import * as z from 'zod';
-import { BRANDS, DEFAULT_BRAND } from './data';
+import { BRANDS, DATA, DEFAULT_BRAND } from './data';
 import { pageFor, renderPage, SYS_COLOR_ROLES, VIEWPORTS, type PageResult, type Theme } from './preview';
 import type { McpServer, ToolResult } from './rpc/mcp';
 
@@ -53,13 +53,36 @@ export function previewReport(r: PageResult, violations: Violation[], viewport: 
   return { text: out.join('\n'), clean };
 }
 
+const LAYOUTS = ['single', 'split-horizontal', 'split-vertical', 'grid', 'primary-detail', 'dashboard', 'custom'] as const;
+const prevSchema = z.object({
+  layout: z.enum(LAYOUTS).optional().describe('prev layout type (default: picked from the fragment count, as prev does)'),
+  fragments: z.array(z.object({
+    fragmentId: z.string().describe('A @void-ds/prev fragment id (void://catalog → fragments)'),
+    props: z.record(z.string(), z.unknown()).optional(),
+    data: z.record(z.string(), z.unknown()).optional().describe('Literal data per data key (previews have no data sources): e.g. { rows: [...] }'),
+  })).min(1).max(12),
+});
+export type PrevComposition = z.infer<typeof prevSchema>;
+
+/** A prev composition → the TSX module void_preview renders (the pack's VoidFrame with preview placement). */
+export function prevCompositionCode(composition: PrevComposition): string {
+  const known = new Set(DATA.fragments.map((f) => f.id));
+  const unknown = composition.fragments.map((f) => f.fragmentId).filter((id) => !known.has(id));
+  if (unknown.length) throw new Error(`unknown fragment(s): ${unknown.join(', ')}. Available: ${[...known].join(', ')}`);
+  return `import { VoidFrame, previewFrame, VOID_FRAGMENTS } from '@void-ds/prev';
+const composed = previewFrame(${JSON.stringify(composition)}, VOID_FRAGMENTS);
+export default function PrevFrame() { return <VoidFrame frame={composed.frame} fragments={VOID_FRAGMENTS} data={composed.data} />; }
+`;
+}
+
 export function registerPreview(server: McpServer, validate: Validate): void {
   const viewportSchema = z.union([z.enum(['mobile', 'tablet', 'desktop']), z.object({ width: z.number().int().min(240).max(2560), height: z.number().int().min(240).max(2400) })]);
   server.registerTool('void_preview', {
     title: 'Preview (render, axe, tokens, screenshot)',
-    description: 'Render TSX (React + @void-ds/react) or HTML (@void-ds/elements + CSS classes) with the real packages in headless Chrome. Returns axe violations (WCAG A/AA, contrast included), colours no sys token explains, the sys colour roles in use, void_validate findings and a PNG screenshot, for the brand × mode you ask for plus one contrasting theme. Run it after void_validate is clean, fix what it reports, and preview again. TSX: export a component (or pass a JSX snippet); only react and @void-ds/react imports resolve. Needs Chrome/Chromium/Edge on the machine (or $VOID_DS_CHROME); no network.',
+    description: 'Render TSX (React + @void-ds/react) or HTML (@void-ds/elements + CSS classes) with the real packages in headless Chrome. Returns axe violations (WCAG A/AA, contrast included), colours no sys token explains, the sys colour roles in use, void_validate findings and a PNG screenshot, for the brand × mode you ask for plus one contrasting theme. Run it after void_validate is clean, fix what it reports, and preview again. TSX: export a component (or pass a JSX snippet); only react, @void-ds/react and @void-ds/prev imports resolve. Or pass `prev` instead of `code`: a @void-ds/prev composition (fragments with literal data, as compose_frame would place them), rendered as a Void frame. Needs Chrome/Chromium/Edge on the machine (or $VOID_DS_CHROME); no network.',
     inputSchema: z.object({
-      code: z.string().min(1).max(200_000),
+      code: z.string().min(1).max(200_000).optional().describe('TSX or HTML. Required unless `prev` is given'),
+      prev: prevSchema.optional().describe('A @void-ds/prev composition to render instead of code'),
       lang: z.enum(['tsx', 'html']).optional().describe('Default: tsx when the code imports, exports or uses a capitalised component tag (<Button>), else html'),
       brand: z.enum(BRANDS as [string, ...string[]]).optional().describe(`Brand (default ${DEFAULT_BRAND})`),
       mode: z.enum(['light', 'dark']).optional().describe('Mode (default light)'),
@@ -69,12 +92,17 @@ export function registerPreview(server: McpServer, validate: Validate): void {
     }),
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: { ui: { resourceUri: PREVIEW_APP_URI } },
-  }, async ({ code, lang, brand, mode, compare, viewport, screenshot }): Promise<ToolResult> => {
-    const language = lang ?? inferLang(code);
+  }, async ({ code: source, prev, lang, brand, mode, compare, viewport, screenshot }): Promise<ToolResult> => {
+    const fail = (text: string): ToolResult => ({ content: [{ type: 'text', text }], isError: true });
+    if (!source === !prev) return fail('Pass exactly one of `code` or `prev`.');
+    let code: string;
+    try { code = source ?? prevCompositionCode(prev!); } catch (e) { return fail(`void_preview: ${e instanceof Error ? e.message : String(e)}`); }
+    const language = prev ? 'tsx' : lang ?? inferLang(code);
     const themes = themesFor(brand ?? DEFAULT_BRAND, mode ?? 'light', compare ?? 'auto');
     const vp = typeof viewport === 'object' ? viewport : VIEWPORTS[viewport ?? 'desktop']!;
     const vpLabel = typeof viewport === 'object' ? `${viewport.width}×${viewport.height}` : `${viewport ?? 'desktop'} ${vp.width}px`;
-    const violations = await validate(code, language);
+    // A prev composition is generated code: the fragments are already Void-clean, so only the render is checked.
+    const violations = prev ? [] : await validate(code, language);
     let result: PageResult;
     try {
       result = await renderPage({ files: pageFor(code, language, themes[0]!), themes, roles: SYS_COLOR_ROLES, viewport: vp, screenshot: screenshot !== false });

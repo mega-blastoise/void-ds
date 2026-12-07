@@ -39,6 +39,7 @@ const SHIMS: Record<string, string> = {
   "react-dom": "react-dom",
   "react-dom/client": "react-dom-client",
   "@void-ds/react": "void-react",
+  "@void-ds/prev": "void-prev",
 };
 const IDENT = /^[A-Za-z_$][\w$]*$/;
 for (const [spec, file] of Object.entries(SHIMS)) {
@@ -58,9 +59,10 @@ await Bun.write(
     ),
   ),
 );
+// Void CSS plus the @void-ds/prev frame layout (prev compositions use both).
 await Bun.write(
   here("dist/preview/void.css"),
-  Bun.file(here("../css/dist/void.css")),
+  `${await Bun.file(here("../css/dist/void.css")).text()}\n${await Bun.file(here("../prev/dist/frame.css")).text()}`,
 );
 
 const cli = Bun.file(here("dist/cli.js"));

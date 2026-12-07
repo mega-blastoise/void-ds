@@ -1,0 +1,64 @@
+{
+  "name": "@void-ds/prev",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Void DS for @bundt/prev: a fragment pack built from @void-ds/react patterns, a Void layout map, frame theming and shell states.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=20.19",
+    "bun": ">=1.3.14"
+  },
+  "files": [
+    "dist",
+    "README.agent.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/types/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./frame.css": "./dist/frame.css",
+    "./fragments.json": "./dist/fragments.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun build.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@void-ds/css": "workspace:*",
+    "@void-ds/react": "workspace:*"
+  },
+  "peerDependencies": {
+    "@bundt/prev": "^0.3.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^4"
+  },
+  "peerDependenciesMeta": {
+    "@bundt/prev": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@bundt/prev": "0.3.0",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@void-ds/knowledge": "workspace:*",
+    "@void-ds/tsconfig": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@void-ds/tsconfig/react.json",
+  "compilerOptions": { "types": ["bun"], "isolatedDeclarations": false },
+  "exclude": ["${configDir}/src/**/*.test.tsx", "${configDir}/src/**/*.test.ts"]
+}

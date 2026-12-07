@@ -1,0 +1,24 @@
+/* @void-ds/prev · frame layout and fragment helpers.
+ * Load after @void-ds/css. Plain CSS in Void's cascade layers: app CSS (unlayered) wins. */
+@layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
+
+@layer void.components {
+  /* The layout map: prev's solved grid, with sys spacing and content-height rows.
+   * Narrow containers stack every fragment in one column, in composition order. */
+  .void-frame-root { container: void-frame / inline-size; }
+  .void-frame {
+    --void-frame-gap: var(--void-sys-space-4);
+    --void-frame-padding: var(--void-sys-space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--void-frame-gap);
+    padding: var(--void-frame-padding);
+  }
+  .void-frame[data-layout="single"] { max-width: 72rem; margin-inline: auto; }
+  .void-frame__cell { min-width: 0; }
+  @container void-frame (min-width: 48rem) {
+    .void-frame { grid-template-columns: repeat(var(--void-frame-cols, 1), minmax(0, 1fr)); }
+    .void-frame__cell { grid-area: var(--void-frame-area, auto); }
+  }
+}

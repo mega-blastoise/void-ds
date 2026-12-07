@@ -47,6 +47,7 @@
     "@void-ds/css": "workspace:*",
     "@void-ds/elements": "workspace:*",
     "@void-ds/knowledge": "workspace:*",
+    "@void-ds/prev": "workspace:*",
     "@void-ds/react": "workspace:*",
     "@void-ds/tokens": "workspace:*",
     "@void-ds/tsconfig": "workspace:*",

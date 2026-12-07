@@ -139,7 +139,7 @@ export async function renderPage(input: PageInput): Promise<PageResult> {
 // ── code → page ─────────────────────────────────────────────────────────────
 
 /** Bare specifiers previewed code may import; anything else must be inlined. */
-const ALLOWED = new Set(['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@void-ds/react', '@void-ds/elements', '@void-ds/css']);
+const ALLOWED = new Set(['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@void-ds/react', '@void-ds/prev', '@void-ds/elements', '@void-ds/css']);
 
 export interface CompiledApp { module: string; component: string | undefined }
 

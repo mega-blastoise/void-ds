@@ -325,11 +325,12 @@ export function createVoidMcpServer(options: VoidMcpOptions = {}): McpServer {
   server.registerResource('overview', 'void://overview', { title: 'Void DS overview', mimeType: 'text/markdown' }, async (uri) => md(uri.href, overviewText()));
   server.registerResource('rules', 'void://rules', { title: 'Void DS rules', mimeType: 'text/markdown' }, async (uri) => md(uri.href, DATA.rules.map(ruleText).join('\n\n')));
   server.registerResource('design', 'void://design.md', { title: 'DESIGN.md', description: 'The full generated design spec', mimeType: 'text/markdown' }, async (uri) => md(uri.href, DATA.design));
-  server.registerResource('catalog', 'void://catalog', { title: 'Component catalog', description: 'Every component and pattern with its purpose (the @void-ds/prev fragment catalog joins in A6)', mimeType: 'application/json' }, async (uri) => ({
+  server.registerResource('catalog', 'void://catalog', { title: 'Component catalog', description: 'Every component, pattern and @void-ds/prev fragment with its purpose (fragments carry JSON Schemas for props, data and interactions)', mimeType: 'application/json' }, async (uri) => ({
     contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify({
       version: VERSION,
       components: DATA.components.map((c) => ({ name: c.name, tier: c.tier, element: c.element, purpose: c.intent?.purpose ?? c.description, props: Object.fromEntries(Object.entries(c.props).map(([k, p]) => [k, p.values ?? p.type ?? 'unknown'])) })),
       patterns: DATA.patterns.map((p) => ({ id: p.id, title: p.title, intent: p.intent, components: p.components })),
+      fragments: DATA.fragments.map(({ example: _, ...f }) => f),
     }) }],
   }));
   server.registerResource('component', new ResourceTemplate('void://components/{name}', {
