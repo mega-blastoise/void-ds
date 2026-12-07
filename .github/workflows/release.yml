@@ -1,7 +1,10 @@
-# Release (SPEC §10.2). Changesets opens a "Version packages" PR on main; merging
-# it publishes. Publishing runs only in the protected `npm-publish` environment
-# (configure required reviewers in repo settings) — that approval is GATE 2.
-# Packages stay "private": true until Gate 2, so this workflow is inert until then.
+# Release (SPEC §10.2). Two jobs:
+#   version  every main push: run the gates, then Changesets opens or updates the
+#            "Version packages" PR while changesets are pending. No approval needed.
+#   publish  only when no changesets are pending AND some public package's
+#            version isn't on npm yet (i.e. the version PR was just merged).
+#            Runs in the protected `npm-publish` environment: approving it is GATE 2.
+# Packages stay "private": true until Gate 2, so publish never runs until then.
 name: release
 on:
   push: { branches: [main] }
@@ -10,10 +13,11 @@ on:
 concurrency: release
 
 jobs:
-  release:
+  version:
     runs-on: ubuntu-latest
-    environment: npm-publish
-    permissions: { contents: write, pull-requests: write, id-token: write }
+    permissions: { contents: write, pull-requests: write }
+    outputs:
+      publish: ${{ steps.changesets.outputs.hasChangesets == 'false' && steps.pending.outputs.publish == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -27,11 +31,34 @@ jobs:
       # evals/results/. Until a baseline exists --allow-missing lets releases
       # through with a notice; remove it once evals/results/baseline is in.
       - run: bun run eval gate baseline release --allow-missing
-      - uses: changesets/action@v1
+      - id: changesets
+        uses: changesets/action@v1
         with:
           version: bun run version-packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - id: pending
+        run: bun scripts/unpublished.ts --github
+
+  publish:
+    needs: version
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions: { contents: write, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.3.14 }
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run release:dry-run
+      # With no changesets pending, the action runs `publish`: it writes an
+      # .npmrc from NPM_TOKEN, publishes with provenance, tags, and creates GitHub releases.
+      - uses: changesets/action@v1
+        with:
           publish: bunx changeset publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
