@@ -13,6 +13,7 @@ export const PAIRS: Pair[] = [
   { fg: 'text', bg: 'surface-0', min: 4.5, label: 'Body text / canvas' },
   { fg: 'text-muted', bg: 'surface-raised', min: 4.5, label: 'Muted text / card' },
   { fg: 'text-muted', bg: 'surface-overlay', min: 4.5, label: 'Muted text / menu, dialog' },
+  { fg: 'text-muted', bg: 'fill-hover', min: 4.5, label: 'Nav count / active item' },
   { fg: 'text-subtle', bg: 'field', min: 4.5, label: 'Placeholder / input' },
   { fg: 'accent', bg: 'surface-0', min: 4.5, label: 'Link / canvas' },
   { fg: 'accent-fg', bg: 'accent', min: 4.5, label: 'Label / primary button' },

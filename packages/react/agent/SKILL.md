@@ -28,6 +28,8 @@ import { VoidThemeProvider, TooltipProvider, ToastProvider } from '@void-ds/reac
 </VoidThemeProvider>
 ```
 
+Paint the page once: `body { background: var(--void-sys-color-surface-0); }` in the app's CSS. Void DS colours text and components but leaves the canvas to the app, so without it dark mode puts light text on white.
+
 Providers render once, at the root (ID: PROVIDERS_AT_ROOT). Theme with `data-void-brand` / `data-void-mode` attributes or `<ThemeScope>`, never with class toggles (ID: THEME_VIA_ATTRIBUTES).
 
 ## 3. Compose
@@ -48,11 +50,18 @@ Customise through component variables (`--void-button-bg`) or sys tokens in **un
 
 Copy: labels start with a verb ("Save changes", not "OK") (ID: LABEL_VERB_FIRST); errors say how to fix it (ID: ERROR_SAYS_FIX).
 
-## 4. Validate before you finish
+## 4. Verify before you finish (the loop)
 
-- `void_validate` on each file you wrote (same engine as CI), or `npx void-ds check <paths>` / `--changed`. `--fix` applies the safe fixes.
-- Fix every **error**. Explain any warning you keep.
+```
+draft → void_validate → fix → void_preview → fix → preview again → done
+```
+
+1. `void_validate` on each file you wrote (same engine as CI), or `npx void-ds check <paths>` / `--changed`. `--fix` applies the safe fixes. Fix every **error**; explain any warning you keep.
+2. `void_preview` the screen: pass the component (TSX, export it) or the HTML, and the brand and mode the app uses. It renders with the real packages in headless Chrome and checks that theme **plus one other brand in the other mode**, because a hard-coded value that looks right in Signal light is the most common failure. It returns axe violations (contrast included), colours no token explains, runtime errors and a screenshot.
+3. Fix everything it reports and preview again, until it says **Clean**. Look at the screenshot: does it match what was asked?
+
+No MCP, or no Chrome on the machine (`void_preview` says so)? Run `npx void-ds check` and say in the report that the visual check didn't run.
 
 ## 5. Report
 
-List the patterns and components used, anything you had to hand-build because Void DS lacks it (a **gap**: say so plainly, don't invent a component), and the validation result.
+List the patterns and components used, anything you had to hand-build because Void DS lacks it (a **gap**: say so plainly, don't invent a component), and the result of validate and preview.

@@ -40,6 +40,8 @@ export interface MatrixOptions extends RunOptions {
   live: boolean;
   timeoutMs: number;
   keep: boolean;
+  /** Render in Chrome for the theme metric (default true). */
+  browser?: boolean;
   log?: (s: string) => void;
 }
 
@@ -96,7 +98,7 @@ export async function runMatrix(o: MatrixOptions): Promise<RunRecord[]> {
     const wallMs = Math.round(performance.now() - t0);
     writeFileSync(join(ws.dir, EVAL_DIR, 'agent.stdout'), r.stdout);
     writeFileSync(join(ws.dir, EVAL_DIR, 'agent.stderr'), r.stderr);
-    const score = await scoreWorkspace(ws);
+    const score = await scoreWorkspace(ws, { browser: o.browser !== false });
     writeFileSync(join(ws.dir, EVAL_DIR, 'score.json'), JSON.stringify(score, null, 2));
     const record: RunRecord = {
       schema: 1, label: o.label, task: task.id, kind: task.kind, variant: task.variant, heldout: task.heldout,

@@ -14,6 +14,10 @@ bun run check        # check-refs (CSS + TSX), check:manifest, docs:design --che
 bun run typecheck && bun run test
 ```
 
+Two MCP servers help here (neither is configured for you; add them to your agent):
+- **Void DS, contributor mode:** `node packages/mcp/dist/cli.js --repo .` adds `void_impact`, `void_gate` and `void_story_states`; `void_preview` renders a change in every brand × mode.
+- **Storybook:** while `bun run --cwd apps/storybook dev` runs, `http://localhost:6006/mcp` serves `docs-list`/`docs-show` (from the components manifest), `stories-preview` and `stories-changed`. In Claude Code: `claude mcp add --transport http storybook http://localhost:6006/mcp`.
+
 ## Tokens (`packages/tokens/src`)
 
 1. Brands author inputs only: `ref.color.<family>` ramp `{ hue, chroma }` (or neutral) and `sys.color.<role>` with `$extensions["dev.void-ds"].dark`. Derived roles and tone slots are generated; never hand-write them.

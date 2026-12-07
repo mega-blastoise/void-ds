@@ -42,9 +42,9 @@ export function steering(): string {
 
 This app's UI uses **Void DS** (\`@void-ds/react\`, \`@void-ds/elements\`, \`@void-ds/css\`). Build with its components and tokens; don't hand-roll UI it already has.
 
-- Load \`@void-ds/css\` once at the entry. Theme with \`data-void-brand\` (signal, neon, editorial) and \`data-void-mode\` (light, dark), or \`VoidThemeProvider\` / \`ThemeScope\`.
+- Load \`@void-ds/css\` once at the entry and paint the page (\`body { background: var(--void-sys-color-surface-0) }\`). Theme with \`data-void-brand\` (signal, neon, editorial) and \`data-void-mode\` (light, dark), or \`VoidThemeProvider\` / \`ThemeScope\`.
 - Before building UI, call the Void DS MCP tools: \`void_search\` (what exists for this need), \`void_pattern\` (screen recipes), \`void_component\` (props, composition, a11y), \`void_choose_token\` (colour roles). Without MCP, load the \`void-ds-build\` skill or read DESIGN.md.
-- Before finishing, run \`void_validate\` or \`npx void-ds check --changed\` and fix every error. Say so when Void DS lacks something; don't invent components or props.
+- Before finishing, run \`void_validate\` (or \`npx void-ds check --changed\`) and fix every error, then \`void_preview\` the screen and fix what it reports (axe, untokened colours) in your theme and the contrasting one. Say so when Void DS lacks something; don't invent components or props.
 
 Rules (IDs appear in check output):
 ${top.map((r) => `- **${r.level.replace('_', ' ')}** ${r.text} (${r.id})`).join('\n')}

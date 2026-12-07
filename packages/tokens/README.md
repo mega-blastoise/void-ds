@@ -51,7 +51,7 @@ The build expands the palette into gamut-mapped OKLCH ramps fitted to Tailwind v
 ## Gates
 
 `bun run build` fails if any check fails:
-- **contrast:** 23 pairs per brand × mode, WCAG 2.2 AA, with translucent roles composited the way a browser paints them.
+- **contrast:** 24 pairs per brand × mode, WCAG 2.2 AA, with translucent roles composited the way a browser paints them.
 - **check:refs:** tiers, dangling aliases and the closed category vocabulary.
 
 The report is written to `dist/reports/contrast.json`.

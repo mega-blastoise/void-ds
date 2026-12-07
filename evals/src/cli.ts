@@ -7,6 +7,9 @@
 //   bun run eval selftest [--tasks all]                                 every reference scores clean, every fixture doesn't
 //   bun run eval report <label>[,<label>…]                              results/<label>/runs.jsonl → report.md
 //
+// Scoring renders each solution in every brand × mode in local Chrome (the
+// render half of theme robustness); --no-browser skips that.
+//
 // `run` is a dry run unless --live is passed: it prints each command and
 // starts nothing. Live runs spend model tokens; start them only with the
 // owner's OK.
@@ -17,6 +20,7 @@ import { command, shellLine } from './agents';
 import { AGENTS, applyCondition, conditionById, CONDITIONS, type Agent } from './conditions';
 import { renderReport } from './report';
 import { runMatrix, type RunRecord } from './run';
+import { findChrome } from '@void-ds/mcp/preview';
 import { scoreReference, scoreWorkspace } from './score';
 import { EVALS, loadTasks, promptOf, selectTasks } from './tasks';
 import { createWorkspace, removeWorkspace, sealBase } from './workspace';
@@ -27,7 +31,7 @@ const { values, positionals } = parseArgs({
     condition: { type: 'string' }, agent: { type: 'string' }, tasks: { type: 'string' }, task: { type: 'string' },
     repeat: { type: 'string', default: '1' }, model: { type: 'string' }, 'max-budget-usd': { type: 'string' },
     timeout: { type: 'string', default: '900' }, label: { type: 'string' }, live: { type: 'boolean', default: false },
-    keep: { type: 'boolean', default: false }, json: { type: 'boolean', default: false }, help: { type: 'boolean', short: 'h' },
+    keep: { type: 'boolean', default: false }, 'no-browser': { type: 'boolean', default: false }, json: { type: 'boolean', default: false }, help: { type: 'boolean', short: 'h' },
   },
 });
 
@@ -35,6 +39,7 @@ const COMMANDS = ['list', 'run', 'prepare', 'score', 'selftest', 'report'];
 const [first, ...rest] = positionals;
 const cmd = first && COMMANDS.includes(first) ? first : 'run';
 const args = first && COMMANDS.includes(first) ? rest : positionals;
+const scoreOpts = () => ({ browser: !values['no-browser'] });
 const csv = (s: string | undefined) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
 function agentsOf(s: string | undefined): Agent[] {
@@ -44,7 +49,7 @@ function agentsOf(s: string | undefined): Agent[] {
 }
 
 async function main(): Promise<number> {
-  if (values.help) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).slice(0, 13).map((l) => l.slice(3)).join('\n')); return 0; }
+  if (values.help) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).slice(0, 16).map((l) => l.slice(3)).join('\n')); return 0; }
   const all = loadTasks();
 
   if (cmd === 'list') {
@@ -61,7 +66,7 @@ async function main(): Promise<number> {
     const budget = values['max-budget-usd'] ? Number(values['max-budget-usd']) : undefined;
     await runMatrix({
       label, tasks: selectTasks(all, values.tasks ?? 'smoke'), conditions, agents: agentsOf(values.agent),
-      repeat: Math.max(1, Number(values.repeat)), live: !!values.live, timeoutMs: Number(values.timeout) * 1000, keep: !!values.keep,
+      repeat: Math.max(1, Number(values.repeat)), live: !!values.live, browser: !values['no-browser'], timeoutMs: Number(values.timeout) * 1000, keep: !!values.keep,
       ...(values.model ? { model: values.model } : {}), ...(budget ? { maxBudgetUsd: budget } : {}),
     });
     if (!values.live) console.log('\nDry run: nothing was started. Add --live to run these (it spends model tokens).');
@@ -85,7 +90,7 @@ async function main(): Promise<number> {
     const dir = args[0] && resolve(args[0]);
     const task = all.find((t) => t.id === values.task);
     if (!dir || !existsSync(dir) || !task) { console.error('usage: eval score <workspace> --task <id>'); return 1; }
-    console.log(JSON.stringify(await scoreWorkspace({ dir, task }), null, 2));
+    console.log(JSON.stringify(await scoreWorkspace({ dir, task }, scoreOpts()), null, 2));
     return 0;
   }
 
@@ -95,8 +100,8 @@ async function main(): Promise<number> {
     for (const task of ts) {
       const ws = createWorkspace(task);
       sealBase(ws);
-      const untouched = await scoreWorkspace(ws);
-      const ref = await scoreReference(ws);
+      const untouched = await scoreWorkspace(ws, scoreOpts());
+      const ref = await scoreReference(ws, scoreOpts());
       const problems = [
         ...(untouched.firstPassClean ? ['untouched fixture scored clean'] : []),
         ...(!ref.firstPassClean ? ['reference is not first-pass clean'] : []),
@@ -109,12 +114,15 @@ async function main(): Promise<number> {
         ...(ref.a11y.consoleErrors ? [`${ref.a11y.consoleErrors} console error(s) while rendering`] : []),
         ...(ref.composition.jaccard !== 1 ? [`jaccard ${ref.composition.jaccard}`] : []),
         ...(ref.composition.propsInvalid.length ? [`invalid props: ${ref.composition.propsInvalid.join(', ')}`] : []),
+        ...(ref.themeRender && ref.themeRender.untokened ? [`untokened colours: ${ref.themeRender.examples.join('; ')}`] : []),
+        ...(ref.themeRender && ref.themeRender.axe ? [`axe in Chrome: ${ref.themeRender.axeIds.join(', ')}`] : []),
+        ...(ref.themeRender && ref.themeRender.errors.length ? [`Chrome: ${ref.themeRender.errors.join('; ')}`] : []),
       ];
       if (problems.length) failed++;
       console.log(`${problems.length ? '✗' : '✓'} ${task.id}${problems.length ? `\n    ${problems.join('\n    ')}` : ''}`);
       if (problems.length && values.keep) console.log(`    workspace: ${ws.dir}`); else removeWorkspace(ws);
     }
-    console.log(`\n${ts.length - failed}/${ts.length} reference(s) clean`);
+    console.log(`\n${ts.length - failed}/${ts.length} reference(s) clean${findChrome() ? ' (including every brand × mode in Chrome)' : ' (no Chrome found: the render checks were skipped)'}`);
     return failed ? 1 : 0;
   }
 

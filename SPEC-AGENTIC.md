@@ -1,6 +1,6 @@
 # Void DS: agentic design system spec
 
-**Status:** v0.2, **Gate A approved 2026-11-30**. A0, A2, A3, A4 and the A1 harness are built (see the "As built" notes). The A1 baseline waits on live runs.
+**Status:** v0.2, **Gate A approved 2026-11-30**. A0–A5 are built (see the "As built" notes). The A1 baseline and the A4/A5 eval margins wait on live runs.
 **Builds on:** `SPEC.md` (v0, phases 0–6 shipped). Where this document conflicts with `SPEC.md` §9 (agent layer), this document wins once it is approved.
 
 ---
@@ -312,7 +312,7 @@ The copy is already Markdown, so these projections are nearly free:
 - **DESIGN.md** follows Google's DESIGN.md spec (alpha): `colors` (light names, `-dark` twins), `typography`, `rounded`, `spacing` and `components` for the default brand, then Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Components → Do's and Don'ts, with Brands, Tones and the Agent Prompt Guide as appendix sections. `DESIGN.<brand>.md` repeats the tokens and foundations per brand. Every component colour pair is checked by the official linter (`@google/design.md` 0.4.0, a dev dependency of `@void-ds/knowledge`); errors and warnings fail the check.
 - **Docs projections:** the docs build writes `/<page>.md` (demo fences → source, api fences → Markdown tables, rules fences → rules), `/llms.txt` and `/llms-full.txt`. The dev server answers `Accept: text/markdown` with the page's Markdown.
 - **`void-ds init`** (`packages/agent/src/init.ts`): detects agents (CLAUDE.md/.claude/.mcp.json → Claude Code; .codex/.agents or a user-written AGENTS.md → Codex; .cursor → Cursor; none → Claude Code + Codex), picks `bunx` when the app has a Bun lockfile, and writes the steering block between markers, MCP entries merged by name, skills, and with `--hooks` the Claude Code post-edit hook. It prints, never writes, the ESLint lines and Codex hook advice. `--check` exits 1 on drift; `--dry-run` lists changes. Tested for idempotency on three fixture apps (`packages/agent/test/fixtures`).
-- **Not yet:** a plugin marketplace entry for one-command install (the plugin directory is ready), and `void_preview` in the build skill (A5).
+- **Not yet:** a plugin marketplace entry for one-command install (the plugin directory is ready). (`void_preview` joined the build skill in A5.)
 
 ---
 
@@ -456,7 +456,7 @@ These close the loop for the `void-implementor` and `void-reviewer` agents. We a
   - global and sys tokens, sys colours resolved per brand × mode, and the contrast-gate pairs;
   - the docs pages and `DESIGN.md`.
   Recipes are sliced from the docs demos with oxc: the exported function, the file-level helpers it uses, and only the imports it needs. The `html` variant is the demo rendered with `renderToStaticMarkup`.
-- **Tools:** all of §6.1 except `void_preview`, which is A5.
+- **Tools:** all of §6.1. `void_preview` arrived in A5 (§7.1.1).
   - Answers are Markdown (cheaper in tokens than JSON), except `void_validate`, which returns JSON.
   - Each answer is capped at 14,000 characters (≈ 4k tokens) and ends with a `cursor` when there is more.
   - `void_search` is a weighted keyword index (intent fields first, plus a phrase boost) with a one-line "why" per hit. It appends misses to `$VOID_DS_MCP_LOG` when that is set.
@@ -487,6 +487,58 @@ draft code → void_validate → fix → void_preview (axe + screenshot, current
 ```
 
 Checking a second brand and mode catches hard-coded values that happen to look right in Signal light. That's the most common failure in token-based systems.
+
+### 7.1.1 As built (A5)
+
+**`void_preview`** lives in `@void-ds/mcp`, in `src/preview/` and `src/preview-tool.ts`. It uses no Puppeteer and no browser download.
+- **Browser:**
+  - A local Chrome, Chromium, Edge or Brave is found in the usual places, or via `$VOID_DS_CHROME`.
+  - It's driven by a hand-rolled CDP client: `--remote-debugging-pipe` under Node (no WebSocket needed); under Bun, `--remote-debugging-port=0` plus the built-in WebSocket, with the port read from `DevToolsActivePort`.
+  - Why Bun differs: Bun finalizes a dead child's extra pipe sockets late and closes their fd numbers again, which can cut off a newer Chrome that reused them. Forcing GC reproduced it; the WebSocket path avoids extra fds.
+- **Rendering:**
+  - Code compiles with `oxc-transform`. A bare JSX snippet is wrapped, and its Void imports are added.
+  - The page runs on a prebuilt browser runtime: React, ReactDOM, `@void-ds/react` and `@void-ds/elements` in one bundle (`dist/preview/runtime.js`, about 520 KB). Shim modules and an import map make `react` and `@void-ds/react` imports resolve. HTML renders against the same runtime and `void.css`.
+- **Sandbox:** the page is served from a loopback-only `node:http` server. The CDP `Fetch` domain fails every request to another origin, and the tool reports what it blocked.
+- **Analysis per theme**, by default the requested brand × mode plus one other brand in the other mode (§7.1):
+  - **Tokens:** every visible element's computed colour, background and border are matched against the sys colour roles resolved in that theme, per `ThemeScope`. Colours on author-styled elements (no `void-` class, or an inline style) that match no role are reported as **untokened**.
+  - **axe** (WCAG A/AA, `color-contrast` on, with real layout).
+  - **Errors:** runtime exceptions and `console.error` output.
+  - **Validate:** the `void_validate` findings.
+  - **Screenshot:** a PNG of the first theme, cropped to the content.
+- **Output:** Markdown findings plus the PNG as image content, and `structuredContent` for programs.
+- **MCP Apps:** the tool's `_meta.ui.resourceUri` points to `ui://void-ds/preview` (`text/html;profile=mcp-app`). That's a dependency-free view speaking the `ui/initialize` → `ui/notifications/tool-result` dialect (spec 2026-01-26). It shows the screenshot and findings and follows the host's light/dark theme.
+- **Engine export:** `@void-ds/mcp/preview` (`renderPage`, `pageFor`, `THEMES`, `SYS_COLOR_ROLES`); the eval harness uses it.
+
+**Skill loop:**
+- The `void-ds-build` skill now mandates draft → `void_validate` → fix → `void_preview` → fix → preview again → done.
+- The T0 steering block and the `build-screen` prompt say the same.
+
+**Storybook MCP:**
+- `@storybook/addon-mcp` 10.6.9 and `features.componentsManifest` are on in `apps/storybook`.
+- `storybook dev` serves `/mcp` with `docs-list`, `docs-show`, `docs-show-story`, `stories-preview`, `stories-changed`, `stories-find-by-component` and `get-storybook-story-instructions` (all verified).
+- `test-run` needs `@storybook/addon-vitest`, which isn't installed.
+- The contribute skill says how to connect it. No `.mcp.json` is committed.
+
+**Eval:**
+- **Theme robustness, render half:** each scored workspace is built and rendered in all six brand × mode themes in Chrome. The harness reports untokened colours and axe with contrast.
+- **Strict clean:** a new metric, first-pass clean plus clean in every theme. First-pass clean is unchanged, so it stays comparable to an A1 baseline.
+- **`--no-browser`** skips the render.
+- **References:** all 40 are strict clean.
+
+**Found by the new checks** (fixed):
+- **No page background, anywhere in the guidance.** `base.css` sets text colour on themed roots, but no guidance said to paint the page. Text placed directly on the page failed contrast in every dark mode (12 of 40 references).
+  - Theming guide, build skill and T0 steering now say `body { background: var(--void-sys-color-surface-0) }`.
+  - The eval fixtures do so too, as app setup.
+  - **Open decision:** should `base.css` paint `surface-0` on themed roots itself?
+- **`NavLinkCount` on the active link** used `text-subtle` on `fill-hover`: 4.49:1 in Neon light, 4.47:1 in Neon dark.
+  - It now uses `text-muted`, which passes at 6.37:1 or better in every theme.
+  - The contrast gate gained the pair "Nav count / active item" (24 pairs).
+
+**Not done:**
+- **Cursor eval adapter.** The CLI isn't installed here, and its docs URL currently redirects to another vendor's CLI, so the flags couldn't be verified.
+- **`@bundt/prev` compositions in `void_preview`.** That's A6.
+- **Axe inside opened overlays.**
+- **The exit metric** ("first-pass clean improves vs A4") needs live eval runs.
 
 ### 7.2 Generative UI on `@bundt/prev` (`@void-ds/prev`, phase A6)
 
@@ -580,9 +632,9 @@ That is the catalog-constrained pattern A2UI and json-render describe, but with 
   - each condition writes exactly its tiers;
   - the commands are isolated.
 - **Deferred:**
-  - the render-diff half of theme robustness (A5, `void_preview`);
-  - axe inside opened overlays (A5);
-  - Cursor (A5);
+  - the render half of theme robustness (done in A5, §7.1.1);
+  - axe inside opened overlays;
+  - Cursor (deferred in A5, §7.1.1);
   - the committed v0 baseline, which waits on the owner's OK for live runs.
 
 ### 8.2 Production signals (opt-in, local-first)
