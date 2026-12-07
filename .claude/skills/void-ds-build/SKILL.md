@@ -28,7 +28,7 @@ import { VoidThemeProvider, TooltipProvider, ToastProvider } from '@void-ds/reac
 </VoidThemeProvider>
 ```
 
-Paint the page once: `body { background: var(--void-sys-color-surface-0); }` in the app's CSS. Void DS colours text and components but leaves the canvas to the app, so without it dark mode puts light text on white.
+Don't paint the page yourself: `@void-ds/css` gives the themed root (and any element with `data-void-mode`) the `surface-0` background and the theme's text colour. If the app replaces that background, keep something behind the text, or dark mode puts light text on white.
 
 Providers render once, at the root (ID: PROVIDERS_AT_ROOT). Theme with `data-void-brand` / `data-void-mode` attributes or `<ThemeScope>`, never with class toggles (ID: THEME_VIA_ATTRIBUTES).
 

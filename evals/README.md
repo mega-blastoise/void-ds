@@ -43,7 +43,7 @@ Prompts describe the UI the way a product person would. They never mention Void 
 
 ## Workspaces
 
-Each run gets a fresh git repo in the OS temp dir, outside this monorepo. That keeps the repo's own `AGENTS.md` and `CLAUDE.md` out of the agent's context. The fixture apps already paint the page background (`src/app.css`), as Void's theming guide asks; that's app setup, not part of the task. Each workspace is built in this order:
+Each run gets a fresh git repo in the OS temp dir, outside this monorepo. That keeps the repo's own `AGENTS.md` and `CLAUDE.md` out of the agent's context. The page background comes from `@void-ds/css` itself (`base.css` paints the themed root), so the fixtures don't set one. Each workspace is built in this order:
 1. The fixture app (`fixtures/react` or `fixtures/elements`), then any `start/` files.
 2. `node_modules`: symlinks to this repo's built packages, because they aren't on npm yet.
 3. The condition's files.

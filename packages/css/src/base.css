@@ -3,11 +3,21 @@
 @layer void.reset, void.tokens, void.themes, void.base, void.components, void.utilities;
 
 @layer void.base {
-  :where([data-void-brand]) {
+  /* Text: every theme boundary recomputes it. Mode switches resolve light-dark()
+   * per element, so a mode-only scope must set colour itself, not inherit it. */
+  :where([data-void-brand], [data-void-mode]) {
     color: var(--void-sys-color-text);
     font-family: var(--void-sys-font-body);
   }
-  :where([data-void-brand]) ::selection {
+  /* Page paint: the outermost themed element (on <html> this fills the whole
+   * canvas) and every scope that sets a mode, so text and the surface behind it
+   * always come from the same theme. Brand-only nested scopes stay transparent.
+   * Zero specificity in the base layer: any app background wins. */
+  :where([data-void-brand]):not(:where([data-void-brand], [data-void-mode]) *),
+  :where([data-void-mode]) {
+    background-color: var(--void-sys-color-surface-0);
+  }
+  :where([data-void-brand], [data-void-mode]) ::selection {
     background: color-mix(in oklab, var(--void-sys-color-accent) 28%, transparent);
   }
 }

@@ -1,5 +1,4 @@
-/* App shell styles: Void DS colours text and components, but the page background is the app's. */
+/* App shell styles. The page background comes from @void-ds/css (base.css paints surface-0 on the themed root). */
 body {
   margin: 0;
-  background: var(--void-sys-color-surface-0);
 }

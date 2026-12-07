@@ -527,9 +527,9 @@ Checking a second brand and mode catches hard-coded values that happen to look r
 
 **Found by the new checks** (fixed):
 - **No page background, anywhere in the guidance.** `base.css` sets text colour on themed roots, but no guidance said to paint the page. Text placed directly on the page failed contrast in every dark mode (12 of 40 references).
-  - Theming guide, build skill and T0 steering now say `body { background: var(--void-sys-color-surface-0) }`.
-  - The eval fixtures do so too, as app setup.
-  - **Open decision:** should `base.css` paint `surface-0` on themed roots itself?
+  - Resolved in `base.css` (after A5): the outermost themed element and every `data-void-mode` scope get `surface-0` and the theme's text colour, with zero specificity in `void.base`, so app CSS still wins. Brand-only nested scopes stay transparent; the toast viewport opts out.
+  - Mode-only scopes now recompute text colour too (before, they inherited the parent mode's colour, because `light-dark()` resolves per element).
+  - The guidance, preview page and eval fixtures no longer paint the page themselves, so previews and scores show what `base.css` does.
 - **`NavLinkCount` on the active link** used `text-subtle` on `fill-hover`: 4.49:1 in Neon light, 4.47:1 in Neon dark.
   - It now uses `text-muted`, which passes at 6.37:1 or better in every theme.
   - The contrast gate gained the pair "Nav count / active item" (24 pairs).

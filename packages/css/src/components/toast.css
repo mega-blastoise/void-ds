@@ -6,6 +6,7 @@
 
   /* Toast viewport (Radix Toast.Viewport): bottom-right stack, newest last. */
   .void-toast-viewport {
+    background: none; /* carries data-void-mode for its toasts; base.css would paint it */
     --void-toast-viewport-gap: var(--void-sys-space-3);
     --void-toast-viewport-padding: var(--void-sys-space-6);
     position: fixed;

@@ -196,7 +196,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 export function pageFor(code: string, lang: 'tsx' | 'html', theme: Theme, voidExports: readonly string[] = voidReactExports()): Record<string, string> {
   const files = runtimeFiles();
   const map = files['importmap.json']!;
-  const head = (extra = '') => `<!doctype html><html lang="en" data-void-brand="${esc(theme.brand)}" data-void-mode="${esc(theme.mode)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Void DS preview</title><link rel="stylesheet" href="/void.css"><style>body { margin: 0; padding: 16px; background: var(--void-sys-color-surface-0); }</style><script type="importmap">${map}</script><script type="module" src="/runtime.js"></script>${extra}</head>`;
+  const head = (extra = '') => `<!doctype html><html lang="en" data-void-brand="${esc(theme.brand)}" data-void-mode="${esc(theme.mode)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Void DS preview</title><link rel="stylesheet" href="/void.css"><style>body { margin: 0; padding: 16px; }</style><script type="importmap">${map}</script><script type="module" src="/runtime.js"></script>${extra}</head>`;
   if (lang === 'html') {
     const body = /<body\b[^>]*>([\s\S]*)<\/body>/i.exec(code)?.[1] ?? code;
     const styles = [...code.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/gi)].map((m) => m[0]).join('');

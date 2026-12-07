@@ -126,6 +126,24 @@ export default function Profile() {
     expect(r.content[0]!.text).toContain('Fix before finishing');
   });
 
+  test('text straight on an unstyled page passes contrast in every theme (base.css paints the page)', async () => {
+    const r = await preview({ code: `import { ThemeScope } from '@void-ds/react';
+export default function Plain() {
+  return (
+    <main>
+      <h1>Account</h1>
+      <p>Plain text on the page, no surface component.</p>
+      <ThemeScope mode="dark"><p>A dark region</p></ThemeScope>
+      <ThemeScope mode="light"><p>A light region</p></ThemeScope>
+    </main>
+  );
+}`, compare: 'all', screenshot: false });
+    const s = r.structuredContent!;
+    expect(s.errors).toEqual([]);
+    for (const t of s.themes) expect(t.axe, `${t.brand} ${t.mode}`).toEqual([]);
+    expect(s.clean).toBe(true);
+  });
+
   test('HTML with custom elements renders through @void-ds/elements', async () => {
     const r = await preview({ code: '<void-card><h2 class="void-card__title">Plan</h2><void-badge tone="success">Active</void-badge><void-button>Upgrade</void-button></void-card>', mode: 'dark', compare: 'none' });
     const s = r.structuredContent!;
