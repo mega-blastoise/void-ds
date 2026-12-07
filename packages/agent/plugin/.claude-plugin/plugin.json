@@ -1,0 +1,12 @@
+{
+  "name": "void-ds",
+  "version": "0.0.0",
+  "description": "Void DS for Claude Code: build, review, migrate, brand and a11y skills, the Void DS MCP server, and a post-edit check hook.",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "void-ds",
+    "react",
+    "mcp"
+  ]
+}

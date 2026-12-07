@@ -37,3 +37,21 @@ describe('docs', () => {
     for (const p of site.pages) expect({ url: p.url, ok: !!p.title && !!p.description }).toEqual({ url: p.url, ok: true });
   });
 });
+
+describe('agent projections (SPEC-AGENTIC §4.4)', () => {
+  const dist = (p: string) => readFileSync(new URL(`../dist${p}`, import.meta.url), 'utf8');
+  test('llms.txt indexes every page; each page has a Markdown twin with fences expanded', async () => {
+    const { mdPath } = await import('../src/projections');
+    const index = dist('/llms.txt');
+    for (const page of site.pages.filter((p) => p.url !== '/')) expect(index).toContain(`](${mdPath(page.url)})`);
+    for (const page of site.pages) {
+      const md = dist(mdPath(page.url));
+      expect(md.startsWith(`# ${page.title}`)).toBe(true);
+      expect(md).not.toMatch(/^```(demo|api|rules)$/m);
+    }
+    const button = dist('/components/button.md');
+    expect(button).toContain('```tsx');
+    expect(button).toContain('| `variant` |');
+    expect(dist('/llms-full.txt')).toContain('# Button');
+  });
+});

@@ -1,9 +1,10 @@
-// void-ds: the Void DS agent CLI (SPEC-AGENTIC §2). A2 ships `check`, A4 `mcp`; A3 adds
-// `init`, A5 `preview`, and `migrate` follows the first breaking release.
+// void-ds: the Void DS agent CLI (SPEC-AGENTIC §2). A2 shipped `check`, A3 `init`, A4 `mcp`;
+// A5 adds `preview`, and `migrate` follows the first breaking release.
 import { cac } from 'cac';
 import pc from 'picocolors';
 import { main as mcp } from '@void-ds/mcp';
 import { check } from './check';
+import { init } from './init';
 import pkg from '../package.json' with { type: 'json' };
 
 const cli = cac('void-ds');
@@ -20,6 +21,16 @@ cli
   .example('void-ds check --changed')
   .example('void-ds check src --format sarif > void.sarif')
   .action(async (paths: string[], opts) => { process.exitCode = await check(paths, opts); });
+
+cli
+  .command('init', 'Set up this app for coding agents: steering block, MCP server, skills (and the post-edit hook with --hooks)')
+  .option('--agent <agent>', 'claude | codex | cursor (repeatable or comma-separated; default: detect, else claude + codex)')
+  .option('--hooks', 'Also install the post-edit `void-ds check --hook` (Claude Code)')
+  .option('--check', 'Report drift and exit 1 if anything is out of date; writes nothing')
+  .option('--dry-run', 'Show what would change; writes nothing')
+  .example('void-ds init')
+  .example('void-ds init --agent cursor --check')
+  .action(async (opts) => { process.exitCode = await init(opts); });
 
 cli
   .command('mcp', 'Serve the Void DS MCP server (stdio; same as the void-ds-mcp bin)')

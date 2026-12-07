@@ -79,7 +79,7 @@ void-ds/
 ├── CLAUDE.md                 # → @AGENTS.md
 ├── .claude/
 │   ├── agents/               # void-implementor, void-reviewer
-│   └── skills/               # void-ds-contribute, void-ds-consume (§9.3)
+│   └── skills/               # generated copies of packages/agent/skills (SPEC-AGENTIC §4.2)
 ├── stickersheet/             # Phase 0 static HTML+CSS (§11)
 │   ├── palette.html
 │   ├── stickersheet.html
@@ -456,7 +456,7 @@ The build merges the meta files with the token manifest into:
 | Artifact | Lives in | For |
 |---|---|---|
 | `void-ds-contribute` skill | `.claude/skills/` | Adding or changing a token or component: the checklist, rule IDs, and the commands that must pass. |
-| `void-ds-consume` skill | `.claude/skills/` **and** shipped in `@void-ds/react/agent/SKILL.md` | Projects that install Void DS: setup, theming, overrides, which component to use when. Rules use IDs (K3), e.g. `(ID: NO_RAW_COLOR)`, `(ID: OVERRIDE_VIA_COMP_VAR)`. |
+| `void-ds-consume` skill (replaced by `void-ds-build` in A3, SPEC-AGENTIC §4.2) | `.claude/skills/` **and** shipped in `@void-ds/react/agent/SKILL.md` | Projects that install Void DS: setup, theming, overrides, which component to use when. Rules use IDs (K3), e.g. `(ID: NO_RAW_COLOR)`, `(ID: OVERRIDE_VIA_COMP_VAR)`. |
 | `void-implementor` agent | `.claude/agents/` | Builds against this spec, phase by phase, and stops at gates. |
 | `void-reviewer` agent | `.claude/agents/` | Read-only. Checks a diff against §5–§8 and runs the guardrails. |
 | `AGENTS.md` | root | Repo map, commands, gates, and "never edit generated files". |

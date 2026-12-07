@@ -2,7 +2,7 @@
   "name": "@void-ds/agent",
   "version": "0.0.0",
   "private": true,
-  "description": "The void-ds CLI for coding agents and CI: check (lint against Void DS rules, agent post-edit hook) and mcp (the Void DS MCP server). init, preview and migrate follow.",
+  "description": "The void-ds CLI for coding agents and CI: init (agent setup: steering, MCP, skills, hook), check (lint against Void DS rules, agent post-edit hook) and mcp (the Void DS MCP server). Ships the Void DS skills and Claude Code plugin.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -11,13 +11,19 @@
   },
   "files": [
     "dist",
-    "README.agent.md"
+    "README.agent.md",
+    "steering.md",
+    "skills",
+    "plugin"
   ],
   "bin": {
     "void-ds": "./dist/cli.js"
   },
   "exports": {
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./steering.md": "./steering.md",
+    "./skills/*": "./skills/*",
+    "./plugin/*": "./plugin/*"
   },
   "scripts": {
     "build": "bun build.ts",

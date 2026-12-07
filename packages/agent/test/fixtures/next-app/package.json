@@ -1,0 +1,1 @@
+{ "name": "fixture-next-app", "private": true, "dependencies": { "@void-ds/react": "0.0.0", "@void-ds/css": "0.0.0", "next": "16.0.0", "react": "19.3.1" } }

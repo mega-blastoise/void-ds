@@ -25,6 +25,11 @@ Bun.serve({
   port,
   async fetch(req) {
     let path = decodeURIComponent(new URL(req.url).pathname);
+    // Accept: text/markdown → the page's Markdown projection (SPEC-AGENTIC §4.4)
+    if (/text\/markdown/.test(req.headers.get('accept') ?? '') && !/\.\w+$/.test(path)) {
+      const md = Bun.file(join(here('dist'), path === '/' ? 'index.md' : `${path.replace(/\/$/, '')}.md`));
+      if (await md.exists()) return new Response(md, { headers: { 'content-type': 'text/markdown; charset=utf-8', vary: 'accept' } });
+    }
     if (path.endsWith('/')) path += 'index.html';
     let file = Bun.file(join(here('dist'), path));
     if (!(await file.exists())) file = Bun.file(join(here('dist'), path, 'index.html'));
