@@ -68,7 +68,7 @@ cli
   .example('void-ds drift > drift.md')
   .action(async (dir: string | undefined, opts) => { process.exitCode = await driftCommand(dir, opts); });
 
-cli.help((sections) => [...sections, { body: `Rules: ${pc.cyan('https://void-ds.dev/get-started/rules/')}` }]);
+cli.help((sections) => [...sections, { body: `Rules: ${pc.cyan('https://mega-blastoise.github.io/void-ds/get-started/rules/')}` }]);
 cli.version(pkg.version);
 
 try {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://void-ds.dev/schemas/knowledge.schema.json",
+  "$id": "https://mega-blastoise.github.io/void-ds/schemas/knowledge.schema.json",
   "title": "Void DS knowledge (SPEC-AGENTIC \u00a73)",
   "type": "object",
   "required": [
@@ -387,7 +387,7 @@
           "type": "string"
         },
         "intent": {
-          "$ref": "https://void-ds.dev/schemas/void.manifest.schema.json#/properties/components/items/properties/intent"
+          "$ref": "https://mega-blastoise.github.io/void-ds/schemas/void.manifest.schema.json#/properties/components/items/properties/intent"
         },
         "composition": {
           "type": "object"

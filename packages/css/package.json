@@ -4,6 +4,15 @@
   "private": true,
   "description": "Framework-free component CSS for Void DS: cascade-layered, CSS-variable driven, data-attribute variants. One visual contract for React, web components and plain HTML.",
   "license": "MIT",
+  "homepage": "https://mega-blastoise.github.io/void-ds/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mega-blastoise/void-ds.git",
+    "directory": "packages/css"
+  },
+  "bugs": {
+    "url": "https://github.com/mega-blastoise/void-ds/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=20.19",
@@ -15,7 +24,8 @@
   "files": [
     "dist",
     "src",
-    "README.agent.md"
+    "README.agent.md",
+    "LICENSE"
   ],
   "exports": {
     ".": "./dist/void.css",

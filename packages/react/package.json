@@ -4,6 +4,15 @@
   "private": true,
   "description": "React components for Void DS: thin, open-by-default wrappers over Radix primitives, styled by @void-ds/css.",
   "license": "MIT",
+  "homepage": "https://mega-blastoise.github.io/void-ds/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mega-blastoise/void-ds.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/mega-blastoise/void-ds/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=20.19",
@@ -14,7 +23,8 @@
     "dist",
     "agent",
     "README.md",
-    "README.agent.md"
+    "README.agent.md",
+    "LICENSE"
   ],
   "exports": {
     ".": {

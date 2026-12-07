@@ -164,10 +164,10 @@ export function formatSarif(r: CheckResult): string {
     version: '2.1.0',
     runs: [{
       tool: { driver: {
-        name: 'void-ds check', informationUri: 'https://void-ds.dev/get-started/rules/',
+        name: 'void-ds check', informationUri: 'https://mega-blastoise.github.io/void-ds/get-started/rules/',
         rules: ids.map((id) => ({
           id, shortDescription: { text: RULES[id]?.text.replace(/`/g, '') ?? id },
-          helpUri: `https://void-ds.dev/get-started/rules/#rule-${id.toLowerCase().replace(/_/g, '-')}`,
+          helpUri: `https://mega-blastoise.github.io/void-ds/get-started/rules/#rule-${id.toLowerCase().replace(/_/g, '-')}`,
           ...(RULES[id]?.fix ? { help: { text: RULES[id]!.fix!.replace(/`/g, '') } } : {}),
         })),
       } },

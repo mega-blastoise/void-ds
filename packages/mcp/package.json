@@ -4,6 +4,15 @@
   "private": true,
   "description": "The Void DS MCP server: components, patterns, tokens, rules, validation and contrast for coding agents. Local only (stdio, or loopback HTTP); knowledge bundled, works offline.",
   "license": "MIT",
+  "homepage": "https://mega-blastoise.github.io/void-ds/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mega-blastoise/void-ds.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/mega-blastoise/void-ds/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=20.19",
@@ -11,7 +20,8 @@
   },
   "files": [
     "dist",
-    "README.agent.md"
+    "README.agent.md",
+    "LICENSE"
   ],
   "bin": {
     "void-ds-mcp": "./dist/cli.js"
