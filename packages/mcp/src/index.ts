@@ -14,6 +14,9 @@ export { ErrorCode, RpcError, type JsonRpcId, type JsonRpcRequest, type JsonRpcR
 export { listenStdio } from './rpc/stdio';
 export { serveHttp, handleHttp, parseListen } from './http';
 export { serveStdio, main } from './main';
-export { search, type Hit, type Kind } from './search';
+export { search, words, type Hit, type Kind } from './search';
+export { compareVersions, migrationsBetween } from './semver';
+export { DATA, type Rule as KnowledgeRule, type PrevFragment } from './data';
+export { AgentLog, AGENT_LOG_DEFAULT, FIELDS as AGENT_LOG_FIELDS, gapOf, voidImports, WEAK_COVERAGE, WEAK_SCORE, type AgentLogEvent } from './agent-log';
 export { choose, chooseReport } from './choose';
 export { paginate, PAGE_CHARS } from './page';

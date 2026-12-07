@@ -76,3 +76,16 @@ describe('void-ds init', () => {
     expect(() => plan({ cwd: tmpdir() + '/nope-void' })).toThrow('no package.json');
   });
 });
+
+describe('init --log (A7 agent log)', () => {
+  test('adds --log to every MCP config, git-ignores .void-ds/, and keeps it on re-run without the flag', () => {
+    const dir = fixture('vite-react');
+    apply(plan({ cwd: dir, agent: 'claude,codex,cursor', log: true }));
+    expect(JSON.parse(read(dir, '.mcp.json')).mcpServers['void-ds'].args).toContain('--log');
+    expect(JSON.parse(read(dir, '.cursor/mcp.json')).mcpServers['void-ds'].args).toContain('--log');
+    expect(read(dir, '.codex/config.toml')).toContain('"--log"');
+    expect(read(dir, '.gitignore')).toMatch(/^\.void-ds\/$/m);
+    expect(plan({ cwd: dir, agent: 'claude,codex,cursor' }).changes).toEqual([]);
+  });
+});
+

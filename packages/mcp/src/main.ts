@@ -3,17 +3,19 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { serveHttp } from './http';
 import { listenStdio } from './rpc/stdio';
+import { AGENT_LOG_DEFAULT } from './agent-log';
 import { createVoidMcpServer, type VoidMcpOptions } from './server';
 
 export async function serveStdio(options: VoidMcpOptions = {}): Promise<void> {
   await listenStdio(createVoidMcpServer(options));
 }
 
-export interface MainFlags { repo?: string | boolean; http?: string | boolean }
+export interface MainFlags { repo?: string | boolean; http?: string | boolean; log?: string | boolean }
 
-/** `--repo [path]` enables contributor mode (default: cwd, which must be the void-ds monorepo). `--http [host:port]` serves loopback HTTP instead of stdio. */
+/** `--log [path]` turns on the agent log (default .void-ds/agent-log.jsonl in the cwd). `--repo [path]` enables contributor mode (default: cwd, which must be the void-ds monorepo). `--http [host:port]` serves loopback HTTP instead of stdio. */
 export async function main(flags: MainFlags): Promise<void> {
   const options: VoidMcpOptions = {};
+  if (flags.log) options.log = resolve(typeof flags.log === 'string' ? flags.log : AGENT_LOG_DEFAULT);
   if (flags.repo) {
     const repo = resolve(typeof flags.repo === 'string' ? flags.repo : process.cwd());
     if (!existsSync(join(repo, 'packages/react/src/components')) || !existsSync(join(repo, 'packages/knowledge'))) {

@@ -6,6 +6,8 @@
 //   bun run eval score <workspace> --task <id>                          score any workspace (rescoring, debugging)
 //   bun run eval selftest [--tasks all]                                 every reference scores clean, every fixture doesn't
 //   bun run eval report <label>[,<label>…]                              results/<label>/runs.jsonl → report.md
+//   bun run eval gate <baseline> <candidate> [--allow-missing]          release gate: fail on any regression
+//   bun run eval curate <label>[,<label>…] [--agent-report r.json]      curator brief (held-out runs excluded)
 //
 // Scoring renders each solution in every brand × mode in local Chrome (the
 // render half of theme robustness); --no-browser skips that.
@@ -18,6 +20,8 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { command, shellLine } from './agents';
 import { AGENTS, applyCondition, conditionById, CONDITIONS, type Agent } from './conditions';
+import { curate, renderBrief } from './curate';
+import { gate, readRuns, renderGate } from './gate';
 import { renderReport } from './report';
 import { runMatrix, type RunRecord } from './run';
 import { findChrome } from '@void-ds/mcp/preview';
@@ -31,11 +35,11 @@ const { values, positionals } = parseArgs({
     condition: { type: 'string' }, agent: { type: 'string' }, tasks: { type: 'string' }, task: { type: 'string' },
     repeat: { type: 'string', default: '1' }, model: { type: 'string' }, 'max-budget-usd': { type: 'string' },
     timeout: { type: 'string', default: '900' }, label: { type: 'string' }, live: { type: 'boolean', default: false },
-    keep: { type: 'boolean', default: false }, 'no-browser': { type: 'boolean', default: false }, json: { type: 'boolean', default: false }, help: { type: 'boolean', short: 'h' },
+    keep: { type: 'boolean', default: false }, 'allow-missing': { type: 'boolean', default: false }, 'agent-report': { type: 'string' }, out: { type: 'string' }, 'no-browser': { type: 'boolean', default: false }, json: { type: 'boolean', default: false }, help: { type: 'boolean', short: 'h' },
   },
 });
 
-const COMMANDS = ['list', 'run', 'prepare', 'score', 'selftest', 'report'];
+const COMMANDS = ['list', 'run', 'prepare', 'score', 'selftest', 'report', 'gate', 'curate'];
 const [first, ...rest] = positionals;
 const cmd = first && COMMANDS.includes(first) ? first : 'run';
 const args = first && COMMANDS.includes(first) ? rest : positionals;
@@ -49,7 +53,7 @@ function agentsOf(s: string | undefined): Agent[] {
 }
 
 async function main(): Promise<number> {
-  if (values.help) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).slice(0, 16).map((l) => l.slice(3)).join('\n')); return 0; }
+  if (values.help) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).slice(0, 19).map((l) => l.slice(3)).join('\n')); return 0; }
   const all = loadTasks();
 
   if (cmd === 'list') {
@@ -135,6 +139,31 @@ async function main(): Promise<number> {
     writeFileSync(out, md);
     console.log(md);
     console.error(`wrote ${out}`);
+    return 0;
+  }
+  if (cmd === 'gate') {
+    const [b, c] = args;
+    if (!b || !c) { console.error('usage: eval gate <baseline-label> <candidate-label> [--allow-missing]'); return 1; }
+    const base = readRuns(join(EVALS, 'results', b)), cand = readRuns(join(EVALS, 'results', c));
+    if (!base || !cand) {
+      const missing = [!base && b, !cand && c].filter(Boolean).join(', ');
+      console.error(`eval gate: no runs.jsonl for ${missing} under evals/results.`);
+      if (values['allow-missing']) { console.error('--allow-missing: passing without a comparison (no live eval runs recorded yet).'); return 0; }
+      return 1;
+    }
+    const r = gate(base, cand);
+    console.log(renderGate(r, [b, c]));
+    return r.pass ? 0 : 1;
+  }
+  if (cmd === 'curate') {
+    const labels = csv(args[0]);
+    const records = labels.flatMap((l) => readRuns(join(EVALS, 'results', l)) ?? []);
+    const report = values['agent-report'] ? JSON.parse(readFileSync(resolve(values['agent-report']), 'utf8')) : null;
+    if (!records.length && !report) { console.error('usage: eval curate <label>[,<label>…] [--agent-report report.json] [--out brief.md]   (needs runs or an agent report)'); return 1; }
+    const patterns = new Map(all.map((t) => [t.id, t.pattern]));
+    const md = renderBrief(curate(records, report, (id) => patterns.get(id)), [...labels.map((l) => `results/${l}`), ...(values['agent-report'] ? [values['agent-report']] : [])]);
+    if (values.out) { writeFileSync(resolve(values.out), md); console.error(`wrote ${values.out}`); }
+    console.log(md);
     return 0;
   }
   return 1;

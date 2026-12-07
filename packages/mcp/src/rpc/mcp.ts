@@ -88,6 +88,9 @@ export class McpServer {
   readonly #resources = new Map<string, Resource>();
   readonly #prompts = new Map<string, Prompt>();
 
+  /** Called after every successful-dispatch tool call (the agent log hooks in here). */
+  onToolCall?: (name: string, args: Record<string, unknown>, result: ToolResult, ms: number) => void;
+
   constructor(readonly info: ServerInfo, readonly options: { instructions?: string } = {}) {}
 
   registerTool<S extends Obj | undefined = undefined>(name: string, config: ToolConfig<S>, run: (args: Args<S>) => MaybePromise<ToolResult>): this {
@@ -180,11 +183,15 @@ export class McpServer {
       if (!parsed.success) return { content: [{ type: 'text', text: `Invalid arguments for ${name}: ${issues(parsed.error)}` }], isError: true };
       args = parsed.data;
     }
+    const started = performance.now();
+    let result: ToolResult;
     try {
-      return await tool.run(args);
+      result = await tool.run(args);
     } catch (e) {
-      return { content: [{ type: 'text', text: e instanceof Error ? e.message : String(e) }], isError: true };
+      result = { content: [{ type: 'text', text: e instanceof Error ? e.message : String(e) }], isError: true };
     }
+    try { this.onToolCall?.(name as string, args as Record<string, unknown>, result, performance.now() - started); } catch { /* observers never fail a call */ }
+    return result;
   }
 
   #listResources(): ResourceItem[] {

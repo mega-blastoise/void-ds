@@ -4,7 +4,7 @@
 import { DATA } from './data';
 
 export type Kind = 'component' | 'pattern' | 'token' | 'rule' | 'doc';
-export interface Hit { kind: Kind; id: string; title: string; why: string; score: number }
+export interface Hit { kind: Kind; id: string; title: string; why: string; score: number; /** Share of the query's terms this hit matched (0–1). */ coverage: number }
 interface Field { name: string; text: string; weight: number }
 interface Entry { kind: Kind; id: string; title: string; fields: Field[] }
 
@@ -82,7 +82,7 @@ export function search(query: string, kind?: Kind, limit = 8): Hit[] {
     if (e.id.toLowerCase() === query.trim().toLowerCase()) score += 20;
     const title = e.fields[0]!.text.toLowerCase();
     if (title.length > 2 && ` ${query.toLowerCase()} `.includes(` ${title} `)) score += 10; // the query names it ("sign in form")
-    hits.push({ kind: e.kind, id: e.id, title: e.title, why: `matched ${matched}/${q.length} terms, best in ${best.name}`, score: Math.round(score * 10) / 10 });
+    hits.push({ kind: e.kind, id: e.id, title: e.title, why: `matched ${matched}/${q.length} terms, best in ${best.name}`, score: Math.round(score * 10) / 10, coverage: matched / q.length });
   }
   return hits.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, limit);
 }

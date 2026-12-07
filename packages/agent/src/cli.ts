@@ -1,10 +1,13 @@
 // void-ds: the Void DS agent CLI (SPEC-AGENTIC §2). A2 shipped `check`, A3 `init`, A4 `mcp`;
-// A5 adds `preview`, and `migrate` follows the first breaking release.
+// A7 adds `report`, `migrate` and `drift` (the learning loop, §8.2–8.3).
 import { cac } from 'cac';
 import pc from 'picocolors';
 import { main as mcp } from '@void-ds/mcp';
 import { check } from './check';
+import { driftCommand } from './drift';
 import { init } from './init';
+import { migrate } from './migrate';
+import { report } from './report';
 import pkg from '../package.json' with { type: 'json' };
 
 const cli = cac('void-ds');
@@ -26,6 +29,7 @@ cli
   .command('init', 'Set up this app for coding agents: steering block, MCP server, skills (and the post-edit hook with --hooks)')
   .option('--agent <agent>', 'claude | codex | cursor (repeatable or comma-separated; default: detect, else claude + codex)')
   .option('--hooks', 'Also install the post-edit `void-ds check --hook` (Claude Code)')
+  .option('--log', 'Turn on the agent log in the MCP config (.void-ds/agent-log.jsonl, git-ignored); see `void-ds report`')
   .option('--check', 'Report drift and exit 1 if anything is out of date; writes nothing')
   .option('--dry-run', 'Show what would change; writes nothing')
   .example('void-ds init')
@@ -36,8 +40,33 @@ cli
   .command('mcp', 'Serve the Void DS MCP server (stdio; same as the void-ds-mcp bin)')
   .option('--repo [path]', 'Contributor mode: impact, gates and story states (a void-ds checkout; default cwd)')
   .option('--http [host:port]', 'Streamable HTTP on loopback instead of stdio (default 127.0.0.1:7431)')
+  .option('--log [path]', 'Agent log: one JSON line per tool call, no code (default .void-ds/agent-log.jsonl); see `void-ds report`')
   .example('claude mcp add void-ds -- npx -y @void-ds/agent mcp')
   .action((flags) => mcp(flags));
+
+cli
+  .command('report [...logs]', 'Summarise the agent log: knowledge gaps, rules agents break, confusing APIs (default .void-ds/agent-log.jsonl)')
+  .option('--format <format>', 'markdown | json', { default: 'markdown' })
+  .option('--since <date>', 'Only events on or after this ISO date')
+  .option('--min-sessions <n>', 'Sessions a rule needs before it is a steering candidate (default 3)')
+  .example('void-ds report --since 2026-12-01')
+  .action(async (logs: string[], opts) => { process.exitCode = await report(logs, opts); });
+
+cli
+  .command('migrate [...paths]', 'Upgrade across breaking Void DS releases: steps, plus a codemod for renamed components and props (dry run unless --apply)')
+  .option('--from <version>', 'Installed version (default: read from node_modules)')
+  .option('--to <version>', 'Target version (default: this CLI\'s)')
+  .option('--apply', 'Write the codemod changes')
+  .option('--format <format>', 'markdown | json', { default: 'markdown' })
+  .example('void-ds migrate --apply')
+  .action(async (paths: string[], opts) => { process.exitCode = await migrate(paths, opts); });
+
+cli
+  .command('drift [dir]', 'How far this app has drifted: versions, breaking releases to cross, agent setup, rule violations (exit 1 if any)')
+  .option('--latest <version>', 'Compare against this version (default: the newest this CLI knows)')
+  .option('--format <format>', 'markdown | json', { default: 'markdown' })
+  .example('void-ds drift > drift.md')
+  .action(async (dir: string | undefined, opts) => { process.exitCode = await driftCommand(dir, opts); });
 
 cli.help((sections) => [...sections, { body: `Rules: ${pc.cyan('https://void-ds.dev/get-started/rules/')}` }]);
 cli.version(pkg.version);
