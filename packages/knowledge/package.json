@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Void DS knowledge model v2 (SPEC-AGENTIC \u00a73): rules, patterns, content guide and decisions, validated against the component manifest, and the generators for every agent-facing projection.",
+  "description": "Void DS knowledge model v2 (SPEC-AGENTIC §3): rules, patterns, content guide and decisions, validated against the component manifest, and the generators for every agent-facing projection.",
   "scripts": {
     "build": "bun src/cli.ts build",
     "check": "bun src/cli.ts check",
@@ -11,6 +11,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@google/design.md": "0.4.0",
     "@types/bun": "1.4.5",
     "@void-ds/elements": "workspace:*",
     "@void-ds/react": "workspace:*",

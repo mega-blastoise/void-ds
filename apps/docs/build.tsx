@@ -1,6 +1,7 @@
 // Static build for the Void DS docs.
 //
-//   bun build.tsx           → dist/ (one index.html per Markdown page + assets)
+//   bun build.tsx           → dist/ (one index.html per Markdown page + assets,
+//                             plus <page>.md, llms.txt and llms-full.txt for agents)
 //
 // Pages are React-rendered on the server from content/**/*.md; demo islands and
 // the theme switcher hydrate from a single client bundle. The build fails on an
@@ -14,6 +15,7 @@ import { loadSite, type Page, type Site } from './src/content';
 import { Island, type RenderContext } from './src/demo';
 import { DocPage, HomePage, type Assets } from './src/layout';
 import { renderMarkdown } from './src/markdown';
+import { llmsFullTxt, llmsTxt, mdPath, pageMarkdown } from './src/projections';
 import { indexSite } from './src/xref';
 
 const here = (p: string) => new URL(p, import.meta.url).pathname;
@@ -57,7 +59,7 @@ function checkLinks(site: Site, html: Map<string, string>): string[] {
   for (const [url, doc] of html) {
     const ids = new Set([...doc.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     for (const [, href] of doc.matchAll(/\shref="([^"]+)"/g)) {
-      if (!href || /^(https?:|mailto:)/.test(href) || href.startsWith('/assets/')) continue;
+      if (!href || /^(https?:|mailto:)/.test(href) || href.startsWith('/assets/') || /^\/llms(-full)?\.txt$/.test(href)) continue;
       const [path, hash] = href.split('#') as [string, string | undefined];
       if (path && !known.has(path)) errors.push(`${url}: link to unknown page ${href}`);
       if (!path && hash && !ids.has(hash)) errors.push(`${url}: link to missing anchor #${hash}`);
@@ -80,6 +82,10 @@ export async function build(): Promise<{ pages: number; ms: number }> {
   if (broken.length) throw new Error(`broken links:\n  ${broken.join('\n  ')}`);
 
   for (const [url, doc] of html) await Bun.write(join(OUT, url, 'index.html'), doc);
+  // Markdown projections for agents (SPEC-AGENTIC §4.4)
+  for (const page of site.pages) await Bun.write(join(OUT, mdPath(page.url)), pageMarkdown(page));
+  await Bun.write(join(OUT, 'llms.txt'), llmsTxt(site));
+  await Bun.write(join(OUT, 'llms-full.txt'), llmsFullTxt(site));
   const notFound: Page = { ...site.home, url: '/404/', slug: '404', section: null, layout: 'page', title: 'Page not found', description: 'That page isn’t in the catalogue.', body: '[Back to the introduction](/)\n', headings: [], meta: {} };
   await Bun.write(join(OUT, '404.html'), renderPage(site, notFound, assets));
   return { pages: html.size, ms: Math.round(performance.now() - t0) };

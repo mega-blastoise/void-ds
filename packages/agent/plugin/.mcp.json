@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "void-ds": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@void-ds/mcp"
+      ]
+    }
+  }
+}

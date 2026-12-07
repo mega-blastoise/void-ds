@@ -41,6 +41,10 @@ Emit the same classes and data attributes as React (parity tests use `renderToSt
 
 ## Never
 
-- Edit generated files: `DESIGN.md`, `README.agent.md`, `packages/react/agent/SKILL.md`, `custom-elements.json`, `stickersheet/force-states.css`, `packages/react/src/generated/*`.
+- Edit generated files: `DESIGN.md`, `DESIGN.<brand>.md`, `README.agent.md`, `packages/react/agent/SKILL.md`, `packages/agent/plugin/`, `packages/agent/steering.md`, the `.claude/skills` copies, `custom-elements.json`, `stickersheet/force-states.css`, `packages/react/src/generated/*`.
 - Modify `deckvault` or `arcturus` (read-only references).
 - Publish, or push to a remote, without an explicit request.
+
+## Pull requests
+
+End every PR description with an **Uncertainty** section: what you could not verify (a brand or mode you didn't look at, a browser, a screen reader), assumptions you made, and anything a reviewer should check by eye. "None" is an acceptable answer only when you checked.

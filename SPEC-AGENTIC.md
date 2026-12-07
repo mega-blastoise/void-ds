@@ -300,6 +300,20 @@ The copy is already Markdown, so these projections are nearly free:
 - `/<page>.md` per page, with `demo` fences replaced by the demo source.
 - `Accept: text/markdown` content negotiation in the dev server and any host that supports it.
 
+### 4.5 As built (A3)
+
+- **Skills** are hand-written in `packages/agent/skills/<name>/SKILL.md` (Agent Skills format: `name`, `description`): `void-ds-build` (replaces `void-ds-consume`), `-review`, `-migrate`, `-brand`, `-a11y` and `-contribute`. `void-ds-contribute` is repo-only: `init` and the plugin skip it.
+- **Generated** by `bun run docs:design` (`packages/knowledge/src/generate-agent.ts`), checked by `--check`:
+  - `packages/agent/steering.md`: the T0 block (setup, MCP-first workflow, the top 10 rules by `steering` rank), about 700 tokens.
+  - `skills/*/agents/openai.yaml` for Codex (interface, policy, an `mcp` tool dependency on `void-ds`).
+  - `packages/agent/plugin/`: the Claude Code plugin (`.claude-plugin/plugin.json`, consumer skills, `.mcp.json`, `hooks/hooks.json` with the post-edit check).
+  - `.claude/skills/*` (this repo's copies) and `packages/react/agent/SKILL.md` (`void-ds-build`).
+- **Budgets** (`packages/knowledge/src/budget.ts`, about 3.5 characters per token): steering ≤ 1.2k, each SKILL.md ≤ 5k, DESIGN.md ≤ 20k. Every rule ID a skill or the steering block cites must be an active rule. All run in `bun run check`.
+- **DESIGN.md** follows Google's DESIGN.md spec (alpha): `colors` (light names, `-dark` twins), `typography`, `rounded`, `spacing` and `components` for the default brand, then Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Components → Do's and Don'ts, with Brands, Tones and the Agent Prompt Guide as appendix sections. `DESIGN.<brand>.md` repeats the tokens and foundations per brand. Every component colour pair is checked by the official linter (`@google/design.md` 0.4.0, a dev dependency of `@void-ds/knowledge`); errors and warnings fail the check.
+- **Docs projections:** the docs build writes `/<page>.md` (demo fences → source, api fences → Markdown tables, rules fences → rules), `/llms.txt` and `/llms-full.txt`. The dev server answers `Accept: text/markdown` with the page's Markdown.
+- **`void-ds init`** (`packages/agent/src/init.ts`): detects agents (CLAUDE.md/.claude/.mcp.json → Claude Code; .codex/.agents or a user-written AGENTS.md → Codex; .cursor → Cursor; none → Claude Code + Codex), picks `bunx` when the app has a Bun lockfile, and writes the steering block between markers, MCP entries merged by name, skills, and with `--hooks` the Claude Code post-edit hook. It prints, never writes, the ESLint lines and Codex hook advice. `--check` exits 1 on drift; `--dry-run` lists changes. Tested for idempotency on three fixture apps (`packages/agent/test/fixtures`).
+- **Not yet:** a plugin marketplace entry for one-command install (the plugin directory is ready), and `void_preview` in the build skill (A5).
+
 ---
 
 ## 5. L2: Enforcement (zero tokens, deterministic)
