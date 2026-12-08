@@ -23,7 +23,7 @@ const tj = JSON.parse(await Bun.file(tokensJson).text());
 const tokens = new Set<string>([...tj.global.map((t: { name: string }) => t.name), ...Object.values<any>(tj.brands).flatMap((b) => b.tokens.map((t: { name: string }) => t.name))]);
 
 const files = async (dirs: string[], glob: string) =>
-  (await Promise.all(dirs.map(async (d) => [...new Bun.Glob(glob).scanSync(resolve(d))].map((f) => resolve(d, f))))).flat();
+  (await Promise.all(dirs.map(async (d) => [...new Bun.Glob(glob).scanSync(resolve(d))].sort().map((f) => resolve(d, f))))).flat();
 
 const cssFiles = await files(values.css!, '**/*.css');
 const srcFiles = await files(values.src!, '**/*.{ts,tsx}');

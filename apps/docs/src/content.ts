@@ -93,7 +93,7 @@ function load(file: string, slug: string, section: string | null): Page {
 export function loadSite(root: string): Site {
   const home = load(join(root, 'index.md'), '', null);
   const sections: Section[] = [];
-  for (const dir of readdirSync(root, { withFileTypes: true })) {
+  for (const dir of readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     if (!dir.isDirectory()) continue;
     const base = join(root, dir.name);
     const { meta } = parseFrontmatter(readFileSync(join(base, '_section.md'), 'utf8'));

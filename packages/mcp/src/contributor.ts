@@ -40,7 +40,9 @@ export const GATES: Record<string, { command: string[]; what: string }> = {
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 const walk = (dir: string, ext: RegExp, out: string[] = []): string[] => {
   if (!existsSync(dir)) return out;
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
+  for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
+    a.name.localeCompare(b.name),
+  )) {
     if (
       e.name === "node_modules" ||
       e.name === "dist" ||
@@ -136,7 +138,7 @@ export function impact(repo: string, target: string) {
     return {
       kind: "component",
       name: c.name,
-      source: dir ? readdirSync(dir).map((f) => rel(join(dir, f))) : [],
+      source: dir ? readdirSync(dir).sort().map((f) => rel(join(dir, f))) : [],
       stylesheet: `packages/css/src/components/${c.css.split("/").at(-1)}`,
       element: c.element
         ? {
