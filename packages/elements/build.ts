@@ -8,7 +8,7 @@ import { join } from 'node:path';
 
 const root = new URL('.', import.meta.url).pathname;
 const src = join(root, 'src');
-const entries = [join(src, 'index.ts'), ...[...new Bun.Glob('elements/*.ts').scanSync(src)].filter((f) => !f.endsWith('.test.ts') && !f.endsWith('.stories.ts')).map((f) => join(src, f))];
+const entries = [join(src, 'index.ts'), ...[...new Bun.Glob('elements/*.ts').scanSync(src)].sort().filter((f) => !f.endsWith('.test.ts') && !f.endsWith('.stories.ts')).map((f) => join(src, f))];
 await rm(join(root, 'dist'), { recursive: true, force: true });
 // Modules are preserved (one output per source file): Bun.build's code splitting
 // drops the import half of barrel re-exports (same bug as in @void-ds/react).
@@ -22,7 +22,7 @@ const rewrite = (code: string, from: string) =>
     if (!out) throw new Error(`${from}: cannot resolve ${spec}`);
     return `${pre}${q}${out}${q}`;
   });
-const sources = [...new Bun.Glob('**/*.ts').scanSync(src)].filter((f) => !/\.(test|stories)\.ts$/.test(f));
+const sources = [...new Bun.Glob('**/*.ts').scanSync(src)].sort().filter((f) => !/\.(test|stories)\.ts$/.test(f));
 for (const f of sources) {
   const js = rewrite(transpiler.transformSync(await Bun.file(join(src, f)).text()), join(src, f));
   for (const target of ['bun', 'node', 'browser']) await Bun.write(join(root, 'dist', target, f.replace(/\.ts$/, '.js')), js);

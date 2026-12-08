@@ -21,7 +21,7 @@ const pkg = JSON.parse(await Bun.file(join(root, 'package.json')).text()) as { v
 await $`bun ${join(root, 'scripts/gen-css-vars.ts')}`.quiet();
 await rm(join(root, 'dist'), { recursive: true, force: true });
 
-const files = [...new Bun.Glob('**/*.{ts,tsx}').scanSync(src)].filter((f) => !/\.(test|stories)\.tsx?$/.test(f));
+const files = [...new Bun.Glob('**/*.{ts,tsx}').scanSync(src)].sort().filter((f) => !/\.(test|stories)\.tsx?$/.test(f));
 const exists = (p: string) => Bun.file(p).size > 0 || false;
 
 /** './Button' | '../Spinner' → './Button.js' | '../Spinner/index.js' */
@@ -87,7 +87,7 @@ for (const f of new Bun.Glob('**/*.d.ts').scanSync(join(root, 'dist/types'))) {
 
 // Manifest (SPEC §9.1): every *Meta export, plus the token manifest's theming summary.
 const metas: unknown[] = [];
-for (const f of new Bun.Glob('components/*/*.meta.ts').scanSync(src)) {
+for (const f of [...new Bun.Glob('components/*/*.meta.ts').scanSync(src)].sort()) {
   const mod = await import(join(src, f));
   for (const [k, v] of Object.entries(mod)) if (k.endsWith('Meta')) metas.push(v);
 }

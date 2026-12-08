@@ -4,7 +4,7 @@
 const here = (p: string) => new URL(p, import.meta.url).pathname;
 const cssDir = here('../../css/src/components/');
 const groups = new Map<string, Set<string>>();
-for (const f of new Bun.Glob('*.css').scanSync(cssDir)) {
+for (const f of [...new Bun.Glob('*.css').scanSync(cssDir)].sort()) {
   const css = await Bun.file(cssDir + f).text();
   for (const [, name] of css.matchAll(/(--void-([a-z]+(?:-[a-z]+)*?)-[a-z0-9-]+)\s*:/g)) {
     if (name!.startsWith('--void-sys') || name!.startsWith('--void-ref') || name!.startsWith('--void-tone')) continue;

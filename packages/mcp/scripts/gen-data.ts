@@ -209,9 +209,9 @@ const docs: {
   description: string;
   body: string;
 }[] = [];
-for (const f of new Bun.Glob("**/*.md").scanSync(
-  join(repo, "apps/docs/content"),
-)) {
+for (const f of [
+  ...new Bun.Glob("**/*.md").scanSync(join(repo, "apps/docs/content")),
+].sort()) {
   const src = await text(`apps/docs/content/${f}`);
   const fm = /^---\n([^]*?)\n---\n/.exec(src);
   const field = (k: string) =>

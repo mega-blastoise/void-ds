@@ -16,7 +16,7 @@ const allTests = (await Promise.all([...new Bun.Glob('**/*.test.tsx').scanSync(c
 
 let metas = 0;
 for (const dir of dirs.sort()) {
-  const files = [...new Bun.Glob('*').scanSync(join(comps, dir))];
+  const files = [...new Bun.Glob('*').scanSync(join(comps, dir))].sort();
   const meta = files.find((f) => f.endsWith('.meta.ts'));
   const story = files.find((f) => f.endsWith('.stories.tsx'));
   const sources = files.filter((f) => f.endsWith('.tsx') && !f.includes('.stories.') && !f.includes('.test.'));

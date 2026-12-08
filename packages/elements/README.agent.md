@@ -6,17 +6,17 @@
 - **MUST** Switch brand/mode with `data-void-brand` / `data-void-mode` (VoidThemeProvider, ThemeScope or `<void-theme-switcher>`); never swap stylesheets. (ID: THEME_VIA_ATTRIBUTES)
 - **MUST** Give icon-only buttons an `aria-label` (`<IconButton>` requires it). (ID: ICON_BUTTON_LABEL)
 
-- `<void-theme-switcher>` (control, brands, system, target, storage-key) — Segmented control bound to VoidThemeProvider: light / dark / system, or brand. Writes data-void-brand / data-void-mode and persists the choice (same key as the theme-script).
 - `<void-alert>` (tone, variant, no-icon) — Callout: tone wash, tone icon, medium title, body in the tone's deep colour, optional actions.
-- `<void-spinner>` (size, label, aria-hidden) — Indeterminate activity indicator. Inherits currentColor.
-- `<void-progress>` (tone, size, value, max) — Determinate or indeterminate progress bar; ProgressField adds a label, value and hint.
+- `<void-badge>` (variant, tone, size, shape) — Short status or category label. Sentence case, medium weight.
 - `<void-button>` (variant, tone, size, shape, icon-only, loading, disabled, type, name, value, aria-label, aria-describedby, aria-pressed, aria-expanded) — A square Button for a single icon. aria-label is required.
 - `<void-card>` (variant, size, interactive) — Groups related content on a raised surface. Optional media, header, body and footer slots.
+- `<void-progress>` (tone, size, value, max) — Determinate or indeterminate progress bar; ProgressField adds a label, value and hint.
+- `<void-separator>` (variant, orientation, semantic) — Hairline divider, horizontal or vertical; SeparatorLabel adds centred text.
+- `<void-spinner>` (size, label, aria-hidden) — Indeterminate activity indicator. Inherits currentColor.
 - `<void-switch>` (size, checked, disabled, value, aria-label, aria-labelledby, aria-describedby) — Immediate on/off setting. White thumb, alpha track, accent when on.
-- `<void-badge>` (variant, tone, size, shape) — Short status or category label. Sentence case, medium weight.
 - `<void-tab>` (disabled) — A tab trigger inside <void-tabs> (role="tab").
 - `<void-tab-panel>`  — A tab panel inside <void-tabs> (role="tabpanel").
 - `<void-tabs>` (value, variant, orientation) — Switch between views. Line (underline, 24px rhythm, counts), pills, or enclosed (segmented).
-- `<void-separator>` (variant, orientation, semantic) — Hairline divider, horizontal or vertical; SeparatorLabel adds centred text.
+- `<void-theme-switcher>` (control, brands, system, target, storage-key) — Segmented control bound to VoidThemeProvider: light / dark / system, or brand. Writes data-void-brand / data-void-mode and persists the choice (same key as the theme-script).
 
 Machine-readable: `custom-elements.json`.

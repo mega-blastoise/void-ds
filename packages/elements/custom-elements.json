@@ -4,85 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "dist/browser/elements/theme-switcher.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "name": "VoidThemeSwitcher",
-          "tagName": "void-theme-switcher",
-          "customElement": true,
-          "description": "Segmented control bound to VoidThemeProvider: light / dark / system, or brand. Writes data-void-brand / data-void-mode and persists the choice (same key as the theme-script).",
-          "attributes": [
-            {
-              "name": "control",
-              "description": "Which setting to switch.",
-              "type": {
-                "text": "'mode' | 'brand'"
-              },
-              "default": "\"mode\""
-            },
-            {
-              "name": "brands",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "system",
-              "description": "Offer \"System\".",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "\"true\""
-            },
-            {
-              "name": "target",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "storage-key",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "events": [
-            {
-              "name": "change",
-              "description": "Brand or mode changed; detail { brand } | { mode }."
-            }
-          ],
-          "slots": [
-            {
-              "name": "",
-              "description": "Content (light DOM)."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "VoidThemeSwitcher",
-          "declaration": {
-            "name": "VoidThemeSwitcher",
-            "module": "dist/browser/elements/theme-switcher.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "void-theme-switcher",
-          "declaration": {
-            "name": "VoidThemeSwitcher",
-            "module": "dist/browser/elements/theme-switcher.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "dist/browser/elements/alert.js",
       "declarations": [
         {
@@ -144,103 +65,44 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/browser/elements/spinner.js",
+      "path": "dist/browser/elements/badge.js",
       "declarations": [
         {
           "kind": "class",
-          "name": "VoidSpinner",
-          "tagName": "void-spinner",
+          "name": "VoidBadge",
+          "tagName": "void-badge",
           "customElement": true,
-          "description": "Indeterminate activity indicator. Inherits currentColor.",
+          "description": "Short status or category label. Sentence case, medium weight.",
           "attributes": [
             {
-              "name": "size",
-              "description": "0.875rem / 1em / 1.5rem / 2rem.",
+              "name": "variant",
+              "description": "Surface = wash + inset ring (Tailwind).",
               "type": {
-                "text": "'sm' | 'md' | 'lg' | 'xl'"
+                "text": "'surface' | 'soft' | 'solid' | 'outline' | 'dot'"
               },
-              "default": "\"md\""
+              "default": "\"surface\""
             },
-            {
-              "name": "label",
-              "description": "Accessible label (role=\"status\").",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"Loading\""
-            },
-            {
-              "name": "aria-hidden",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "events": [],
-          "slots": [
-            {
-              "name": "",
-              "description": "Content (light DOM)."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "VoidSpinner",
-          "declaration": {
-            "name": "VoidSpinner",
-            "module": "dist/browser/elements/spinner.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "void-spinner",
-          "declaration": {
-            "name": "VoidSpinner",
-            "module": "dist/browser/elements/spinner.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/browser/elements/progress.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "name": "VoidProgress",
-          "tagName": "void-progress",
-          "customElement": true,
-          "description": "Determinate or indeterminate progress bar; ProgressField adds a label, value and hint.",
-          "attributes": [
             {
               "name": "tone",
-              "description": "Fill colour (accent default).",
+              "description": "Colour palette.",
               "type": {
-                "text": "Tone"
-              }
+                "text": "'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "default": "\"neutral\""
             },
             {
               "name": "size",
-              "description": "4 / 8 / 12px.",
+              "description": "18 / 22 / 26px.",
               "type": {
                 "text": "'sm' | 'md' | 'lg'"
               },
               "default": "\"md\""
             },
             {
-              "name": "value",
-              "description": "null = indeterminate.",
+              "name": "shape",
+              "description": "Fully rounded.",
               "type": {
-                "text": "number | null"
-              }
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "string"
+                "text": "'pill'"
               }
             }
           ],
@@ -256,18 +118,18 @@
       "exports": [
         {
           "kind": "js",
-          "name": "VoidProgress",
+          "name": "VoidBadge",
           "declaration": {
-            "name": "VoidProgress",
-            "module": "dist/browser/elements/progress.js"
+            "name": "VoidBadge",
+            "module": "dist/browser/elements/badge.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "void-progress",
+          "name": "void-badge",
           "declaration": {
-            "name": "VoidProgress",
-            "module": "dist/browser/elements/progress.js"
+            "name": "VoidBadge",
+            "module": "dist/browser/elements/badge.js"
           }
         }
       ]
@@ -471,6 +333,198 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/browser/elements/progress.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "VoidProgress",
+          "tagName": "void-progress",
+          "customElement": true,
+          "description": "Determinate or indeterminate progress bar; ProgressField adds a label, value and hint.",
+          "attributes": [
+            {
+              "name": "tone",
+              "description": "Fill colour (accent default).",
+              "type": {
+                "text": "Tone"
+              }
+            },
+            {
+              "name": "size",
+              "description": "4 / 8 / 12px.",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "\"md\""
+            },
+            {
+              "name": "value",
+              "description": "null = indeterminate.",
+              "type": {
+                "text": "number | null"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Content (light DOM)."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "VoidProgress",
+          "declaration": {
+            "name": "VoidProgress",
+            "module": "dist/browser/elements/progress.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "void-progress",
+          "declaration": {
+            "name": "VoidProgress",
+            "module": "dist/browser/elements/progress.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/browser/elements/separator.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "VoidSeparator",
+          "tagName": "void-separator",
+          "customElement": true,
+          "description": "Hairline divider, horizontal or vertical; SeparatorLabel adds centred text.",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "Strong uses hairline-strong.",
+              "type": {
+                "text": "'default' | 'strong'"
+              },
+              "default": "\"default\""
+            },
+            {
+              "name": "orientation",
+              "description": "Radix orientation.",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "default": "\"horizontal\""
+            },
+            {
+              "name": "semantic",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Content (light DOM)."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "VoidSeparator",
+          "declaration": {
+            "name": "VoidSeparator",
+            "module": "dist/browser/elements/separator.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "void-separator",
+          "declaration": {
+            "name": "VoidSeparator",
+            "module": "dist/browser/elements/separator.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/browser/elements/spinner.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "VoidSpinner",
+          "tagName": "void-spinner",
+          "customElement": true,
+          "description": "Indeterminate activity indicator. Inherits currentColor.",
+          "attributes": [
+            {
+              "name": "size",
+              "description": "0.875rem / 1em / 1.5rem / 2rem.",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "default": "\"md\""
+            },
+            {
+              "name": "label",
+              "description": "Accessible label (role=\"status\").",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Loading\""
+            },
+            {
+              "name": "aria-hidden",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Content (light DOM)."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "VoidSpinner",
+          "declaration": {
+            "name": "VoidSpinner",
+            "module": "dist/browser/elements/spinner.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "void-spinner",
+          "declaration": {
+            "name": "VoidSpinner",
+            "module": "dist/browser/elements/spinner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/browser/elements/switch.js",
       "declarations": [
         {
@@ -555,77 +609,6 @@
           "declaration": {
             "name": "VoidSwitch",
             "module": "dist/browser/elements/switch.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/browser/elements/badge.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "name": "VoidBadge",
-          "tagName": "void-badge",
-          "customElement": true,
-          "description": "Short status or category label. Sentence case, medium weight.",
-          "attributes": [
-            {
-              "name": "variant",
-              "description": "Surface = wash + inset ring (Tailwind).",
-              "type": {
-                "text": "'surface' | 'soft' | 'solid' | 'outline' | 'dot'"
-              },
-              "default": "\"surface\""
-            },
-            {
-              "name": "tone",
-              "description": "Colour palette.",
-              "type": {
-                "text": "'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'danger'"
-              },
-              "default": "\"neutral\""
-            },
-            {
-              "name": "size",
-              "description": "18 / 22 / 26px.",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "\"md\""
-            },
-            {
-              "name": "shape",
-              "description": "Fully rounded.",
-              "type": {
-                "text": "'pill'"
-              }
-            }
-          ],
-          "events": [],
-          "slots": [
-            {
-              "name": "",
-              "description": "Content (light DOM)."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "VoidBadge",
-          "declaration": {
-            "name": "VoidBadge",
-            "module": "dist/browser/elements/badge.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "void-badge",
-          "declaration": {
-            "name": "VoidBadge",
-            "module": "dist/browser/elements/badge.js"
           }
         }
       ]
@@ -767,39 +750,56 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/browser/elements/separator.js",
+      "path": "dist/browser/elements/theme-switcher.js",
       "declarations": [
         {
           "kind": "class",
-          "name": "VoidSeparator",
-          "tagName": "void-separator",
+          "name": "VoidThemeSwitcher",
+          "tagName": "void-theme-switcher",
           "customElement": true,
-          "description": "Hairline divider, horizontal or vertical; SeparatorLabel adds centred text.",
+          "description": "Segmented control bound to VoidThemeProvider: light / dark / system, or brand. Writes data-void-brand / data-void-mode and persists the choice (same key as the theme-script).",
           "attributes": [
             {
-              "name": "variant",
-              "description": "Strong uses hairline-strong.",
+              "name": "control",
+              "description": "Which setting to switch.",
               "type": {
-                "text": "'default' | 'strong'"
+                "text": "'mode' | 'brand'"
               },
-              "default": "\"default\""
+              "default": "\"mode\""
             },
             {
-              "name": "orientation",
-              "description": "Radix orientation.",
+              "name": "brands",
               "type": {
-                "text": "'horizontal' | 'vertical'"
-              },
-              "default": "\"horizontal\""
+                "text": "string"
+              }
             },
             {
-              "name": "semantic",
+              "name": "system",
+              "description": "Offer \"System\".",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "\"true\""
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "storage-key",
               "type": {
                 "text": "string"
               }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "change",
+              "description": "Brand or mode changed; detail { brand } | { mode }."
+            }
+          ],
           "slots": [
             {
               "name": "",
@@ -811,18 +811,18 @@
       "exports": [
         {
           "kind": "js",
-          "name": "VoidSeparator",
+          "name": "VoidThemeSwitcher",
           "declaration": {
-            "name": "VoidSeparator",
-            "module": "dist/browser/elements/separator.js"
+            "name": "VoidThemeSwitcher",
+            "module": "dist/browser/elements/theme-switcher.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "void-separator",
+          "name": "void-theme-switcher",
           "declaration": {
-            "name": "VoidSeparator",
-            "module": "dist/browser/elements/separator.js"
+            "name": "VoidThemeSwitcher",
+            "module": "dist/browser/elements/theme-switcher.js"
           }
         }
       ]
