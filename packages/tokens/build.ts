@@ -1,6 +1,8 @@
 // @void-ds/tokens build (SPEC §5.6, §10.1).
 //
 //   bun run build            all outputs + contrast gate + check:refs
+//   bun build.ts --check     the gates only; writes nothing (safe to run while
+//                            other packages read dist/)
 //
 // Sources: src/global/*.tokens.json (brand-independent) and src/brands/*.tokens.json.
 // Fails (exit 1) if any brand × mode contrast pair or tier/vocabulary rule fails.
@@ -50,6 +52,7 @@ async function main() {
     if (bad.length) failed = true;
   }
   if (failed) process.exit(1);
+  if (process.argv.includes('--check')) return;
 
   // ── CSS ────────────────────────────────────────────────────────────────
   await rm(here('dist'), { recursive: true, force: true });
