@@ -4,11 +4,18 @@ on:
   push: { branches: [main] }
   pull_request:
 
-concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    # Job-level so the Chromatic steps' `if:` can see whether the secrets exist
+    # (step-level env isn't visible to that step's own `if:`).
+    env:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      CHROMATIC_ELEMENTS_PROJECT_TOKEN: ${{ secrets.CHROMATIC_ELEMENTS_PROJECT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 } # Chromatic TurboSnap needs history
@@ -23,11 +30,9 @@ jobs:
       - run: bun run release:dry-run   # pack every public package; publint + attw on the tarballs
       - name: Chromatic (React Storybook)
         if: ${{ env.CHROMATIC_PROJECT_TOKEN != '' }}
-        env: { CHROMATIC_PROJECT_TOKEN: '${{ secrets.CHROMATIC_PROJECT_TOKEN }}' }
         working-directory: apps/storybook
         run: bunx chromatic --project-token "$CHROMATIC_PROJECT_TOKEN" --only-changed --exit-zero-on-changes --storybook-build-dir storybook-static
       - name: Chromatic (Elements Storybook)
         if: ${{ env.CHROMATIC_ELEMENTS_PROJECT_TOKEN != '' }}
-        env: { CHROMATIC_ELEMENTS_PROJECT_TOKEN: '${{ secrets.CHROMATIC_ELEMENTS_PROJECT_TOKEN }}' }
         working-directory: apps/storybook-elements
         run: bunx chromatic --project-token "$CHROMATIC_ELEMENTS_PROJECT_TOKEN" --only-changed --exit-zero-on-changes --storybook-build-dir storybook-static

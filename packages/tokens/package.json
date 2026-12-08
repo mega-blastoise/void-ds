@@ -53,7 +53,7 @@
   },
   "scripts": {
     "build": "bun build.ts",
-    "check": "bun build.ts",
+    "check": "bun build.ts --check",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json",
     "check:publish": "publint && attw --pack --profile esm-only --exclude-entrypoints ./css ./css/all ./css/brands/signal ./iife ./json ./resolved ./manifest ./theme-script ."
