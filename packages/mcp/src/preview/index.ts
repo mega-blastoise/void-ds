@@ -87,7 +87,7 @@ export async function renderPage(input: PageInput): Promise<PageResult> {
   const viewport = input.viewport ?? VIEWPORTS['desktop']!;
   const timeout = input.timeoutMs ?? 30_000;
   const { server, origin } = await serve(input.files);
-  const browser = await Browser.launch(chrome);
+  const browser = await Browser.launch(chrome, timeout); // a cold first start can be slow (CI, laptops)
   const errors: string[] = [], blocked: string[] = [];
   try {
     return await withTimeout((async () => {
