@@ -1,6 +1,6 @@
 {
   "name": "@void-ds/elements",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Void DS light-DOM custom elements: <void-button>, <void-tabs>, <void-switch>… styled by @void-ds/css, no framework.",
   "type": "module",
   "files": [

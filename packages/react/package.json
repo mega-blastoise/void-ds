@@ -1,6 +1,6 @@
 {
   "name": "@void-ds/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React components for Void DS: thin, open-by-default wrappers over Radix primitives, styled by @void-ds/css.",
   "license": "MIT",
   "homepage": "https://mega-blastoise.github.io/void-ds/",
