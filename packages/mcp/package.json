@@ -1,7 +1,6 @@
 {
   "name": "@void-ds/mcp",
   "version": "0.0.0",
-  "private": true,
   "description": "The Void DS MCP server: components, patterns, tokens, rules, validation and contrast for coding agents. Local only (stdio, or loopback HTTP); knowledge bundled, works offline.",
   "license": "MIT",
   "homepage": "https://mega-blastoise.github.io/void-ds/",

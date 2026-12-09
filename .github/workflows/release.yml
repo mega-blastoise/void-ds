@@ -4,7 +4,7 @@
 #   publish  only when no changesets are pending AND some public package's
 #            version isn't on npm yet (i.e. the version PR was just merged).
 #            Runs in the protected `npm-publish` environment: approving it is GATE 2.
-# Packages stay "private": true until Gate 2, so publish never runs until then.
+# Gate 2 has two stops: merging the version PR, then approving the publish job.
 name: release
 on:
   push: { branches: [main] }
