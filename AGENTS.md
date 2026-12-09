@@ -107,4 +107,4 @@ bun run changeset              # record a release note for a public package
 
 ## Layout
 
-See SPEC §4.1. `packages/{tokens,css,react,elements,lint,mcp,agent,prev}` are public (kept `"private": true` until the Gate 2 publish). `packages/{build,knowledge,tsconfig}` are internal. `packages/lint/check-refs.ts` and `@void-ds/lint/stylelint` are internal gates for Void's own CSS. `apps/storybook*` arrive in Phase 3; `apps/docs` is the docs site (SPEC §10.4). Skills are written in `packages/agent/skills`; `.claude/skills` holds generated copies (SPEC-AGENTIC §4.5).
+See SPEC §4.1. `packages/{tokens,css,react,elements,lint,mcp,agent,prev}` are public (published to npm at one shared version; `"private": true` came off at Gate 2). `packages/{build,knowledge,tsconfig}` are internal. `packages/lint/check-refs.ts` and `@void-ds/lint/stylelint` are internal gates for Void's own CSS. `apps/storybook*` arrive in Phase 3; `apps/docs` is the docs site (SPEC §10.4). Skills are written in `packages/agent/skills`; `.claude/skills` holds generated copies (SPEC-AGENTIC §4.5).

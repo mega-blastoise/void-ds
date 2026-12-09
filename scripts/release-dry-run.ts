@@ -1,7 +1,5 @@
-// Publish dry-run (SPEC §10.2 / Gate 2). Public packages stay "private": true
-// until the requester runs Gate 2, so `bun publish --dry-run` refuses them by
-// design. Instead this packs each public package exactly as `bun publish`
-// would (`bun pm pack`, which rewrites workspace:* ranges) and validates the
+// Publish dry-run (SPEC §10.2 / Gate 2). Packs each public package exactly as
+// `bun publish` would (`bun pm pack`, which rewrites workspace:* ranges) and validates the
 // tarball: no workspace: ranges, every exported/declared file present, the
 // README.agent.md slice included, publint and attw clean.
 import { $ } from 'bun';
@@ -49,4 +47,4 @@ for (const name of PUBLIC) {
   await rm(out, { recursive: true, force: true });
 }
 if (failed) process.exit(1);
-console.log('✓ publish dry-run: every public package packs cleanly (still "private": true — Gate 2 flips it)');
+console.log('✓ publish dry-run: every public package packs cleanly');
