@@ -13,9 +13,6 @@ bun add @void-ds/react @void-ds/css @void-ds/tokens
 bun add react react-dom
 ```
 
-> [!NOTE]
-> Until the first npm release, use `"@void-ds/react": "workspace:*"` (and friends) inside the void-ds monorepo.
-
 ## Load the CSS once
 
 Components never import CSS. Load the bundle once at the root of your app:
