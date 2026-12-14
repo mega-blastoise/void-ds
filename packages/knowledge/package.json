@@ -13,9 +13,9 @@
   "devDependencies": {
     "@google/design.md": "0.4.0",
     "@types/bun": "1.4.5",
-    "@void-ds/elements": "0.1.0",
-    "@void-ds/react": "0.1.0",
-    "@void-ds/tokens": "0.1.0",
+    "@void-ds/elements": "0.1.1",
+    "@void-ds/react": "0.1.1",
+    "@void-ds/tokens": "0.1.1",
     "@void-ds/tsconfig": "0.0.0",
     "typescript": "7.0.2"
   },

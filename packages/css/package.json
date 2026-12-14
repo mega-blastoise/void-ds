@@ -1,6 +1,6 @@
 {
   "name": "@void-ds/css",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-free component CSS for Void DS: cascade-layered, CSS-variable driven, data-attribute variants. One visual contract for React, web components and plain HTML.",
   "license": "MIT",
   "homepage": "https://mega-blastoise.github.io/void-ds/",
@@ -41,7 +41,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@void-ds/tokens": "0.1.0"
+    "@void-ds/tokens": "0.1.1"
   },
   "devDependencies": {
     "@void-ds/tsconfig": "0.0.0",
