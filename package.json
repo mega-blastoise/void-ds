@@ -23,7 +23,7 @@
     "lint": "turbo run lint",
     "check:refs": "turbo run check",
     "check:contrast": "bun --filter @void-ds/tokens build",
-    "check:manifest": "bun scripts/check-manifest.ts && bun packages/knowledge/src/cli.ts check",
+    "check:manifest": "bun scripts/check-no-workspace.ts && bun scripts/check-manifest.ts && bun packages/knowledge/src/cli.ts check",
     "lint:css": "turbo run lint",
     "docs:design": "bun packages/knowledge/src/cli.ts design",
     "docs:dev": "bun run --cwd apps/docs dev",

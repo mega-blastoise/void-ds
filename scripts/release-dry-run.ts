@@ -1,7 +1,9 @@
 // Publish dry-run (SPEC §10.2 / Gate 2). Packs each public package exactly as
-// `bun publish` would (`bun pm pack`, which rewrites workspace:* ranges) and validates the
-// tarball: no workspace: ranges, every exported/declared file present, the
-// README.agent.md slice included, publint and attw clean.
+// `changeset publish` does: with `npm pack`, which ships package.json as it is
+// (no `workspace:` rewriting; scripts/check-no-workspace.ts keeps them out).
+// Validates the tarball: no workspace: ranges, every
+// exported/declared file present, the README.agent.md slice included, publint
+// and attw clean.
 import { $ } from 'bun';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -21,12 +23,12 @@ let failed = 0;
 for (const name of PUBLIC) {
   const dir = join(root, 'packages', name);
   const out = await mkdtemp(join(tmpdir(), `void-pack-${name}-`));
-  await $`bun pm pack --destination ${out} --quiet`.cwd(dir).quiet();
+  await $`npm pack --pack-destination ${out} --silent`.cwd(dir).quiet();
   const tgz = join(out, (await Array.fromAsync(new Bun.Glob('*.tgz').scan(out)))[0]!);
   await $`tar xzf ${tgz}`.cwd(out).quiet();
   const pkg = JSON.parse(await Bun.file(join(out, 'package/package.json')).text());
   const problems: string[] = [];
-  for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies'])
+  for (const field of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'])
     for (const [dep, range] of Object.entries<string>(pkg[field] ?? {})) if (range.startsWith('workspace:')) problems.push(`${field}.${dep} = ${range}`);
   if (!(await Bun.file(join(out, 'package/README.agent.md')).exists())) problems.push('README.agent.md missing');
   const targets = new Set<string>();

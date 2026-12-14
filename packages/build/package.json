@@ -8,6 +8,6 @@
     "dist"
   ],
   "devDependencies": {
-    "@void-ds/tsconfig": "workspace:*"
+    "@void-ds/tsconfig": "0.0.0"
   }
 }

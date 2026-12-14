@@ -1,5 +1,6 @@
 [install]
-# Exact versions everywhere (SPEC §4.3); workspace deps use workspace:*.
+# Exact versions everywhere (SPEC §4.3), internal @void-ds deps included: they pin
+# the real version, never workspace: (scripts/check-no-workspace.ts).
 exact = true
 
 [test]
