@@ -1,5 +1,12 @@
 # @void-ds/css
 
+## 0.1.1
+
+### Patch Changes
+
+- 4967ba0: Fix installing from npm: 0.1.0 of `@void-ds/css`, `@void-ds/mcp`, `@void-ds/agent` and `@void-ds/prev` was published with `workspace:*` dependency ranges, which npm can't resolve. Every internal dependency now names a real version. Use 0.1.1 or later.
+- @void-ds/tokens@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@void-ds/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React components for Void DS: thin, open-by-default wrappers over Radix primitives, styled by @void-ds/css.",
   "license": "MIT",
   "homepage": "https://mega-blastoise.github.io/void-ds/",
@@ -60,8 +60,8 @@
     "@types/bun": "1.4.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@void-ds/css": "0.1.0",
-    "@void-ds/tokens": "0.1.0",
+    "@void-ds/css": "0.1.1",
+    "@void-ds/tokens": "0.1.1",
     "@void-ds/tsconfig": "0.0.0",
     "axe-core": "4.14.1",
     "happy-dom": "21.0.4",

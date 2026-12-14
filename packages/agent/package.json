@@ -1,6 +1,6 @@
 {
   "name": "@void-ds/agent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The void-ds CLI for coding agents and CI: init (agent setup: steering, MCP, skills, hook), check (lint against Void DS rules, agent post-edit hook) and mcp (the Void DS MCP server). Ships the Void DS skills and Claude Code plugin.",
   "license": "MIT",
   "homepage": "https://mega-blastoise.github.io/void-ds/",
@@ -40,8 +40,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@void-ds/lint": "0.1.0",
-    "@void-ds/mcp": "0.1.0",
+    "@void-ds/lint": "0.1.1",
+    "@void-ds/mcp": "0.1.1",
     "cac": "7.1.1",
     "oxc-parser": "0.161.0",
     "picocolors": "1.1.1"

@@ -1,6 +1,6 @@
 {
   "name": "@void-ds/lint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Void DS guardrails: eslint-plugin-void, the app Stylelint config, and the check engine behind `void-ds check` and MCP void_validate.",
   "license": "MIT",
   "homepage": "https://mega-blastoise.github.io/void-ds/",
@@ -51,10 +51,10 @@
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
-    "@void-ds/css": "0.1.0",
+    "@void-ds/css": "0.1.1",
     "@void-ds/knowledge": "0.0.0",
-    "@void-ds/react": "0.1.0",
-    "@void-ds/tokens": "0.1.0",
+    "@void-ds/react": "0.1.1",
+    "@void-ds/tokens": "0.1.1",
     "@void-ds/tsconfig": "0.0.0",
     "eslint": "10.16.0",
     "postcss": "8.5.34",
