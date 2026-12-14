@@ -51,11 +51,11 @@
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
-    "@void-ds/css": "workspace:*",
-    "@void-ds/knowledge": "workspace:*",
-    "@void-ds/react": "workspace:*",
-    "@void-ds/tokens": "workspace:*",
-    "@void-ds/tsconfig": "workspace:*",
+    "@void-ds/css": "0.1.0",
+    "@void-ds/knowledge": "0.0.0",
+    "@void-ds/react": "0.1.0",
+    "@void-ds/tokens": "0.1.0",
+    "@void-ds/tsconfig": "0.0.0",
     "eslint": "10.16.0",
     "postcss": "8.5.34",
     "typescript": "7.0.2"

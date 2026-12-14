@@ -115,7 +115,7 @@ apps/storybook*, apps/docs ──► built dist/ of the public packages
 |---|---|
 | Runtime / package manager | Bun ≥ 1.3.14 (`packageManager` field pinned; `bunfig.toml` `exact = true`) |
 | Pinned at scaffold (2026-11-30) | turbo 2.11.13 · typescript 7.0.2 (native; `--emitDeclarationOnly` + `isolatedDeclarations` verified) · @changesets/cli 3.1.0 · @types/bun 1.4.5 |
-| Monorepo | Turborepo 2.x, Bun workspaces, `workspace:*` protocol |
+| Monorepo | Turborepo 2.x, Bun workspaces; internal dependencies pin the real version (never `workspace:`; `bun run check` enforces it) |
 | Tokens | Style Dictionary (latest major, DTCG-native) |
 | Bundling | `Bun.build` for JS and CSS. Type declarations come from a separate `tsc --emitDeclarationOnly` pass. |
 | Behavior primitives | `radix-ui` (unified package) |
@@ -506,7 +506,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 
 - **Changesets in independent mode.** Every PR that changes a public package adds a changeset. Repo-only changes use an empty changeset, which is the equivalent of deckvault's `internal` cohort (K6).
 - `changeset version` bumps only the packages it touches, plus internal dependents according to the configured `updateInternalDependencies`. Tags are per package: `@void-ds/react@1.4.0`.
-- Publishing runs in CI through `bun publish`, which rewrites `workspace:*`. It runs per changed package after `turbo build` and the guardrails pass.
+- Publishing runs in CI through `changeset publish` (npm) after `turbo build` and the guardrails pass. npm ships package.json as it is, so internal dependencies pin real versions, never `workspace:`.
 - Storybook deploys to **Chromatic** (hosted docs and visual review) on every `main` push. The stickersheet deploys as static pages.
 
 ### 10.3 Storybook and Chromatic
@@ -539,7 +539,7 @@ Each public package has its own `build.ts` that uses `@void-ds/build` presets:
 | 3 — React T1–T2 + Storybook + Chromatic | ✅ **Built 2026-11-30.** T1–T2 components with meta, stories, tests (axe), a dist import test, `.github/workflows/ci.yml`, and Storybook 10. | Storybook builds and renders from dist (verified headless across brands). The Chromatic baseline needs a project token, so the CI step is ready but dormant. **GATE 1** was waived by the requester ("work through these phases autonomously"). |
 | 4 — React T3–T4 | ✅ **Built 2026-11-30.** Dialog/AlertDialog, Popover, Tooltip, DropdownMenu, Toast (+ `useToast`), Tabs, Segmented, Accordion, Breadcrumb, Pagination (+ `getPageRange`), Nav/NavLink, Progress/ProgressField, Alert, Avatar/AvatarGroup, ScrollArea, VoidThemeProvider/ThemeSwitcher. 32 tests (behaviour + axe); stories for every component. | ✅ All guardrails green (build, lint, check-refs, typecheck, tests). Overlays verified in Storybook across brands/modes. |
 | 5 — Elements v1 | ✅ **Built 2026-11-30.** Base class, the §8.2 subset (+ tab/tab-panel), CEM, Storybook B, 13 tests including React parity and a dist import test. | ✅ Visual parity: the Badge matrix is pixel-identical to React across brands/modes, and the Button matrix differs only by spinner animation phase. |
-| 6 — Agent layer + release | ✅ **Built 2026-11-30.** Generated DESIGN.md + README.agent.md slices, rule IDs, check:manifest, skills/agents, root guardrail scripts, `release:dry-run`, `.github/workflows/release.yml` (Changesets; publish only in the protected `npm-publish` environment). | ✅ Dry-run passes: every public package packs with `workspace:*` rewritten, all export targets present, publint and attw clean. **GATE 2 is the requester's:** pick the npm scope (OQ-4), remove `"private": true`, set the `NPM_TOKEN` secret and environment reviewers, then merge the Changesets version PR. |
+| 6 — Agent layer + release | ✅ **Built 2026-11-30.** Generated DESIGN.md + README.agent.md slices, rule IDs, check:manifest, skills/agents, root guardrail scripts, `release:dry-run`, `.github/workflows/release.yml` (Changesets; publish only in the protected `npm-publish` environment). | ✅ Dry-run passes: every public package packs with npm (as `changeset publish` does) with no `workspace:` ranges, all export targets present, publint and attw clean. **GATE 2 is the requester's:** pick the npm scope (OQ-4), remove `"private": true`, set the `NPM_TOKEN` secret and environment reviewers, then merge the Changesets version PR. |
 
 **GATE 0 APPROVED (2026-11-30):** the requester approved the palette v2 (crimson danger), the polished stickersheet (inventory, state matrix) and the naming conventions. Phase 1 (tokens) may start.
 

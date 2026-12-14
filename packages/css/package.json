@@ -41,10 +41,10 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@void-ds/tokens": "workspace:*"
+    "@void-ds/tokens": "0.1.0"
   },
   "devDependencies": {
-    "@void-ds/tsconfig": "workspace:*",
+    "@void-ds/tsconfig": "0.0.0",
     "stylelint": "18.1.0"
   }
 }

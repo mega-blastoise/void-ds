@@ -33,9 +33,6 @@ theme/Scopes
 | Plain HTML or an email-ish surface | `@void-ds/css` classes, or just the tokens |
 | A native app, canvas or chart | `@void-ds/tokens/resolved` (hex per brand × mode) |
 
-> [!NOTE]
-> The packages are pre-release and not yet on npm. Inside the monorepo, depend on them with `workspace:*`.
-
 ## Next
 
 Read [Installation](/get-started/installation/), then [Theming](/get-started/theming/).
