@@ -19,7 +19,7 @@
     "check": "turbo run check && bun run check:manifest && bun run docs:design --check && bun run check:void",
     "stickersheet:states": "bun stickersheet/tools/gen-force-states.ts",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && bun run docs:design",
     "lint": "turbo run lint",
     "check:refs": "turbo run check",
     "check:contrast": "bun --filter @void-ds/tokens build",
